@@ -38,7 +38,7 @@ export default function HomePage() {
           title="WHY BUILD IT, WHEN YOU CAN BUY IT"
           imageSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp"
           imageAlt="Contract Furniture Dealership Workflow Platform Interface"
-          curveLabel="About The Platform"
+          curveLabel="WHY BUILD IT, WHEN YOU CAN BUY IT"
           playLabel="Play overview"
           pauseLabel="Pause overview"
         />
