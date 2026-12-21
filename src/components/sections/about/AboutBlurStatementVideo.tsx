@@ -24,11 +24,11 @@ type AboutBlurStatementVideoProps = {
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
 const AboutBlurStatementVideo = ({
-  title = "D3 Studio® — A workflow platform built to streamline contract furniture dealerships.",
-  curveText = "Integrated RFP intake, concept canvas, moodboards, render canvas & schedules",
+  title = "The commercial furniture workflow platform: one record from first request to closeout, so your team can win more work without hiring",
+  curveText = "RFP INTAKE • CONCEPT CANVAS • MOODBOARD • RENDER CANVAS • SCHEDULE",
   curveLabel = "About the platform",
   imageSrc = "https://img.b2bpic.net/free-photo/busy-lady-elaborating-design-flat_1262-18806.jpg",
-  imageAlt = "Busy lady elaborating design for flat",
+  imageAlt = "Contract Furniture Dealership Workflow Platform Interface",
   videoSrc,
   playLabel = "Play film",
   pauseLabel = "Pause film",
@@ -178,6 +178,36 @@ const AboutBlurStatementVideo = ({
               </svg>
             </button>
           )}
+        </motion.div>
+      </div>
+
+      <div className="mx-auto mt-12 w-[var(--container)] grid grid-cols-1 md:grid-cols-2 gap-6">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: kit.base, ease: kit.ease }}
+          className="rounded-[var(--radius-card)] bg-tint-1 p-6 md:p-8 border border-foreground/10"
+        >
+          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Workflow Module 01</span>
+          <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold mb-3">Automated RFP Intake</h3>
+          <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed">
+            Instantly parse incoming client bid packages, architectural schedule requirements, and furniture line items directly into structured project records without tedious manual entry.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
+          className="rounded-[var(--radius-card)] bg-tint-2 p-6 md:p-8 border border-foreground/10"
+        >
+          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Workflow Module 02</span>
+          <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold mb-3">Dedicated Schedule Management</h3>
+          <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed">
+            Maintain complete visibility over furniture line-item schedules, manufacturer order lead times, vendor ship dates, delivery phases, and installation timelines from start to closeout.
+          </p>
         </motion.div>
       </div>
     </section>

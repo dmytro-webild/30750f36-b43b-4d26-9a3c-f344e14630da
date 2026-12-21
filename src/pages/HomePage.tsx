@@ -10,12 +10,12 @@ export default function HomePage() {
   return (
     <>
       <LoaderArchRise
-        label="D3 Studio — Contract Furniture Dealership Workflow Platform"
+        label="The commercial furniture workflow platform: one record from first request to closeout, so your team can win more work without hiring"
       />
 
       <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero" data-scene>
         <ScreenWellHero
-          title="The Workflow Platform Built for Contract Furniture Dealerships"
+          title="The commercial furniture workflow platform: one record from first request to closeout, so your team can win more work without hiring"
           primaryButton={{
             text: "Explore Dealership Tools",
             href: "#services"
@@ -38,10 +38,10 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutBlurStatementVideo" data-webild-section-id="AboutBlurStatementVideo-1" data-section="about">
         <AboutBlurStatementVideo
-          title="D3 Studio® — STREAMLINING COMMERCIAL FURNITURE DEALERSHIPS FROM RFP INTAKE TO INSTALLATION"
+          title="The commercial furniture workflow platform: one record from first request to closeout, so your team can win more work without hiring"
           imageSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp"
           imageAlt="Contract Furniture Dealership Workflow Platform Interface"
-          curveText="Integrated RFP intake, concept canvas, moodboards, render canvas & schedules"
+          curveText="RFP INTAKE • CONCEPT CANVAS • MOODBOARD • RENDER CANVAS • SCHEDULE"
           curveLabel="About The Platform"
           playLabel="Play overview"
           pauseLabel="Pause overview"
@@ -101,8 +101,8 @@ export default function HomePage() {
               imageAlt: "Render Canvas Interface"
             },
             {
-              title: "Schedule",
-              description: "Track furniture specification schedules, vendor lead times, manufacturer orders, ship dates, and installation timelines in real time.",
+              title: "Dedicated Schedule Section",
+              description: "Manage line-item specification schedules, manufacturer order lead times, vendor ship dates, delivery phases, and installation timelines in real time—maintaining one record from first request to closeout.",
               tags: [
                 "Spec Scheduling",
                 "Order Lead Times",
