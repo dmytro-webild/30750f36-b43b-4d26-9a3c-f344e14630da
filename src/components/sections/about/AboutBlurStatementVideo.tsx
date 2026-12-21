@@ -1,10 +1,11 @@
 import { Fragment, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import DrawOnScroll from "@/components/animation/DrawOnScroll";
 import { MotionMedia } from "@/components/kit/Media";
+import { BeforeAfterSlider } from "@/components/kit/BeforeAfterSlider";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -20,11 +21,75 @@ type AboutBlurStatementVideoProps = {
   className?: string;
 };
 
+type ModuleItem = {
+  number: string;
+  title: string;
+  description: string;
+  tags: string[];
+  imageSrc?: string;
+  imageAlt?: string;
+  beforeImageSrc?: string;
+  afterImageSrc?: string;
+  beforeAlt?: string;
+  afterAlt?: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+};
+
+const tints = ["bg-tint-1", "bg-tint-2", "bg-tint-3"];
+
+const platformModules: ModuleItem[] = [
+  {
+    number: "01",
+    title: "RFP Intake",
+    description: "Automate bid intake, document parsing, furniture spec line items, and client requirements directly into active dealership project workflows.",
+    tags: ["RFP Automation", "Bid Processing", "Spec Ingestion"],
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9964e104-5a8c-4f0e-a52c-3babdb5383ac.webp?_wi=2",
+    imageAlt: "RFP Intake Tool Interface",
+  },
+  {
+    number: "02",
+    title: "Concept Canvas",
+    description: "Collaborate on early-stage commercial space planning, furniture layout options, and visual client proposals on a shared canvas.",
+    tags: ["Space Planning", "Layout Concepts", "Visual Proposals"],
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp?_wi=2",
+    imageAlt: "Concept Canvas Interface",
+  },
+  {
+    number: "03",
+    title: "Moodboard",
+    description: "Curate finish palettes, textile options, wood veneers, laminate selections, and manufacturer product finishes into visual boards.",
+    tags: ["Material Palettes", "Textiles & Veneers", "Visual Styling"],
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9416cac2-638a-44ab-b3d2-566ae24dc88b.webp?_wi=2",
+    imageAlt: "Moodboard Interface",
+  },
+  {
+    number: "04",
+    title: "Render Canvas",
+    description: "Generate high-fidelity 3D spatial visual renderings and real-time furniture model placements with an interactive before-and-after slider comparison.",
+    tags: ["3D Rendering", "Spatial Layout", "3D Product Specs"],
+    beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp",
+    afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
+    beforeAlt: "2D Floorplan Concept Layout",
+    afterAlt: "High-Fidelity 3D Render Canvas",
+    beforeLabel: "2D Floorplan Concept",
+    afterLabel: "3D Render Canvas",
+  },
+  {
+    number: "05",
+    title: "Schedule",
+    description: "Manage line-item specification schedules, manufacturer order lead times, vendor ship dates, and project milestones in real time—maintaining one record from first request to closeout.",
+    tags: ["Spec Scheduling", "Order Lead Times", "Project Milestones"],
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/743e34b2-441b-436a-a188-006db1a1a83d.webp?_wi=2",
+    imageAlt: "Furniture Specification Schedule Tool Interface",
+  },
+];
+
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
 const AboutBlurStatementVideo = ({
   title = "WHY BUILD IT, WHEN YOU CAN BUY IT",
-  curveLabel = "About the platform",
+  curveLabel = "WHY BUILD IT, WHEN YOU CAN BUY IT",
   imageSrc = "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp",
   imageAlt = "Contract Furniture Dealership Workflow Platform Interface",
   videoSrc,
@@ -39,8 +104,6 @@ const AboutBlurStatementVideo = ({
   const [playing, setPlaying] = useState(false);
   const reduce = useReducedMotion();
   const kit = useKitMotion();
-  const inView = useInView(titleRef, { once: true, margin: "0px 0px -10% 0px" });
-  const shown = reduce || inView;
   const words = title.split(/\s+/).filter(Boolean);
 
   const grow = useScroll({ target: mediaRef, offset: ["start end", "start start"] });
@@ -104,7 +167,8 @@ const AboutBlurStatementVideo = ({
               <Fragment key={index}>
                 <motion.div
                   initial={reduce ? false : { opacity: 0, y: kit.distance }}
-                  animate={shown ? { opacity: 1, y: 0 } : undefined}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: kit.base, ease: kit.ease, delay: index * 0.04 }}
                   className="inline-block"
                 >
@@ -158,86 +222,88 @@ const AboutBlurStatementVideo = ({
         </motion.div>
       </div>
 
-      <div className="mx-auto mt-12 w-[var(--container)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-6">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: kit.base, ease: kit.ease }}
-          className="rounded-[var(--radius-card)] bg-tint-1 p-5 md:p-6 border border-foreground/10 flex flex-col justify-between"
-        >
-          <div>
-            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 01</span>
-            <h3 className="text-[length:var(--text-h3)] font-[family-name:var(--font-heading)] font-semibold mb-2">RFP Intake</h3>
-            <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed text-sm">
-              Automate bid intake, document parsing, furniture spec line items, and client requirements directly into active dealership project workflows.
-            </p>
-          </div>
-        </motion.div>
+      {/* 5 Distinct Platform Modules */}
+      <div className="mx-auto mt-16 w-[var(--container)] flex flex-col gap-10">
+        <div className="text-center max-w-3xl mx-auto space-y-3">
+          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block">
+            5 Core Platform Modules
+          </span>
+          <h3 className="text-balance text-[length:var(--text-h2)] leading-[1.1] font-[family-name:var(--font-heading)] [font-weight:var(--heading-weight)]">
+            One Record From First Request To Closeout
+          </h3>
+        </div>
 
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: kit.base, ease: kit.ease, delay: 0.05 }}
-          className="rounded-[var(--radius-card)] bg-tint-2 p-5 md:p-6 border border-foreground/10 flex flex-col justify-between"
-        >
-          <div>
-            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 02</span>
-            <h3 className="text-[length:var(--text-h3)] font-[family-name:var(--font-heading)] font-semibold mb-2">Concept Canvas</h3>
-            <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed text-sm">
-              Collaborate on early-stage commercial space planning, furniture layout options, and visual client proposals on a shared canvas.
-            </p>
-          </div>
-        </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {platformModules.map((item, index) => {
+            const isFullWidth = item.title === "Render Canvas" || item.title === "RFP Intake";
+            const tintClass = tints[index % tints.length];
+            return (
+              <motion.div
+                key={item.title}
+                initial={reduce ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: kit.base, ease: kit.ease, delay: index * 0.05 }}
+                className={cn(
+                  "rounded-[var(--radius-card)] p-6 md:p-8 border border-foreground/10 flex flex-col justify-between gap-6 shadow-xl",
+                  tintClass,
+                  isFullWidth ? "lg:col-span-12" : "lg:col-span-6"
+                )}
+              >
+                <div className={cn("grid grid-cols-1 gap-6 items-center", isFullWidth ? "lg:grid-cols-12" : "")}>
+                  <div className={cn("flex flex-col gap-4", isFullWidth ? "lg:col-span-5" : "")}>
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground font-semibold">
+                        Platform Module {item.number}
+                      </span>
+                    </div>
+                    <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)]">
+                      {item.title}
+                    </h3>
+                    <p className="text-[length:var(--text-body)] opacity-85 leading-relaxed text-sm md:text-base">
+                      {item.description}
+                    </p>
+                    {item.tags && item.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-2 pt-2">
+                        {item.tags.map((tag, tagIdx) => (
+                          <span
+                            key={tagIdx}
+                            className="whitespace-nowrap rounded-full border border-current/20 px-3 py-1 font-mono text-[length:var(--text-small)] uppercase leading-none tracking-[var(--label-tracking)] opacity-80"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
 
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
-          className="rounded-[var(--radius-card)] bg-tint-3 p-5 md:p-6 border border-foreground/10 flex flex-col justify-between"
-        >
-          <div>
-            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 03</span>
-            <h3 className="text-[length:var(--text-h3)] font-[family-name:var(--font-heading)] font-semibold mb-2">Moodboard</h3>
-            <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed text-sm">
-              Curate finish palettes, textile options, wood veneers, laminate selections, and manufacturer product finishes into visual boards.
-            </p>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-          className="rounded-[var(--radius-card)] bg-tint-1 p-5 md:p-6 border border-foreground/10 flex flex-col justify-between"
-        >
-          <div>
-            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 04</span>
-            <h3 className="text-[length:var(--text-h3)] font-[family-name:var(--font-heading)] font-semibold mb-2">Render Canvas</h3>
-            <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed text-sm">
-              Generate high-fidelity 3D spatial visual renderings with interactive before and after slider comparison.
-            </p>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
-          className="rounded-[var(--radius-card)] bg-tint-2 p-5 md:p-6 border border-foreground/10 flex flex-col justify-between"
-        >
-          <div>
-            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 05</span>
-            <h3 className="text-[length:var(--text-h3)] font-[family-name:var(--font-heading)] font-semibold mb-2">Schedule</h3>
-            <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed text-sm">
-              Manage line-item specification schedules, vendor lead times, manufacturer orders, ship dates, and project milestones in real time.
-            </p>
-          </div>
-        </motion.div>
+                  <div className={cn("w-full", isFullWidth ? "lg:col-span-7" : "")}>
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] border border-foreground/15 bg-black/50 p-2 md:p-3 shadow-md flex items-center justify-center">
+                      {item.beforeImageSrc && item.afterImageSrc ? (
+                        <BeforeAfterSlider
+                          beforeImageSrc={item.beforeImageSrc}
+                          afterImageSrc={item.afterImageSrc}
+                          beforeAlt={item.beforeAlt}
+                          afterAlt={item.afterAlt}
+                          beforeLabel={item.beforeLabel}
+                          afterLabel={item.afterLabel}
+                        />
+                      ) : item.imageSrc ? (
+                        <MotionMedia
+                          src={item.imageSrc}
+                          alt={item.imageAlt ?? item.title}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-contain object-center rounded-[calc(var(--radius-image)-0.25rem)]"
+                        />
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
