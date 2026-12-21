@@ -4,6 +4,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useImageReady, useKitMotion, usePreloadImages } from "@/components/kit/kitMotion";
 import { MotionMedia } from "@/components/kit/Media";
+import { BeforeAfterSlider } from "@/components/kit/BeforeAfterSlider";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -11,7 +12,19 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 const tints = ["bg-tint-1", "bg-tint-2", "bg-tint-3"];
 
-type Service = { title: string; description?: string; tags?: string[]; imageSrc?: string; imageAlt?: string };
+type Service = {
+  title: string;
+  description?: string;
+  tags?: string[];
+  imageSrc?: string;
+  imageAlt?: string;
+  beforeImageSrc?: string;
+  afterImageSrc?: string;
+  beforeAlt?: string;
+  afterAlt?: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+};
 
 type ServicesStackCardsProps = {
   title?: string;
@@ -22,11 +35,21 @@ type ServicesStackCardsProps = {
 };
 
 const defaultItems: Service[] = [
-  { title: "RFP Intake", description: "Automate bid intake, document parsing, furniture spec line items, and client requirements into structured dealership project workflows.", tags: ["RFP Automation", "Bid Processing", "Spec Ingestion"] },
-  { title: "Concept Canvas", description: "Collaborate on early-stage commercial space planning, furniture layout options, and visual client proposals on a shared canvas.", tags: ["Space Planning", "Layout Concepts", "Visual Proposals"] },
-  { title: "Moodboard", description: "Curate finish palettes, textile options, wood veneers, laminate selections, and manufacturer product finishes into visual boards.", tags: ["Material Palettes", "Textiles & Veneers", "Visual Styling"] },
-  { title: "Render Canvas", description: "Generate high-fidelity 3D spatial visual renderings and real-time furniture model placements to showcase designs before ordering.", tags: ["3D Rendering", "Spatial Layout", "3D Product Specs"] },
-  { title: "Schedule", description: "Track furniture specification schedules, vendor lead times, manufacturer orders, ship dates, and project milestones in real time.", tags: ["Spec Scheduling", "Order Lead Times", "Project Milestones"] },
+  { title: "RFP Intake", description: "Automate bid intake, document parsing, furniture spec line items, and client requirements into structured dealership project workflows.", tags: ["RFP Automation", "Bid Processing", "Spec Ingestion"], imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9964e104-5a8c-4f0e-a52c-3babdb5383ac.webp", imageAlt: "RFP Intake Interface" },
+  { title: "Concept Canvas", description: "Collaborate on early-stage commercial space planning, furniture layout options, and visual client proposals on a shared canvas.", tags: ["Space Planning", "Layout Concepts", "Visual Proposals"], imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp", imageAlt: "Concept Canvas Interface" },
+  { title: "Moodboard", description: "Curate finish palettes, textile options, wood veneers, laminate selections, and manufacturer product finishes into visual boards.", tags: ["Material Palettes", "Textiles & Veneers", "Visual Styling"], imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9416cac2-638a-44ab-b3d2-566ae24dc88b.webp", imageAlt: "Moodboard Interface" },
+  {
+    title: "Render Canvas",
+    description: "Generate high-fidelity 3D spatial visual renderings and real-time furniture model placements to showcase designs before ordering.",
+    tags: ["3D Rendering", "Spatial Layout", "3D Product Specs"],
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
+    imageAlt: "Render Canvas Interface",
+    beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp",
+    afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
+    beforeLabel: "2D Floorplan Concept",
+    afterLabel: "3D Render Canvas",
+  },
+  { title: "Schedule", description: "Track furniture specification schedules, vendor lead times, manufacturer orders, ship dates, and project milestones in real time.", tags: ["Spec Scheduling", "Order Lead Times", "Project Milestones"], imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/743e34b2-441b-436a-a188-006db1a1a83d.webp", imageAlt: "Schedule Tool Interface" },
 ];
 
 type CardProps = { item: Service; index: number; last: boolean; reduce: boolean };
@@ -96,7 +119,7 @@ const ServiceCard = ({ item, index, last, reduce }: CardProps) => {
                 </motion.div>
               )}
             </div>
-            {item.imageSrc && (
+            {(item.beforeImageSrc && item.afterImageSrc) || item.imageSrc ? (
               <div className="col-span-1 w-full lg:col-span-7 lg:col-start-6">
                 <motion.div
                   variants={{
@@ -105,17 +128,28 @@ const ServiceCard = ({ item, index, last, reduce }: CardProps) => {
                   }}
                   className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] border border-foreground/10 bg-black/40 p-2 lg:p-3 shadow-lg flex items-center justify-center"
                 >
-                  <MotionMedia
-                    src={item.imageSrc}
-                    alt={item.imageAlt ?? ""}
-                    loading="lazy"
-                    decoding="async"
-                    variants={{ hidden: { scale: 1.02 }, shown: { scale: 1, transition: { duration: kit.slow, ease: kit.ease, delay: 0.15 } } }}
-                    className="h-full w-full object-contain object-center rounded-[calc(var(--radius-image)-0.25rem)]"
-                  />
+                  {item.beforeImageSrc && item.afterImageSrc ? (
+                    <BeforeAfterSlider
+                      beforeImageSrc={item.beforeImageSrc}
+                      afterImageSrc={item.afterImageSrc}
+                      beforeAlt={item.beforeAlt}
+                      afterAlt={item.afterAlt}
+                      beforeLabel={item.beforeLabel}
+                      afterLabel={item.afterLabel}
+                    />
+                  ) : item.imageSrc ? (
+                    <MotionMedia
+                      src={item.imageSrc}
+                      alt={item.imageAlt ?? ""}
+                      loading="lazy"
+                      decoding="async"
+                      variants={{ hidden: { scale: 1.02 }, shown: { scale: 1, transition: { duration: kit.slow, ease: kit.ease, delay: 0.15 } } }}
+                      className="h-full w-full object-contain object-center rounded-[calc(var(--radius-image)-0.25rem)]"
+                    />
+                  ) : null}
                 </motion.div>
               </div>
-            )}
+            ) : null}
           </div>
           <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-black" />
         </motion.div>

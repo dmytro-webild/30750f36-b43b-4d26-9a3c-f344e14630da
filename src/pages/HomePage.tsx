@@ -35,7 +35,7 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutBlurStatementVideo" data-webild-section-id="AboutBlurStatementVideo-1" data-section="about">
         <AboutBlurStatementVideo
-          title="The commercial furniture workflow platform: one record from first request to closeout, so your team can win more work without hiring"
+          title="WHY BUILD IT, WHEN YOU CAN BUY IT"
           imageSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp"
           imageAlt="Contract Furniture Dealership Workflow Platform Interface"
           curveLabel="About The Platform"
@@ -94,7 +94,11 @@ export default function HomePage() {
                 "3D Product Specs"
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
-              imageAlt: "Render Canvas Interface"
+              imageAlt: "Render Canvas Interface",
+              beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp",
+              afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
+              beforeLabel: "2D Floorplan Concept",
+              afterLabel: "3D Render Canvas"
             },
             {
               title: "Schedule",
