@@ -22,9 +22,9 @@ type ServicesStackCardsProps = {
 };
 
 const defaultItems: Service[] = [
-  { title: "Brand identity", description: "Names, marks and systems that hold up from a business card to a billboard.", tags: ["Strategy", "Logo", "Guidelines"] },
-  { title: "Websites", description: "Fast, considered sites built to be easy to run after launch.", tags: ["Design", "Development", "CMS"] },
-  { title: "Campaigns", description: "Launch work that gives a brand a clear voice in every channel.", tags: ["Art direction", "Copy", "Social"] },
+  { title: "Interactive Canvas & Visual Studio", description: "Design, construct, and compose digital interfaces with fluid spatial controls and live component styling.", tags: ["Canvas Studio", "Visual Layout", "UI Editor"] },
+  { title: "Design Systems & Token Hub", description: "Centralize design tokens, color schemes, typography presets, and component libraries.", tags: ["Design Tokens", "Component Hub", "Style Systems"] },
+  { title: "Interactive Prototyping & Motion", description: "Build production-ready interactive prototypes with state transitions and responsive layout controls.", tags: ["Prototyping", "State Motion", "Interactive Flow"] },
 ];
 
 type CardProps = { item: Service; index: number; last: boolean; reduce: boolean };
@@ -101,15 +101,15 @@ const ServiceCard = ({ item, index, last, reduce }: CardProps) => {
                     hidden: { clipPath: "inset(100% 0% 0% 0%)" },
                     shown: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: kit.slow, ease: kit.easeInOut, delay: 0.15 } },
                   }}
-                  className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] border border-foreground/10 bg-background/50 shadow-lg"
+                  className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] border border-foreground/10 bg-black/40 p-2 lg:p-3 shadow-lg flex items-center justify-center"
                 >
                   <MotionMedia
                     src={item.imageSrc}
                     alt={item.imageAlt ?? ""}
                     loading="lazy"
                     decoding="async"
-                    variants={{ hidden: { scale: 1.05 }, shown: { scale: 1, transition: { duration: kit.slow, ease: kit.ease, delay: 0.15 } } }}
-                    className="absolute inset-0 h-full w-full object-cover object-top"
+                    variants={{ hidden: { scale: 1.02 }, shown: { scale: 1, transition: { duration: kit.slow, ease: kit.ease, delay: 0.15 } } }}
+                    className="h-full w-full object-contain object-center rounded-[calc(var(--radius-image)-0.25rem)]"
                   />
                 </motion.div>
               </div>
