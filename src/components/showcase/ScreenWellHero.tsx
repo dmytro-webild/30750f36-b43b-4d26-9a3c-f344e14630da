@@ -65,7 +65,7 @@ function makeCurvedScreen(width: number, height: number) {
 const ScreenWellHero = ({
   label,
   screens = [],
-  title = "Structured AI for project governance",
+  title = "Precision Design & High-Impact Digital Systems",
   primaryButton,
   secondaryButton,
   length = 3,
