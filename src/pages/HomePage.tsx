@@ -10,18 +10,18 @@ export default function HomePage() {
   return (
     <>
       <LoaderArchRise
-        label="D3 Studio, Design Platform Software"
+        label="D3 Studio — Contract Furniture Dealership Workflow Platform"
       />
 
       <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero" data-scene>
         <ScreenWellHero
-          title="Next-Generation Visual Design Platform & Canvas Studio"
+          title="The Workflow Platform Built for Contract Furniture Dealerships"
           primaryButton={{
-            text: "Explore Design Platform",
+            text: "Explore Dealership Tools",
             href: "#services"
           }}
           secondaryButton={{
-            text: "Request Platform Demo",
+            text: "Book Platform Demo",
             href: "#contact-arch-window"
           }}
           screens={[
@@ -38,10 +38,10 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutBlurStatementVideo" data-webild-section-id="AboutBlurStatementVideo-1" data-section="about">
         <AboutBlurStatementVideo
-          title="D3 Studio® — A COMPLETE DESIGN PLATFORM FOR BOLD DIGITAL EXPERIENCES AND VISUAL SYSTEMS"
+          title="D3 Studio® — STREAMLINING COMMERCIAL FURNITURE DEALERSHIPS FROM RFP INTAKE TO INSTALLATION"
           imageSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp"
-          imageAlt="D3 Studio Design Platform Interface"
-          curveText="Interactive design platform & canvas layout tools for modern digital products"
+          imageAlt="Contract Furniture Dealership Workflow Platform Interface"
+          curveText="Integrated RFP intake, concept canvas, moodboards, render canvas & schedules"
           curveLabel="About The Platform"
           playLabel="Play overview"
           pauseLabel="Pause overview"
@@ -50,55 +50,66 @@ export default function HomePage() {
 
       <div id="services" data-webild-section="ServicesStackCards" data-webild-section-id="ServicesStackCards-1" data-section="services" data-scene>
         <ServicesStackCards
-          title="Design Platform Capabilities"
+          title="Dealership Platform Tools"
           cta={{
-            text: "Request Platform Demo",
+            text: "Book Platform Demo",
             href: "#contact-arch-window"
           }}
           items={[
             {
-              title: "Interactive Canvas & Visual Editor",
-              description: "Design, layout, and compose complex digital interfaces with multi-layer canvas tools, live component styling, and spatial layout controls.",
+              title: "RFP Intake",
+              description: "Automate bid intake, document parsing, furniture spec line items, and client requirements directly into active dealership project workflows.",
               tags: [
-                "Canvas Studio",
-                "Visual Layout",
-                "UI Composition"
+                "RFP Automation",
+                "Bid Processing",
+                "Spec Ingestion"
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9964e104-5a8c-4f0e-a52c-3babdb5383ac.webp",
-              imageAlt: "Interactive Canvas & Visual Editor Platform Interface"
+              imageAlt: "RFP Intake Tool Interface"
             },
             {
-              title: "Design Systems & Token Management",
-              description: "Centralize design tokens, component libraries, typography presets, and color palettes across your entire product ecosystem.",
+              title: "Concept Canvas",
+              description: "Collaborate on early-stage commercial space planning, furniture layout options, and initial visual client proposals on a shared canvas.",
               tags: [
-                "Design Tokens",
-                "Component Hub",
-                "Style Systems"
+                "Space Planning",
+                "Layout Concepts",
+                "Visual Proposals"
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp",
-              imageAlt: "Design Systems & Token Management Interface"
+              imageAlt: "Concept Canvas Interface"
             },
             {
-              title: "Interactive Prototyping & Motion",
-              description: "Transform wireframes into responsive interactive prototypes with smooth state transitions, micro-interactions, and live previews.",
+              title: "Moodboard",
+              description: "Curate finish palettes, textile upholstery swatches, wood veneers, laminate options, and manufacturer product finishes into visual boards.",
               tags: [
-                "Prototyping",
-                "State Motion",
-                "Interactive Flow"
+                "Finish Swatches",
+                "Textiles & Veneers",
+                "Material Palettes"
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9416cac2-638a-44ab-b3d2-566ae24dc88b.webp",
-              imageAlt: "Interactive Prototyping & Motion Interface"
+              imageAlt: "Moodboard Interface"
             },
             {
-              title: "Design-to-Code Integration",
-              description: "Export pixel-perfect design tokens, CSS theme variables, and UI component specifications directly into frontend codebases.",
+              title: "Render Canvas",
+              description: "Generate high-fidelity 3D spatial visual renderings and real-time furniture model placements to showcase designs before ordering.",
               tags: [
-                "Design-to-Code",
-                "Token Export",
-                "Developer Handoff"
+                "3D Rendering",
+                "Spatial Layout",
+                "3D Product Specs"
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
-              imageAlt: "Design-to-Code Integration Interface"
+              imageAlt: "Render Canvas Interface"
+            },
+            {
+              title: "Schedule",
+              description: "Track furniture specification schedules, vendor lead times, manufacturer orders, ship dates, and installation timelines in real time.",
+              tags: [
+                "Spec Scheduling",
+                "Order Lead Times",
+                "Delivery & Install"
+              ],
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/743e34b2-441b-436a-a188-006db1a1a83d.webp",
+              imageAlt: "Furniture Specification Schedule Tool Interface"
             }
           ]}
         />
@@ -106,23 +117,23 @@ export default function HomePage() {
 
       <div id="metrics-arch-bars" data-webild-section="MetricsArchBars" data-webild-section-id="MetricsArchBars-1" data-section="metrics-arch-bars">
         <MetricsArchBars
-          title="Design Platform Impact by the Numbers"
-          label="Performance Metrics"
+          title="Proven Results for Furniture Dealerships"
+          label="Platform Performance"
           items={[
             {
-              value: 90,
+              value: 75,
               suffix: "%",
-              label: "Faster design-to-production workflow"
+              label: "Faster RFP parsing & proposal turnaround"
             },
             {
-              value: 250,
+              value: 500,
               suffix: "+",
-              label: "Enterprise design systems & canvas projects built"
+              label: "Commercial furniture lines & finish swatches integrated"
             },
             {
               value: 100,
               suffix: "%",
-              label: "Design token & component consistency"
+              label: "Specification accuracy from intake to install schedule"
             }
           ]}
         />
@@ -130,32 +141,32 @@ export default function HomePage() {
 
       <div id="faq" data-webild-section="FaqBlurAccordion" data-webild-section-id="FaqBlurAccordion-1" data-section="faq">
         <FaqBlurAccordion
-          title="Design Platform FAQ"
-          description="Everything you need to know about our design platform, visual canvas tools, and system integrations."
+          title="Dealership Platform FAQ"
+          description="Everything you need to know about our contract furniture dealership tools and workflow features."
           items={[
             {
-              title: "What is the D3 Studio design platform?",
-              description: "D3 Studio is a comprehensive design platform that empowers teams to build visual design systems, compose interactive layouts, and scale digital products."
+              title: "What is D3 Studio for contract furniture dealerships?",
+              description: "D3 Studio is a specialized workflow platform designed specifically for contract furniture dealers to manage client projects from RFP intake all the way to final delivery and installation schedules."
             },
             {
-              title: "How does the platform accelerate visual design?",
-              description: "Our platform combines intuitive spatial canvas tools, unified design token synchronization, and live component previews to streamline your design workflow."
+              title: "How does the RFP Intake tool simplify bidding?",
+              description: "RFP Intake automatically ingests client bid requirements, furniture line items, and room specifications into organized project templates ready for design and budgeting."
             },
             {
-              title: "Can the platform export design assets directly to code?",
-              description: "Yes, D3 Studio seamlessly exports design tokens, CSS variables, and component specifications directly to your frontend codebases."
+              title: "What capabilities does the Concept Canvas provide?",
+              description: "The Concept Canvas enables sales representatives and designers to sketch commercial space layouts, test furniture arrangements, and create preliminary client proposals collaboratively."
             },
             {
-              title: "Who is the D3 Studio design platform built for?",
-              description: "It is built for product designers, UI/UX engineers, creative directors, and design system leads building high-impact digital experiences."
+              title: "How does the Moodboard tool help present finishes?",
+              description: "The Moodboard tool allows teams to pair manufacturer furniture options with upholstery textiles, metal finishes, wood veneers, and laminate swatches for polished client presentations."
             },
             {
-              title: "Does the design platform support multi-device previewing?",
-              description: "Yes, you can inspect responsive breakpoints, mobile viewports, and interactive screen states simultaneously."
+              title: "What is the function of the Render Canvas?",
+              description: "Render Canvas provides interactive 3D spatial rendering and layout visualization tools, letting clients see specified furniture products in high-definition 3D before placing orders."
             },
             {
-              title: "How quickly can teams get started with D3 Studio?",
-              description: "Teams can get started immediately by importing existing component libraries, design tokens, and media assets."
+              title: "How does the Schedule tool manage logistics and installation?",
+              description: "The Schedule tool organizes furniture line items, lead times, ship dates, delivery phases, and installation schedules so dealership operations stay on time and on budget."
             }
           ]}
         />
@@ -163,24 +174,24 @@ export default function HomePage() {
 
       <div id="contact-arch-window" data-webild-section="ContactArchWindow" data-webild-section-id="ContactArchWindow-1" data-section="contact-arch-window">
         <ContactArchWindow
-          title="Ready to Elevate Your Design Workflow?"
-          description="Create, iterate, and scale high-impact digital experiences with D3 Studio design platform. Request a personalized demo."
+          title="Streamline Your Furniture Dealership Workflow Today"
+          description="Book a personalized demo to see how RFP intake, concept canvas, moodboard, render canvas, and scheduling tools can accelerate your dealership projects."
           projectTypes={[
             "Platform Demo",
-            "Design Systems",
-            "Interactive Canvas",
-            "Enterprise Integration"
+            "RFP Intake & Specs",
+            "Concept & Render Canvas",
+            "Schedule & Logistics"
           ]}
-          submitText="Request Demo"
+          submitText="Request Dealership Demo"
           successTitle="Demo Request Received"
-          successDescription="Thank you for reaching out to D3 Studio. Our design platform team will contact you promptly to schedule your demo."
+          successDescription="Thank you for reaching out to D3 Studio. Our dealership software team will contact you promptly to schedule your platform walk-through."
           sendingText="Sending..."
           errorText="Not sent, please try again"
           fields={{
             name: "Full Name",
             email: "Work Email",
-            projectType: "Design Solution",
-            message: "Platform Requirements"
+            projectType: "Tool of Interest",
+            message: "Dealership & Project Requirements"
           }}
         />
       </div>

@@ -17,9 +17,9 @@ type FaqBlurAccordionProps = {
 };
 
 const defaultItems: Faq[] = [
-  { title: "How long does a project take?", description: "Most brand projects run six to ten weeks. Websites add four to eight weeks depending on scope." },
-  { title: "Do you offer support after launch?", description: "Yes. We offer a monthly plan for updates, new pages and fresh brand assets." },
-  { title: "How do payments work?", description: "Half up front to book the slot, the rest split across agreed milestones." },
+  { title: "What is D3 Studio for contract furniture dealerships?", description: "D3 Studio is a specialized workflow platform designed specifically for contract furniture dealers to manage client projects from RFP intake through concept, rendering, moodboards, and installation schedules." },
+  { title: "How does the RFP Intake tool simplify bidding?", description: "RFP Intake automatically ingests client bid requirements, furniture line items, and room specifications into organized project templates ready for design and budgeting." },
+  { title: "What tools are included in the dealership platform?", description: "The platform includes RFP Intake, Concept Canvas, Moodboard, Render Canvas, and Schedule tools built specifically for commercial furniture workflows." },
 ];
 
 const FaqBlurAccordion = ({

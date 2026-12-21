@@ -22,9 +22,11 @@ type ServicesStackCardsProps = {
 };
 
 const defaultItems: Service[] = [
-  { title: "Interactive Canvas & Visual Studio", description: "Design, construct, and compose digital interfaces with fluid spatial controls and live component styling.", tags: ["Canvas Studio", "Visual Layout", "UI Editor"] },
-  { title: "Design Systems & Token Hub", description: "Centralize design tokens, color schemes, typography presets, and component libraries.", tags: ["Design Tokens", "Component Hub", "Style Systems"] },
-  { title: "Interactive Prototyping & Motion", description: "Build production-ready interactive prototypes with state transitions and responsive layout controls.", tags: ["Prototyping", "State Motion", "Interactive Flow"] },
+  { title: "RFP Intake", description: "Automate bid intake, document parsing, furniture spec line items, and client requirements into structured dealership project workflows.", tags: ["RFP Automation", "Bid Processing", "Spec Ingestion"] },
+  { title: "Concept Canvas", description: "Collaborate on early-stage commercial space planning, furniture layout options, and initial visual client proposals on a shared canvas.", tags: ["Space Planning", "Layout Concepts", "Visual Proposals"] },
+  { title: "Moodboard", description: "Curate finish palettes, textile upholstery swatches, wood veneers, laminate options, and manufacturer product finishes into visual boards.", tags: ["Finish Swatches", "Textiles & Veneers", "Material Palettes"] },
+  { title: "Render Canvas", description: "Generate high-fidelity 3D spatial visual renderings and real-time furniture model placements to showcase designs before ordering.", tags: ["3D Rendering", "Spatial Layout", "3D Product Specs"] },
+  { title: "Schedule", description: "Track furniture specification schedules, vendor lead times, manufacturer orders, ship dates, and installation timelines in real time.", tags: ["Spec Scheduling", "Order Lead Times", "Delivery & Install"] },
 ];
 
 type CardProps = { item: Service; index: number; last: boolean; reduce: boolean };
