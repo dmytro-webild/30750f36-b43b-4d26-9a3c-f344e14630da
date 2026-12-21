@@ -7,14 +7,14 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="pill" data-card="deep" data-pattern="grid">
       <header data-webild-section="Header">
         <NavbarCrossMenu
-          brand="D3 Studio AI"
+          brand="D3 Studio"
           navItems={[
             {
               name: "About",
               href: "#about"
             },
             {
-              name: "Platform Solutions",
+              name: "Design Platform",
               href: "#services"
             },
             {
@@ -50,7 +50,7 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer" className="relative z-10 flex min-h-svh flex-col justify-end bg-card pt-[clamp(4rem,9svh,6rem)]">
         <FooterNewsletterReveal
-          brand="D3 Studio AI"
+          brand="D3 Studio"
           socials={[
             {
               text: "LI",
@@ -65,11 +65,11 @@ export default function Layout() {
               href: "#"
             }
           ]}
-          message="Ready to streamline complex documentation and win more bids?"
-          messageMuted="Transform technical specifications and contracts into automated compliance matrices and strategic insights with D3 Studio AI."
+          message="Ready to transform your workflow with our design platform?"
+          messageMuted="Empower product teams to design, prototype, and scale cohesive visual systems with D3 Studio."
           email="mschmeltzer@d3studioai.com"
-          newsletterTitle="Stay ahead with strategic software insights"
-          newsletterDescription="Monthly updates on AI documentation analysis, compliance automation, and enterprise platform features."
+          newsletterTitle="Stay updated with design platform releases"
+          newsletterDescription="Monthly updates on canvas design tools, design system tokens, and interactive prototyping features."
           submitText="Subscribe"
           links={[
             {
@@ -77,7 +77,7 @@ export default function Layout() {
               href: "#about"
             },
             {
-              text: "Platform",
+              text: "Design Platform",
               href: "#services"
             },
             {
@@ -89,10 +89,10 @@ export default function Layout() {
               href: "#contact-arch-window"
             }
           ]}
-          copyright="© 2026 D3 Studio AI. All rights reserved."
+          copyright="© 2026 D3 Studio. All rights reserved."
           namePlaceholder="Your Name"
           emailPlaceholder="Your Email Address"
-          successText="Thank you for subscribing to D3 Studio AI updates."
+          successText="Thank you for subscribing to D3 Studio design platform updates."
           sendingText="Sending..."
           errorText="Submission failed. Please try again."
         />

@@ -10,14 +10,14 @@ export default function HomePage() {
   return (
     <>
       <LoaderArchRise
-        label="D3 Studio AI, Platform Software"
+        label="D3 Studio, Design Platform Software"
       />
 
       <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero" data-scene>
         <ScreenWellHero
-          title="AI-Powered Documentation & Strategic Analytics Platform"
+          title="Next-Generation Visual Design Platform & Canvas Studio"
           primaryButton={{
-            text: "Explore Platform",
+            text: "Explore Design Platform",
             href: "#services"
           }}
           secondaryButton={{
@@ -38,10 +38,10 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutBlurStatementVideo" data-webild-section-id="AboutBlurStatementVideo-1" data-section="about">
         <AboutBlurStatementVideo
-          title="D3 Studio AI® — AUTOMATING COMPLEX DOCUMENTATION & TECHNICAL COMPLIANCE"
+          title="D3 Studio® — A COMPLETE DESIGN PLATFORM FOR BOLD DIGITAL EXPERIENCES AND VISUAL SYSTEMS"
           imageSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp"
-          imageAlt="D3 Studio AI Platform Interface"
-          curveText="AI analytics & software automation for high-stakes projects"
+          imageAlt="D3 Studio Design Platform Interface"
+          curveText="Interactive design platform & canvas layout tools for modern digital products"
           curveLabel="About The Platform"
           playLabel="Play overview"
           pauseLabel="Pause overview"
@@ -50,55 +50,55 @@ export default function HomePage() {
 
       <div id="services" data-webild-section="ServicesStackCards" data-webild-section-id="ServicesStackCards-1" data-section="services" data-scene>
         <ServicesStackCards
-          title="Software Solutions Suite"
+          title="Design Platform Capabilities"
           cta={{
             text: "Request Platform Demo",
             href: "#contact-arch-window"
           }}
           items={[
             {
-              title: "Automated Documentation Analysis",
-              description: "Ingest long-form specifications, contract terms, and proposals to automatically parse requirements, extract risks, and build compliance frameworks.",
+              title: "Interactive Canvas & Visual Editor",
+              description: "Design, layout, and compose complex digital interfaces with multi-layer canvas tools, live component styling, and spatial layout controls.",
               tags: [
-                "AI Parser",
-                "Specs & Bids",
-                "Automated Extraction"
+                "Canvas Studio",
+                "Visual Layout",
+                "UI Composition"
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9964e104-5a8c-4f0e-a52c-3babdb5383ac.webp",
-              imageAlt: "Automated Documentation Analysis Platform Interface"
+              imageAlt: "Interactive Canvas & Visual Editor Platform Interface"
             },
             {
-              title: "Strategic Decision Dashboards",
-              description: "Real-time executive summaries and analytical oversight tailored for high-stakes enterprise and public sector project teams.",
+              title: "Design Systems & Token Management",
+              description: "Centralize design tokens, component libraries, typography presets, and color palettes across your entire product ecosystem.",
               tags: [
-                "Analytics",
-                "Executive Oversight",
-                "GovTech"
+                "Design Tokens",
+                "Component Hub",
+                "Style Systems"
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp",
-              imageAlt: "Strategic Decision Dashboard Interface"
+              imageAlt: "Design Systems & Token Management Interface"
             },
             {
-              title: "Compliance & Matrix Automation",
-              description: "Transform unstructured operational manuals and proposal requirements into structured, searchable compliance matrices in seconds.",
+              title: "Interactive Prototyping & Motion",
+              description: "Transform wireframes into responsive interactive prototypes with smooth state transitions, micro-interactions, and live previews.",
               tags: [
-                "Compliance Matrix",
-                "Automation",
-                "Risk Intelligence"
+                "Prototyping",
+                "State Motion",
+                "Interactive Flow"
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9416cac2-638a-44ab-b3d2-566ae24dc88b.webp",
-              imageAlt: "Compliance Matrix Automation Interface"
+              imageAlt: "Interactive Prototyping & Motion Interface"
             },
             {
-              title: "Mission-Critical System Integration",
-              description: "Seamlessly connect with your existing enterprise document repositories, legacy data stores, and secure SaaS workflows.",
+              title: "Design-to-Code Integration",
+              description: "Export pixel-perfect design tokens, CSS theme variables, and UI component specifications directly into frontend codebases.",
               tags: [
-                "API Integration",
-                "Enterprise Security",
-                "Data Pipelines"
+                "Design-to-Code",
+                "Token Export",
+                "Developer Handoff"
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
-              imageAlt: "Mission-Critical System Integration Interface"
+              imageAlt: "Design-to-Code Integration Interface"
             }
           ]}
         />
@@ -106,23 +106,23 @@ export default function HomePage() {
 
       <div id="metrics-arch-bars" data-webild-section="MetricsArchBars" data-webild-section-id="MetricsArchBars-1" data-section="metrics-arch-bars">
         <MetricsArchBars
-          title="Platform Impact by the Numbers"
+          title="Design Platform Impact by the Numbers"
           label="Performance Metrics"
           items={[
             {
               value: 90,
               suffix: "%",
-              label: "Faster documentation analysis & review"
+              label: "Faster design-to-production workflow"
             },
             {
               value: 250,
               suffix: "+",
-              label: "Complex projects & proposals analyzed"
+              label: "Enterprise design systems & canvas projects built"
             },
             {
               value: 100,
               suffix: "%",
-              label: "Automated compliance tracking & accuracy"
+              label: "Design token & component consistency"
             }
           ]}
         />
@@ -130,32 +130,32 @@ export default function HomePage() {
 
       <div id="faq" data-webild-section="FaqBlurAccordion" data-webild-section-id="FaqBlurAccordion-1" data-section="faq">
         <FaqBlurAccordion
-          title="Platform FAQ"
-          description="Everything you need to know about our software solutions and automated documentation platform. Have more questions? Reach out to mschmeltzer@d3studioai.com."
+          title="Design Platform FAQ"
+          description="Everything you need to know about our design platform, visual canvas tools, and system integrations."
           items={[
             {
-              title: "What does the D3 Studio AI platform do?",
-              description: "D3 Studio AI is a software platform that automates complex documentation analysis, transforms technical specifications into structured compliance matrices, and generates real-time strategic insights for enterprise and public sector projects."
+              title: "What is the D3 Studio design platform?",
+              description: "D3 Studio is a comprehensive design platform that empowers teams to build visual design systems, compose interactive layouts, and scale digital products."
             },
             {
-              title: "How does the platform analyze project documentation?",
-              description: "Our proprietary AI engine parses long-form contracts, RFPs, and engineering specs to extract requirements, highlight risks, and generate executive summaries in seconds."
+              title: "How does the platform accelerate visual design?",
+              description: "Our platform combines intuitive spatial canvas tools, unified design token synchronization, and live component previews to streamline your design workflow."
             },
             {
-              title: "Can the platform integrate with our existing workflows?",
-              description: "Yes, D3 Studio AI offers secure API integrations, custom connectors, and SaaS deployments compatible with enterprise document repositories."
+              title: "Can the platform export design assets directly to code?",
+              description: "Yes, D3 Studio seamlessly exports design tokens, CSS variables, and component specifications directly to your frontend codebases."
             },
             {
-              title: "Who is the D3 Studio AI platform built for?",
-              description: "It is designed for proposal teams, government contractors, program managers, and enterprise decision-makers who manage high-complexity technical documentation and compliance."
+              title: "Who is the D3 Studio design platform built for?",
+              description: "It is built for product designers, UI/UX engineers, creative directors, and design system leads building high-impact digital experiences."
             },
             {
-              title: "What security standards are enforced for enterprise data?",
-              description: "The platform adheres to strict enterprise-grade encryption and security protocols, ensuring all uploaded specs and analytical outputs remain private and secure."
+              title: "Does the design platform support multi-device previewing?",
+              description: "Yes, you can inspect responsive breakpoints, mobile viewports, and interactive screen states simultaneously."
             },
             {
-              title: "How quickly can we deploy the software?",
-              description: "Our platform offers rapid onboarding with immediate access to pre-built analysis templates and customizable compliance matrix workflows."
+              title: "How quickly can teams get started with D3 Studio?",
+              description: "Teams can get started immediately by importing existing component libraries, design tokens, and media assets."
             }
           ]}
         />
@@ -163,23 +163,23 @@ export default function HomePage() {
 
       <div id="contact-arch-window" data-webild-section="ContactArchWindow" data-webild-section-id="ContactArchWindow-1" data-section="contact-arch-window">
         <ContactArchWindow
-          title="Ready to Accelerate Your Documentation & Bids?"
-          description="Turn complex project documentation into actionable compliance matrices and strategic insights. Contact D3 Studio AI today."
+          title="Ready to Elevate Your Design Workflow?"
+          description="Create, iterate, and scale high-impact digital experiences with D3 Studio design platform. Request a personalized demo."
           projectTypes={[
             "Platform Demo",
-            "Documentation Parser",
-            "Compliance Engine",
+            "Design Systems",
+            "Interactive Canvas",
             "Enterprise Integration"
           ]}
           submitText="Request Demo"
           successTitle="Demo Request Received"
-          successDescription="Thank you for contacting D3 Studio AI. Our software team will reach out promptly to schedule your demo."
+          successDescription="Thank you for reaching out to D3 Studio. Our design platform team will contact you promptly to schedule your demo."
           sendingText="Sending..."
           errorText="Not sent, please try again"
           fields={{
             name: "Full Name",
             email: "Work Email",
-            projectType: "Solution Required",
+            projectType: "Design Solution",
             message: "Platform Requirements"
           }}
         />

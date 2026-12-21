@@ -21,16 +21,14 @@ type AboutBlurStatementVideoProps = {
   className?: string;
 };
 
-const TRAVEL = 0.18;
-const SHIFT = (TRAVEL / (1 + 2 * TRAVEL)) * 100;
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
 const AboutBlurStatementVideo = ({
-  title = "Halden® is a design studio shaping bold brands and daring ideas.",
-  curveText = "A studio for brands that want to be remembered",
-  curveLabel = "About the studio",
+  title = "D3 Studio® — A design platform for building bold digital products and interactive systems.",
+  curveText = "Interactive design platform & canvas layout tools",
+  curveLabel = "About the platform",
   imageSrc = "https://images.pexels.com/photos/32897779/pexels-photo-32897779.jpeg?auto=compress&cs=tinysrgb&w=1600",
-  imageAlt = "",
+  imageAlt = "Design platform interface screenshot",
   videoSrc,
   playLabel = "Play film",
   pauseLabel = "Pause film",
@@ -49,12 +47,10 @@ const AboutBlurStatementVideo = ({
   const pathId = useId().replace(/:/g, "");
 
   const grow = useScroll({ target: mediaRef, offset: ["start end", "start start"] });
-  const drift = useScroll({ target: mediaRef, offset: ["start end", "end start"] });
   const clipPath = useTransform(grow.scrollYProgress, (p) => {
     const a = 1 - clamp01(p);
     return `inset(0% calc((100% - var(--container)) / 2 * ${a}) ${a * 22}% calc((100% - var(--container)) / 2 * ${a}) round calc(var(--radius-image) * ${a}))`;
   });
-  const y = useTransform(drift.scrollYProgress, (p) => `${-SHIFT + clamp01(p) * 2 * SHIFT}%`);
 
   const toggle = () => {
     const video = videoRef.current;
@@ -143,8 +139,8 @@ const AboutBlurStatementVideo = ({
           </div>
         </h2>
       </div>
-      <div ref={mediaRef} className="relative h-svh w-full">
-        <motion.div data-nav-dark style={reduce ? undefined : { clipPath }} className="absolute inset-0 overflow-hidden bg-black will-change-[clip-path]">
+      <div ref={mediaRef} className="relative min-h-[60vh] lg:min-h-[75vh] w-full flex items-center justify-center py-4 px-2">
+        <motion.div data-nav-dark style={reduce ? undefined : { clipPath }} className="relative aspect-[16/10] w-full max-w-[var(--container)] overflow-hidden rounded-[var(--radius-image)] border border-foreground/15 bg-black/80 p-2 md:p-4 shadow-2xl will-change-[clip-path]">
           {videoSrc ? (
             <motion.video
               ref={videoRef}
@@ -156,8 +152,7 @@ const AboutBlurStatementVideo = ({
               preload="metadata"
               onClick={toggle}
               aria-label={imageAlt || undefined}
-              style={{ y: reduce ? 0 : y, top: `${-TRAVEL * 100}%`, height: `${(1 + 2 * TRAVEL) * 100}%` }}
-              className="absolute inset-x-0 w-full cursor-pointer object-cover will-change-transform"
+              className="h-full w-full cursor-pointer object-contain object-center rounded-[calc(var(--radius-image)-0.5rem)]"
             />
           ) : (
             <MotionMedia
@@ -165,8 +160,7 @@ const AboutBlurStatementVideo = ({
               alt={imageAlt}
               loading="lazy"
               decoding="async"
-              style={{ y: reduce ? 0 : y, top: `${-TRAVEL * 100}%`, height: `${(1 + 2 * TRAVEL) * 100}%` }}
-              className="absolute inset-x-0 w-full object-cover will-change-transform"
+              className="h-full w-full object-contain object-center rounded-[calc(var(--radius-image)-0.5rem)]"
             />
           )}
           {videoSrc && (
