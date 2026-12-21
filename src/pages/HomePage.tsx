@@ -1,8 +1,8 @@
-import HeroArchWordmark from "@/components/sections/hero/HeroArchWordmark";
+import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import AboutBlurStatementVideo from "@/components/sections/about/AboutBlurStatementVideo";
 import ServicesStackCards from "@/components/sections/features/ServicesStackCards";
 import MetricsArchBars from "@/components/sections/metrics/MetricsArchBars";
-import TestimonialStackPortraits from "@/components/sections/testimonial/TestimonialStackPortraits";
+import CardWheelSlider from "@/components/animation/CardWheelSlider";
 import FaqBlurAccordion from "@/components/sections/faq/FaqBlurAccordion";
 import ContactArchWindow from "@/components/sections/contact/ContactArchWindow";
 import LoaderArchRise from "@/components/loaders/LoaderArchRise";
@@ -14,15 +14,9 @@ export default function HomePage() {
         label="D3 Studio AI, Nashville"
       />
 
-      <div id="hero" data-webild-section="HeroArchWordmark" data-webild-section-id="HeroArchWordmark-1" data-section="hero" data-scene>
-        <HeroArchWordmark
+      <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero" data-scene>
+        <ScreenWellHero
           title="Structured AI for project governance"
-          rotatingWords={[
-            "governance",
-            "oversight",
-            "compliance"
-          ]}
-          rotateIn="middle"
           primaryButton={{
             text: "Explore Platform",
             href: "#services"
@@ -31,34 +25,15 @@ export default function HomePage() {
             text: "Contact Us",
             href: "#contact-arch-window"
           }}
-          items={[
-            {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9416cac2-638a-44ab-b3d2-566ae24dc88b.webp",
-              imageAlt: ""
-            },
-            {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
-              imageAlt: "//img1.wsimg.com/isteam/ip/7fa24ae4-7e80-4df8-a8c5-5ef1a32880a1/Copy%20of%20Portfolio%20Website%20(1).png/:/rs=w:1300,h:"
-            },
-            {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/743e34b2-441b-436a-a188-006db1a1a83d.webp",
-              imageAlt: "//img1.wsimg.com/isteam/ip/7fa24ae4-7e80-4df8-a8c5-5ef1a32880a1/Copy%20of%20Copy%20of%20Portfolio%20Website%20(1).png/:/"
-            },
-            {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/95521fb4-0961-4c61-a813-7b7b45ec560a.webp",
-              imageAlt: "//img1.wsimg.com/isteam/ip/7fa24ae4-7e80-4df8-a8c5-5ef1a32880a1/Copy%20of%20Portfolio%20Website%20(3).png/:/rs=w:1300,h:"
-            },
-            {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/2d51e2c7-0173-4e99-bd2f-02ecd5fa68e8.webp",
-              imageAlt: "//img1.wsimg.com/isteam/ip/7fa24ae4-7e80-4df8-a8c5-5ef1a32880a1/Home.png/:/rs=w:1300,h:800"
-            },
-            {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/06b19074-21bb-4e7a-8fad-ff7e7a9e3d11.webp",
-              imageAlt: ""
-            }
+          screens={[
+            "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9416cac2-638a-44ab-b3d2-566ae24dc88b.webp",
+            "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
+            "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/743e34b2-441b-436a-a188-006db1a1a83d.webp",
+            "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/95521fb4-0961-4c61-a813-7b7b45ec560a.webp",
+            "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/2d51e2c7-0173-4e99-bd2f-02ecd5fa68e8.webp",
+            "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/06b19074-21bb-4e7a-8fad-ff7e7a9e3d11.webp",
+            "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/c809ca6b-ec72-494b-9568-d827d48807c8.webp"
           ]}
-          introDelay={1.5}
-          featureImageSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/c809ca6b-ec72-494b-9568-d827d48807c8.webp"
         />
       </div>
 
@@ -151,8 +126,8 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="testimonial" data-webild-section="TestimonialStackPortraits" data-webild-section-id="TestimonialStackPortraits-1" data-section="testimonial">
-        <TestimonialStackPortraits
+      <div id="testimonial" data-webild-section="CardWheelSlider" data-webild-section-id="CardWheelSlider-1" data-section="testimonial">
+        <CardWheelSlider
           label="Trusted Excellence"
           items={[
             {
