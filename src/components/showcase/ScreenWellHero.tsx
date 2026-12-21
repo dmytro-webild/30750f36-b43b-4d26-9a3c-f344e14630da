@@ -29,10 +29,6 @@ const RING_GAP = 0.42;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const range = (v: number, a: number, b: number) => clamp01((v - a) / (b - a));
-const hash = (n: number) => {
-  const s = Math.sin(n * 127.1) * 43758.5453;
-  return s - Math.floor(s);
-};
 
 function makeRoundedMask() {
   const w = 640;
@@ -205,8 +201,8 @@ const ScreenWellHero = ({
         if (!material) {
           const map = isVideo ? base : base.clone();
           if (!isVideo) {
-            map.repeat.set(1, 0.72);
-            map.offset.set(0, 0.28 * hash(ring * 31 + slot));
+            map.repeat.set(1, 1);
+            map.offset.set(0, 0);
           }
           material = new THREE.MeshBasicMaterial({ map, alphaMap: roundedMask, color: 0xe6e6e6, transparent: true, depthTest: false, depthWrite: false });
           addWave(material);
@@ -315,13 +311,7 @@ const ScreenWellHero = ({
       camera.up.set(Math.sin(roll), 0, -Math.cos(roll));
       camera.lookAt(pointer.x * 0.9, camY - 10, pointer.y * 0.9);
 
-      for (const ring of rings) {
-        for (const child of ring.children) {
-          const mesh = child as THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
-          if (!mesh.userData.still) continue;
-          mesh.material.map!.offset.y = 0.28 * (0.5 + 0.5 * Math.sin(mesh.userData.phase + p * 14));
-        }
-      }
+
 
       const onCanvas = Math.abs(hover.x) <= 1 && Math.abs(hover.y) <= 1;
       filmWaves.update(now, hover.x * press.uAspect.value, hover.y, onCanvas);

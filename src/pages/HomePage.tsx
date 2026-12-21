@@ -10,18 +10,18 @@ export default function HomePage() {
   return (
     <>
       <LoaderArchRise
-        label="D3 Studio AI, Nashville"
+        label="D3 Studio AI, Platform Software"
       />
 
       <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero" data-scene>
         <ScreenWellHero
-          title="Precision Design & High-Impact Digital Systems"
+          title="AI-Powered Documentation & Strategic Analytics Platform"
           primaryButton={{
             text: "Explore Platform",
             href: "#services"
           }}
           secondaryButton={{
-            text: "Contact Us",
+            text: "Request Platform Demo",
             href: "#contact-arch-window"
           }}
           screens={[
@@ -38,11 +38,11 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutBlurStatementVideo" data-webild-section-id="AboutBlurStatementVideo-1" data-section="about">
         <AboutBlurStatementVideo
-          title="D3 Studio AI®, BUILT BY PEOPLE WHO DO THE WORK"
+          title="D3 Studio AI® — AUTOMATING COMPLEX DOCUMENTATION & TECHNICAL COMPLIANCE"
           imageSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp"
-          imageAlt="D3 Studio AI®, BUILT BY PEOPLE WHO DO THE WORK"
-          curveText="Strategic design & precision technology for business wins"
-          curveLabel="About D3 Studio AI"
+          imageAlt="D3 Studio AI Platform Interface"
+          curveText="AI analytics & software automation for high-stakes projects"
+          curveLabel="About The Platform"
           playLabel="Play overview"
           pauseLabel="Pause overview"
         />
@@ -50,53 +50,55 @@ export default function HomePage() {
 
       <div id="services" data-webild-section="ServicesStackCards" data-webild-section-id="ServicesStackCards-1" data-section="services" data-scene>
         <ServicesStackCards
-          title="Decades of Precision"
+          title="Software Solutions Suite"
           cta={{
-            text: "Get in Touch",
+            text: "Request Platform Demo",
             href: "#contact-arch-window"
           }}
           items={[
             {
-              title: "Senior Design Consulting",
-              description: "Focused on bids and product strategy to ensure business developers are first to market and win.",
+              title: "Automated Documentation Analysis",
+              description: "Ingest long-form specifications, contract terms, and proposals to automatically parse requirements, extract risks, and build compliance frameworks.",
               tags: [
-                "Strategy",
-                "Design",
-                "Bids"
+                "AI Parser",
+                "Specs & Bids",
+                "Automated Extraction"
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9964e104-5a8c-4f0e-a52c-3babdb5383ac.webp",
-              imageAlt: "Senior Design Consulting"
+              imageAlt: "Automated Documentation Analysis Platform Interface"
             },
             {
-              title: "Mission Critical Systems",
-              description: "Delivering complex platforms and high-stakes systems for government environments.",
+              title: "Strategic Decision Dashboards",
+              description: "Real-time executive summaries and analytical oversight tailored for high-stakes enterprise and public sector project teams.",
               tags: [
-                "GovTech",
-                "Enterprise"
+                "Analytics",
+                "Executive Oversight",
+                "GovTech"
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp",
-              imageAlt: "Mission Critical Systems"
+              imageAlt: "Strategic Decision Dashboard Interface"
             },
             {
-              title: "AI Operational Impact",
-              description: "Transforming unstructured documentation into actionable insights and strategic reports.",
+              title: "Compliance & Matrix Automation",
+              description: "Transform unstructured operational manuals and proposal requirements into structured, searchable compliance matrices in seconds.",
               tags: [
-                "AI Analytics",
-                "Insights",
-                "Automation"
+                "Compliance Matrix",
+                "Automation",
+                "Risk Intelligence"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/man-with-headphones-analyzes-online-statistics_53876-94865.jpg",
-              imageAlt: "Man with headphones analyzes online statistics"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9416cac2-638a-44ab-b3d2-566ae24dc88b.webp",
+              imageAlt: "Compliance Matrix Automation Interface"
             },
             {
-              title: "System Architecture & Compliance",
-              description: "Converting complex project documentation into structured compliance frameworks and executive summaries.",
+              title: "Mission-Critical System Integration",
+              description: "Seamlessly connect with your existing enterprise document repositories, legacy data stores, and secure SaaS workflows.",
               tags: [
-                "Compliance",
-                "Oversight"
+                "API Integration",
+                "Enterprise Security",
+                "Data Pipelines"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/working-office_1150-130.jpg",
-              imageAlt: "Working at the office"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
+              imageAlt: "Mission-Critical System Integration Interface"
             }
           ]}
         />
@@ -104,22 +106,23 @@ export default function HomePage() {
 
       <div id="metrics-arch-bars" data-webild-section="MetricsArchBars" data-webild-section-id="MetricsArchBars-1" data-section="metrics-arch-bars">
         <MetricsArchBars
-          title="Efficiency by the Numbers"
-          label="Our Impact"
+          title="Platform Impact by the Numbers"
+          label="Performance Metrics"
           items={[
             {
-              value: 36,
-              label: "Years of industry experience"
+              value: 90,
+              suffix: "%",
+              label: "Faster documentation analysis & review"
             },
             {
               value: 250,
               suffix: "+",
-              label: "Projects supported annually"
+              label: "Complex projects & proposals analyzed"
             },
             {
               value: 100,
               suffix: "%",
-              label: "Project precision & delivery"
+              label: "Automated compliance tracking & accuracy"
             }
           ]}
         />
@@ -127,32 +130,32 @@ export default function HomePage() {
 
       <div id="faq" data-webild-section="FaqBlurAccordion" data-webild-section-id="FaqBlurAccordion-1" data-section="faq">
         <FaqBlurAccordion
-          title="Common Questions"
-          description="Everything you need to know about our AI-driven platform. Have more questions? Reach out to mschmeltzer@d3studioai.com."
+          title="Platform FAQ"
+          description="Everything you need to know about our software solutions and automated documentation platform. Have more questions? Reach out to mschmeltzer@d3studioai.com."
           items={[
             {
-              title: "What does D3 Studio AI do?",
-              description: "We build mission-critical digital systems, senior design strategy, and AI-powered documentation analysis platforms."
+              title: "What does the D3 Studio AI platform do?",
+              description: "D3 Studio AI is a software platform that automates complex documentation analysis, transforms technical specifications into structured compliance matrices, and generates real-time strategic insights for enterprise and public sector projects."
             },
             {
-              title: "Can I integrate this with existing systems?",
-              description: "Yes, our platform is designed for enterprise environments and custom SaaS integration."
+              title: "How does the platform analyze project documentation?",
+              description: "Our proprietary AI engine parses long-form contracts, RFPs, and engineering specs to extract requirements, highlight risks, and generate executive summaries in seconds."
             },
             {
-              title: "Who is D3 Studio AI for?",
-              description: "Public sector business developers and commercial organizations needing high-precision digital systems and strategic design."
+              title: "Can the platform integrate with our existing workflows?",
+              description: "Yes, D3 Studio AI offers secure API integrations, custom connectors, and SaaS deployments compatible with enterprise document repositories."
             },
             {
-              title: "How does the platform handle documentation analysis?",
-              description: "Our AI engine analyzes project specifications, contract terms, and historical data to extract key insights and compliance flags."
+              title: "Who is the D3 Studio AI platform built for?",
+              description: "It is designed for proposal teams, government contractors, program managers, and enterprise decision-makers who manage high-complexity technical documentation and compliance."
             },
             {
-              title: "What security standards are enforced for project data?",
-              description: "D3 Studio AI adheres to enterprise-grade security protocols, ensuring all project documentation and analytical outputs remain protected and compliant."
+              title: "What security standards are enforced for enterprise data?",
+              description: "The platform adheres to strict enterprise-grade encryption and security protocols, ensuring all uploaded specs and analytical outputs remain private and secure."
             },
             {
-              title: "How quickly can analytical reports be generated?",
-              description: "Structured oversight reports and analytical summaries are compiled in minutes, reducing manual review cycles and accelerating strategic decision-making."
+              title: "How quickly can we deploy the software?",
+              description: "Our platform offers rapid onboarding with immediate access to pre-built analysis templates and customizable compliance matrix workflows."
             }
           ]}
         />
@@ -160,24 +163,24 @@ export default function HomePage() {
 
       <div id="contact-arch-window" data-webild-section="ContactArchWindow" data-webild-section-id="ContactArchWindow-1" data-section="contact-arch-window">
         <ContactArchWindow
-          title="Ready to Get to Market First and Win?"
-          description="Turn complex documentation into actionable strategy and analytical reports. Contact D3 Studio AI in Nashville today."
+          title="Ready to Accelerate Your Documentation & Bids?"
+          description="Turn complex project documentation into actionable compliance matrices and strategic insights. Contact D3 Studio AI today."
           projectTypes={[
-            "System Architecture",
-            "Data & Analytics",
-            "Oversight Reporting",
-            "Platform Integration"
+            "Platform Demo",
+            "Documentation Parser",
+            "Compliance Engine",
+            "Enterprise Integration"
           ]}
-          submitText="Send Message"
-          successTitle="Message Sent Successfully"
-          successDescription="Thank you for contacting D3 Studio AI. We will respond promptly to your inquiry."
+          submitText="Request Demo"
+          successTitle="Demo Request Received"
+          successDescription="Thank you for contacting D3 Studio AI. Our software team will reach out promptly to schedule your demo."
           sendingText="Sending..."
           errorText="Not sent, please try again"
           fields={{
             name: "Full Name",
             email: "Work Email",
-            projectType: "Service Required",
-            message: "Project Details"
+            projectType: "Solution Required",
+            message: "Platform Requirements"
           }}
         />
       </div>
