@@ -35,21 +35,21 @@ type ServicesStackCardsProps = {
 };
 
 const defaultItems: Service[] = [
-  { title: "RFP Intake", description: "Automate bid intake, document parsing, furniture spec line items, and client requirements into structured dealership project workflows.", tags: ["RFP Automation", "Bid Processing", "Spec Ingestion"], imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9964e104-5a8c-4f0e-a52c-3babdb5383ac.webp", imageAlt: "RFP Intake Interface" },
-  { title: "Concept Canvas", description: "Collaborate on early-stage commercial space planning, furniture layout options, and visual client proposals on a shared canvas.", tags: ["Space Planning", "Layout Concepts", "Visual Proposals"], imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp", imageAlt: "Concept Canvas Interface" },
-  { title: "Moodboard", description: "Curate finish palettes, textile options, wood veneers, laminate selections, and manufacturer product finishes into visual boards.", tags: ["Material Palettes", "Textiles & Veneers", "Visual Styling"], imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9416cac2-638a-44ab-b3d2-566ae24dc88b.webp", imageAlt: "Moodboard Interface" },
+  { title: "RFP Intake", description: "Automate bid intake, document parsing, furniture spec line items, and client requirements into structured dealership project workflows.", tags: ["RFP Automation", "Bid Processing", "Spec Ingestion"], imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9964e104-5a8c-4f0e-a52c-3babdb5383ac.webp?_wi=1", imageAlt: "RFP Intake Interface" },
+  { title: "Concept Canvas", description: "Collaborate on early-stage commercial space planning, furniture layout options, and visual client proposals on a shared canvas.", tags: ["Space Planning", "Layout Concepts", "Visual Proposals"], imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp?_wi=1", imageAlt: "Concept Canvas Interface" },
+  { title: "Moodboard", description: "Curate finish palettes, textile options, wood veneers, laminate selections, and manufacturer product finishes into visual boards.", tags: ["Material Palettes", "Textiles & Veneers", "Visual Styling"], imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9416cac2-638a-44ab-b3d2-566ae24dc88b.webp?_wi=1", imageAlt: "Moodboard Interface" },
   {
     title: "Render Canvas",
     description: "Generate high-fidelity 3D spatial visual renderings and real-time furniture model placements to showcase designs before ordering.",
     tags: ["3D Rendering", "Spatial Layout", "3D Product Specs"],
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp?_wi=1",
     imageAlt: "Render Canvas Interface",
     beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp",
     afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
     beforeLabel: "2D Floorplan Concept",
     afterLabel: "3D Render Canvas",
   },
-  { title: "Schedule", description: "Track furniture specification schedules, vendor lead times, manufacturer orders, ship dates, and project milestones in real time.", tags: ["Spec Scheduling", "Order Lead Times", "Project Milestones"], imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/743e34b2-441b-436a-a188-006db1a1a83d.webp", imageAlt: "Schedule Tool Interface" },
+  { title: "Schedule", description: "Track furniture specification schedules, vendor lead times, manufacturer orders, ship dates, and project milestones in real time.", tags: ["Spec Scheduling", "Order Lead Times", "Project Milestones"], imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/743e34b2-441b-436a-a188-006db1a1a83d.webp?_wi=1", imageAlt: "Schedule Tool Interface" },
 ];
 
 type CardProps = { item: Service; index: number; last: boolean; reduce: boolean };
