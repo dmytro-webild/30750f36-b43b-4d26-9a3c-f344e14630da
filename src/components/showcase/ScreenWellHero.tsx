@@ -61,7 +61,7 @@ function makeCurvedScreen(width: number, height: number) {
 const ScreenWellHero = ({
   label,
   screens = [],
-  title = "The Workflow Platform Built for Contract Furniture Dealerships",
+  title = "The commercial furniture workflow platform: one record from first request to closeout, so your team can win more work without hiring",
   primaryButton,
   secondaryButton,
   length = 3,
@@ -362,7 +362,7 @@ const ScreenWellHero = ({
               {label}
             </p>
           )}
-          <h1 className={cn("max-w-[14ch] text-balance text-[length:var(--text-h1)] md:text-[clamp(3rem,6vw,5.5rem)] leading-[1.02] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)] text-foreground [filter:drop-shadow(0_10px_40px_color-mix(in_srgb,var(--background)_70%,transparent))]", titleClassName)}>
+          <h1 className={cn("max-w-[28ch] text-balance text-[length:var(--text-h1)] md:text-[clamp(2.2rem,4vw,4.2rem)] leading-[1.08] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)] text-foreground [filter:drop-shadow(0_10px_40px_color-mix(in_srgb,var(--background)_70%,transparent))]", titleClassName)}>
             {title}
           </h1>
           {(primaryButton || secondaryButton) && (
