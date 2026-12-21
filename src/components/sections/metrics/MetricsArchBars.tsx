@@ -21,8 +21,8 @@ const TINTS = ["bg-tint-1", "bg-tint-2", "bg-tint-3"];
 
 const DEFAULT_ITEMS: Metric[] = [
   { value: 75, suffix: "%", label: "Faster RFP parsing & proposal turnaround" },
-  { value: 500, suffix: "+", label: "Commercial furniture lines & finish swatches integrated" },
-  { value: 100, suffix: "%", label: "Specification accuracy from intake to install schedule" },
+  { value: 5, suffix: " Tools", label: "Core workflow modules integrated in one record" },
+  { value: 1, suffix: " Record", label: "Unified platform from first request to closeout" },
 ];
 
 const columns = (count: number) => {

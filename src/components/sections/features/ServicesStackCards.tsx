@@ -23,10 +23,10 @@ type ServicesStackCardsProps = {
 
 const defaultItems: Service[] = [
   { title: "RFP Intake", description: "Automate bid intake, document parsing, furniture spec line items, and client requirements into structured dealership project workflows.", tags: ["RFP Automation", "Bid Processing", "Spec Ingestion"] },
-  { title: "Concept Canvas", description: "Collaborate on early-stage commercial space planning, furniture layout options, and initial visual client proposals on a shared canvas.", tags: ["Space Planning", "Layout Concepts", "Visual Proposals"] },
-  { title: "Moodboard", description: "Curate finish palettes, textile upholstery swatches, wood veneers, laminate options, and manufacturer product finishes into visual boards.", tags: ["Finish Swatches", "Textiles & Veneers", "Material Palettes"] },
+  { title: "Concept Canvas", description: "Collaborate on early-stage commercial space planning, furniture layout options, and visual client proposals on a shared canvas.", tags: ["Space Planning", "Layout Concepts", "Visual Proposals"] },
+  { title: "Moodboard", description: "Curate finish palettes, textile options, wood veneers, laminate selections, and manufacturer product finishes into visual boards.", tags: ["Material Palettes", "Textiles & Veneers", "Visual Styling"] },
   { title: "Render Canvas", description: "Generate high-fidelity 3D spatial visual renderings and real-time furniture model placements to showcase designs before ordering.", tags: ["3D Rendering", "Spatial Layout", "3D Product Specs"] },
-  { title: "Schedule", description: "Track furniture specification schedules, vendor lead times, manufacturer orders, ship dates, and installation timelines in real time.", tags: ["Spec Scheduling", "Order Lead Times", "Delivery & Install"] },
+  { title: "Schedule", description: "Track furniture specification schedules, vendor lead times, manufacturer orders, ship dates, and project milestones in real time.", tags: ["Spec Scheduling", "Order Lead Times", "Project Milestones"] },
 ];
 
 type CardProps = { item: Service; index: number; last: boolean; reduce: boolean };
