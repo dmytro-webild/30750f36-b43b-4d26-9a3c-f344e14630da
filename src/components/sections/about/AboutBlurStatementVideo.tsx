@@ -23,7 +23,7 @@ type AboutBlurStatementVideoProps = {
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
 const AboutBlurStatementVideo = ({
-  title = "The commercial furniture workflow platform: one record from first request to closeout, so your team can win more work without hiring",
+  title = "WHY BUILD IT, WHEN YOU CAN BUY IT",
   curveLabel = "About the platform",
   imageSrc = "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp",
   imageAlt = "Contract Furniture Dealership Workflow Platform Interface",
@@ -158,47 +158,85 @@ const AboutBlurStatementVideo = ({
         </motion.div>
       </div>
 
-      <div className="mx-auto mt-12 w-[var(--container)] grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="mx-auto mt-12 w-[var(--container)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-6">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: kit.base, ease: kit.ease }}
-          className="rounded-[var(--radius-card)] bg-tint-1 p-6 md:p-8 border border-foreground/10"
+          className="rounded-[var(--radius-card)] bg-tint-1 p-5 md:p-6 border border-foreground/10 flex flex-col justify-between"
         >
-          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 01</span>
-          <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold mb-3">RFP Intake</h3>
-          <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed">
-            Automate bid intake, document parsing, furniture spec line items, and client requirements directly into active dealership project workflows.
-          </p>
+          <div>
+            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 01</span>
+            <h3 className="text-[length:var(--text-h3)] font-[family-name:var(--font-heading)] font-semibold mb-2">RFP Intake</h3>
+            <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed text-sm">
+              Automate bid intake, document parsing, furniture spec line items, and client requirements directly into active dealership project workflows.
+            </p>
+          </div>
         </motion.div>
 
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: kit.base, ease: kit.ease, delay: 0.08 }}
-          className="rounded-[var(--radius-card)] bg-tint-2 p-6 md:p-8 border border-foreground/10"
+          transition={{ duration: kit.base, ease: kit.ease, delay: 0.05 }}
+          className="rounded-[var(--radius-card)] bg-tint-2 p-5 md:p-6 border border-foreground/10 flex flex-col justify-between"
         >
-          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 02</span>
-          <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold mb-3">Concept Canvas & Moodboard</h3>
-          <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed">
-            Collaborate on commercial space planning, furniture layouts, visual proposals, and material finish palettes on a single interactive canvas.
-          </p>
+          <div>
+            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 02</span>
+            <h3 className="text-[length:var(--text-h3)] font-[family-name:var(--font-heading)] font-semibold mb-2">Concept Canvas</h3>
+            <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed text-sm">
+              Collaborate on early-stage commercial space planning, furniture layout options, and visual client proposals on a shared canvas.
+            </p>
+          </div>
         </motion.div>
 
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: kit.base, ease: kit.ease, delay: 0.16 }}
-          className="rounded-[var(--radius-card)] bg-tint-3 p-6 md:p-8 border border-foreground/10"
+          transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
+          className="rounded-[var(--radius-card)] bg-tint-3 p-5 md:p-6 border border-foreground/10 flex flex-col justify-between"
         >
-          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 03</span>
-          <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold mb-3">Render Canvas & Schedule</h3>
-          <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed">
-            Generate high-fidelity 3D spatial visual renderings and track specification schedules, vendor lead times, and project milestones in real time.
-          </p>
+          <div>
+            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 03</span>
+            <h3 className="text-[length:var(--text-h3)] font-[family-name:var(--font-heading)] font-semibold mb-2">Moodboard</h3>
+            <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed text-sm">
+              Curate finish palettes, textile options, wood veneers, laminate selections, and manufacturer product finishes into visual boards.
+            </p>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
+          className="rounded-[var(--radius-card)] bg-tint-1 p-5 md:p-6 border border-foreground/10 flex flex-col justify-between"
+        >
+          <div>
+            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 04</span>
+            <h3 className="text-[length:var(--text-h3)] font-[family-name:var(--font-heading)] font-semibold mb-2">Render Canvas</h3>
+            <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed text-sm">
+              Generate high-fidelity 3D spatial visual renderings with interactive before and after slider comparison.
+            </p>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
+          className="rounded-[var(--radius-card)] bg-tint-2 p-5 md:p-6 border border-foreground/10 flex flex-col justify-between"
+        >
+          <div>
+            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 05</span>
+            <h3 className="text-[length:var(--text-h3)] font-[family-name:var(--font-heading)] font-semibold mb-2">Schedule</h3>
+            <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed text-sm">
+              Manage line-item specification schedules, vendor lead times, manufacturer orders, ship dates, and project milestones in real time.
+            </p>
+          </div>
         </motion.div>
       </div>
     </section>
