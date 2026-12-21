@@ -20,9 +20,9 @@ type MetricsArchBarsProps = {
 const TINTS = ["bg-tint-1", "bg-tint-2", "bg-tint-3"];
 
 const DEFAULT_ITEMS: Metric[] = [
-  { value: 140, suffix: "+", label: "Brands launched" },
-  { value: 12, label: "Years in Lisbon" },
-  { value: 98, suffix: "%", label: "Clients who return" },
+  { value: 75, suffix: "%", label: "Faster RFP parsing & proposal turnaround" },
+  { value: 500, suffix: "+", label: "Commercial furniture lines & finish swatches integrated" },
+  { value: 100, suffix: "%", label: "Specification accuracy from intake to install schedule" },
 ];
 
 const columns = (count: number) => {

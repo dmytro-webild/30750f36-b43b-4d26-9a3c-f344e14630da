@@ -14,7 +14,7 @@ export default function Layout() {
               href: "#about"
             },
             {
-              name: "Design Platform",
+              name: "Platform Tools",
               href: "#services"
             },
             {
@@ -65,11 +65,11 @@ export default function Layout() {
               href: "#"
             }
           ]}
-          message="Ready to transform your workflow with our design platform?"
-          messageMuted="Empower product teams to design, prototype, and scale cohesive visual systems with D3 Studio."
+          message="Ready to transform your contract furniture dealership workflow?"
+          messageMuted="Empower sales, design, and operations teams with RFP intake, concept canvas, moodboards, render canvas, and specification scheduling."
           email="mschmeltzer@d3studioai.com"
-          newsletterTitle="Stay updated with design platform releases"
-          newsletterDescription="Monthly updates on canvas design tools, design system tokens, and interactive prototyping features."
+          newsletterTitle="Stay updated with dealership workflow releases"
+          newsletterDescription="Monthly updates on contract furniture software features, RFP automation, and 3D rendering canvas tools."
           submitText="Subscribe"
           links={[
             {
@@ -77,7 +77,7 @@ export default function Layout() {
               href: "#about"
             },
             {
-              text: "Design Platform",
+              text: "Platform Tools",
               href: "#services"
             },
             {
@@ -91,8 +91,8 @@ export default function Layout() {
           ]}
           copyright="© 2026 D3 Studio. All rights reserved."
           namePlaceholder="Your Name"
-          emailPlaceholder="Your Email Address"
-          successText="Thank you for subscribing to D3 Studio design platform updates."
+          emailPlaceholder="Your Work Email"
+          successText="Thank you for subscribing to D3 Studio dealership platform updates."
           sendingText="Sending..."
           errorText="Submission failed. Please try again."
         />

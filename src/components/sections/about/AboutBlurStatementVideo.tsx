@@ -24,11 +24,11 @@ type AboutBlurStatementVideoProps = {
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
 const AboutBlurStatementVideo = ({
-  title = "D3 Studio® — A design platform for building bold digital products and interactive systems.",
-  curveText = "Interactive design platform & canvas layout tools",
+  title = "D3 Studio® — A workflow platform built to streamline contract furniture dealerships.",
+  curveText = "Integrated RFP intake, concept canvas, moodboards, render canvas & schedules",
   curveLabel = "About the platform",
-  imageSrc = "https://images.pexels.com/photos/32897779/pexels-photo-32897779.jpeg?auto=compress&cs=tinysrgb&w=1600",
-  imageAlt = "Design platform interface screenshot",
+  imageSrc = "https://img.b2bpic.net/free-photo/busy-lady-elaborating-design-flat_1262-18806.jpg",
+  imageAlt = "Busy lady elaborating design for flat",
   videoSrc,
   playLabel = "Play film",
   pauseLabel = "Pause film",
