@@ -59,36 +59,16 @@ const ServiceCard = ({ item, index, last, reduce }: CardProps) => {
           style={{ scale }}
           className={cn("relative origin-top overflow-hidden rounded-[var(--radius-card)] text-deep", tints[index % tints.length])}
         >
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-[var(--gap)] gap-y-[clamp(1.5rem,3vw,2.5rem)] p-[clamp(1.25rem,2.6vw,2.5rem)] lg:min-h-[clamp(22rem,30vw,28rem)] lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-x-[var(--gap)] gap-y-[clamp(1.25rem,2.5vw,2rem)] p-[clamp(1.25rem,2.6vw,2.5rem)] lg:min-h-[clamp(20rem,28vw,26rem)] lg:grid-cols-12 lg:items-center">
             <motion.p
               aria-hidden="true"
               variants={blur}
               custom={0.05}
-              className="col-start-1 row-start-1 whitespace-nowrap text-[length:var(--text-small)] font-medium leading-none tabular-nums opacity-70 lg:col-span-7"
+              className="col-span-1 text-[length:var(--text-small)] font-medium leading-none tabular-nums opacity-70 lg:col-span-12"
             >
               {String(index + 1).padStart(2, "0")}
             </motion.p>
-            {item.imageSrc && (
-              <div className="col-start-2 row-start-1 aspect-[3/4] w-[clamp(5rem,22vw,7rem)] overflow-hidden rounded-t-full rounded-b-[var(--radius-image)] lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:aspect-auto lg:h-full lg:min-h-[clamp(16rem,24vw,22rem)] lg:w-full">
-                <motion.div
-                  variants={{
-                    hidden: { clipPath: "inset(100% 0% 0% 0%)" },
-                    shown: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: kit.slow, ease: kit.easeInOut, delay: 0.15 } },
-                  }}
-                  className="relative h-full w-full overflow-hidden"
-                >
-                  <MotionMedia
-                    src={item.imageSrc}
-                    alt={item.imageAlt ?? ""}
-                    loading="lazy"
-                    decoding="async"
-                    variants={{ hidden: { scale: 1.12 }, shown: { scale: 1, transition: { duration: kit.slow, ease: kit.ease, delay: 0.15 } } }}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                </motion.div>
-              </div>
-            )}
-            <div className="col-span-2 row-start-2 flex min-w-0 flex-col gap-[clamp(0.75rem,1.4vw,1.25rem)] self-end lg:col-span-7 lg:row-start-2">
+            <div className="col-span-1 flex min-w-0 flex-col gap-[clamp(0.75rem,1.4vw,1.25rem)] lg:col-span-5">
               <motion.h3
                 variants={blur}
                 custom={0.1}
@@ -114,6 +94,26 @@ const ServiceCard = ({ item, index, last, reduce }: CardProps) => {
                 </motion.div>
               )}
             </div>
+            {item.imageSrc && (
+              <div className="col-span-1 w-full lg:col-span-7 lg:col-start-6">
+                <motion.div
+                  variants={{
+                    hidden: { clipPath: "inset(100% 0% 0% 0%)" },
+                    shown: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: kit.slow, ease: kit.easeInOut, delay: 0.15 } },
+                  }}
+                  className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-image)] border border-foreground/10 bg-background/50 shadow-lg"
+                >
+                  <MotionMedia
+                    src={item.imageSrc}
+                    alt={item.imageAlt ?? ""}
+                    loading="lazy"
+                    decoding="async"
+                    variants={{ hidden: { scale: 1.05 }, shown: { scale: 1, transition: { duration: kit.slow, ease: kit.ease, delay: 0.15 } } }}
+                    className="absolute inset-0 h-full w-full object-cover object-top"
+                  />
+                </motion.div>
+              </div>
+            )}
           </div>
           <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-black" />
         </motion.div>

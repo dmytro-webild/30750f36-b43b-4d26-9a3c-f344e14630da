@@ -14,7 +14,7 @@ export default function Layout() {
               href: "#about"
             },
             {
-              name: "Services",
+              name: "Platform Solutions",
               href: "#services"
             },
             {
@@ -65,11 +65,11 @@ export default function Layout() {
               href: "#"
             }
           ]}
-          message="Ready to get to market first and win?"
-          messageMuted="Turn complex project documentation into actionable insights and strategic reports."
+          message="Ready to streamline complex documentation and win more bids?"
+          messageMuted="Transform technical specifications and contracts into automated compliance matrices and strategic insights with D3 Studio AI."
           email="mschmeltzer@d3studioai.com"
-          newsletterTitle="Stay ahead with strategic tech insights"
-          newsletterDescription="Monthly insights on system architecture, strategic design, and AI platforms."
+          newsletterTitle="Stay ahead with strategic software insights"
+          newsletterDescription="Monthly updates on AI documentation analysis, compliance automation, and enterprise platform features."
           submitText="Subscribe"
           links={[
             {
