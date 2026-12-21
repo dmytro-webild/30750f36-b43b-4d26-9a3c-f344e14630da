@@ -1,4 +1,4 @@
-import { Fragment, useId, useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -10,7 +10,6 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type AboutBlurStatementVideoProps = {
   title?: string;
-  curveText?: string;
   curveLabel?: string;
   imageSrc?: string;
   imageAlt?: string;
@@ -25,13 +24,12 @@ const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
 const AboutBlurStatementVideo = ({
   title = "The commercial furniture workflow platform: one record from first request to closeout, so your team can win more work without hiring",
-  curveText = "RFP INTAKE • CONCEPT CANVAS • MOODBOARD • RENDER CANVAS • SCHEDULE",
   curveLabel = "About the platform",
-  imageSrc = "https://img.b2bpic.net/free-photo/busy-lady-elaborating-design-flat_1262-18806.jpg",
+  imageSrc = "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp",
   imageAlt = "Contract Furniture Dealership Workflow Platform Interface",
   videoSrc,
-  playLabel = "Play film",
-  pauseLabel = "Pause film",
+  playLabel = "Play overview",
+  pauseLabel = "Pause overview",
   ariaLabel,
   className,
 }: AboutBlurStatementVideoProps) => {
@@ -44,7 +42,6 @@ const AboutBlurStatementVideo = ({
   const inView = useInView(titleRef, { once: true, margin: "0px 0px -10% 0px" });
   const shown = reduce || inView;
   const words = title.split(/\s+/).filter(Boolean);
-  const pathId = useId().replace(/:/g, "");
 
   const grow = useScroll({ target: mediaRef, offset: ["start end", "start start"] });
   const clipPath = useTransform(grow.scrollYProgress, (p) => {
@@ -67,30 +64,10 @@ const AboutBlurStatementVideo = ({
   return (
     <section
       aria-label={ariaLabel ?? title}
-      className={cn("relative rounded-t-[50vw] bg-background pb-[var(--section-space)] text-foreground [:has(>&)]:bg-transparent!", className)}
+      className={cn("relative bg-background pb-[var(--section-space)] text-foreground [:has(>&)]:bg-transparent!", className)}
     >
-      <div className="relative aspect-[2/1] w-full">
-        {curveText && (
-          <motion.svg
-            viewBox="0 0 1000 500"
-            aria-hidden="true"
-            initial={reduce ? false : { opacity: 0, scale: 0.9, rotate: -6 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 1.6, ease: kit.ease }}
-            className="absolute inset-0 h-full w-full origin-bottom overflow-visible"
-          >
-            <defs>
-              <path id={pathId} d="M 100 500 A 400 400 0 0 1 900 500" fill="none" />
-            </defs>
-            <text fill="currentColor" fontSize={38} textAnchor="middle" letterSpacing="0.12em" className="[font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">
-              <textPath href={`#${pathId}`} startOffset="50%">
-                {curveText}
-              </textPath>
-            </text>
-          </motion.svg>
-        )}
-        <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 pb-[clamp(1rem,3vw,3rem)] lg:gap-4">
+      <div className="relative pt-16 pb-8 w-full flex flex-col items-center justify-center text-center">
+        <div className="flex flex-col items-center gap-3">
           <motion.svg
             viewBox="0 0 40 40"
             aria-hidden="true"
@@ -98,12 +75,12 @@ const AboutBlurStatementVideo = ({
             whileInView={{ rotate: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 1.2, ease: kit.ease }}
-            className="size-6 lg:size-8"
+            className="size-6 lg:size-8 text-foreground/70"
           >
             <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" strokeWidth="1" />
             <path d="M20 8v24M8 20h24" stroke="currentColor" strokeWidth="1" />
           </motion.svg>
-          <div className="h-8 w-px lg:h-12">
+          <div className="h-8 w-px">
             <DrawOnScroll d="M0.5 0 V48" viewBox="0 0 1 48" strokeWidth={1} className="h-full text-current opacity-50" />
           </div>
           {curveLabel && (
@@ -112,15 +89,15 @@ const AboutBlurStatementVideo = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.6 }}
               transition={{ duration: kit.base, ease: kit.ease }}
-              className="flex items-center gap-2 text-center text-[length:var(--text-small)] font-medium leading-none text-muted-foreground before:h-3 before:w-2.5 before:shrink-0 before:rounded-t-full before:bg-tint-3 before:content-['']"
+              className="flex items-center gap-2 text-center text-[length:var(--text-small)] font-mono uppercase tracking-[var(--label-tracking)] text-muted-foreground before:h-2.5 before:w-2.5 before:shrink-0 before:rounded-full before:bg-primary before:content-['']"
             >
               {curveLabel.replace(/^\(\s*|\s*\)$/g, "")}
             </motion.p>
           )}
         </div>
       </div>
-      <div className="mx-auto w-[var(--container)] pb-[clamp(2rem,4vw,3.5rem)] pt-[clamp(2.5rem,6vw,5rem)]">
-        <h2 ref={titleRef} className="max-w-[22em] text-balance text-[length:var(--text-h2)] leading-[1.08] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
+      <div className="mx-auto w-[var(--container)] pb-[clamp(2rem,4vw,3.5rem)] pt-2 text-center flex justify-center">
+        <h2 ref={titleRef} className="max-w-[28em] text-balance text-[length:var(--text-h2)] leading-[1.08] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
           <p className="sr-only">{title}</p>
           <div aria-hidden="true">
             {words.map((word, index) => (
@@ -139,7 +116,7 @@ const AboutBlurStatementVideo = ({
           </div>
         </h2>
       </div>
-      <div ref={mediaRef} className="relative min-h-[60vh] lg:min-h-[75vh] w-full flex items-center justify-center py-4 px-2">
+      <div ref={mediaRef} className="relative min-h-[50vh] lg:min-h-[65vh] w-full flex items-center justify-center py-4 px-2">
         <motion.div data-nav-dark style={reduce ? undefined : { clipPath }} className="relative aspect-[16/10] w-full max-w-[var(--container)] overflow-hidden rounded-[var(--radius-image)] border border-foreground/15 bg-black/80 p-2 md:p-4 shadow-2xl will-change-[clip-path]">
           {videoSrc ? (
             <motion.video
@@ -181,7 +158,7 @@ const AboutBlurStatementVideo = ({
         </motion.div>
       </div>
 
-      <div className="mx-auto mt-12 w-[var(--container)] grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="mx-auto mt-12 w-[var(--container)] grid grid-cols-1 md:grid-cols-3 gap-6">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -189,10 +166,10 @@ const AboutBlurStatementVideo = ({
           transition={{ duration: kit.base, ease: kit.ease }}
           className="rounded-[var(--radius-card)] bg-tint-1 p-6 md:p-8 border border-foreground/10"
         >
-          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Workflow Module 01</span>
-          <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold mb-3">Automated RFP Intake</h3>
+          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 01</span>
+          <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold mb-3">RFP Intake</h3>
           <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed">
-            Instantly parse incoming client bid packages, architectural schedule requirements, and furniture line items directly into structured project records without tedious manual entry.
+            Automate bid intake, document parsing, furniture spec line items, and client requirements directly into active dealership project workflows.
           </p>
         </motion.div>
 
@@ -200,13 +177,27 @@ const AboutBlurStatementVideo = ({
           initial={reduce ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
+          transition={{ duration: kit.base, ease: kit.ease, delay: 0.08 }}
           className="rounded-[var(--radius-card)] bg-tint-2 p-6 md:p-8 border border-foreground/10"
         >
-          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Workflow Module 02</span>
-          <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold mb-3">Dedicated Schedule Management</h3>
+          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 02</span>
+          <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold mb-3">Concept Canvas & Moodboard</h3>
           <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed">
-            Maintain complete visibility over furniture line-item schedules, manufacturer order lead times, vendor ship dates, delivery phases, and installation timelines from start to closeout.
+            Collaborate on commercial space planning, furniture layouts, visual proposals, and material finish palettes on a single interactive canvas.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: kit.base, ease: kit.ease, delay: 0.16 }}
+          className="rounded-[var(--radius-card)] bg-tint-3 p-6 md:p-8 border border-foreground/10"
+        >
+          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block mb-2">Platform Module 03</span>
+          <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold mb-3">Render Canvas & Schedule</h3>
+          <p className="text-[length:var(--text-body)] opacity-80 leading-relaxed">
+            Generate high-fidelity 3D spatial visual renderings and track specification schedules, vendor lead times, and project milestones in real time.
           </p>
         </motion.div>
       </div>

@@ -1,18 +1,15 @@
 import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import AboutBlurStatementVideo from "@/components/sections/about/AboutBlurStatementVideo";
 import ServicesStackCards from "@/components/sections/features/ServicesStackCards";
+import ClientShareSection from "@/components/sections/features/ClientShareSection";
+import DealershipTeamSection from "@/components/sections/about/DealershipTeamSection";
 import MetricsArchBars from "@/components/sections/metrics/MetricsArchBars";
 import FaqBlurAccordion from "@/components/sections/faq/FaqBlurAccordion";
 import ContactArchWindow from "@/components/sections/contact/ContactArchWindow";
-import LoaderArchRise from "@/components/loaders/LoaderArchRise";
 
 export default function HomePage() {
   return (
     <>
-      <LoaderArchRise
-        label="The commercial furniture workflow platform: one record from first request to closeout, so your team can win more work without hiring"
-      />
-
       <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero" data-scene>
         <ScreenWellHero
           title="The commercial furniture workflow platform: one record from first request to closeout, so your team can win more work without hiring"
@@ -41,7 +38,6 @@ export default function HomePage() {
           title="The commercial furniture workflow platform: one record from first request to closeout, so your team can win more work without hiring"
           imageSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp"
           imageAlt="Contract Furniture Dealership Workflow Platform Interface"
-          curveText="RFP INTAKE • CONCEPT CANVAS • MOODBOARD • RENDER CANVAS • SCHEDULE"
           curveLabel="About The Platform"
           playLabel="Play overview"
           pauseLabel="Pause overview"
@@ -69,7 +65,7 @@ export default function HomePage() {
             },
             {
               title: "Concept Canvas",
-              description: "Collaborate on early-stage commercial space planning, furniture layout options, and initial visual client proposals on a shared canvas.",
+              description: "Collaborate on early-stage commercial space planning, furniture layout options, and visual client proposals on a shared canvas.",
               tags: [
                 "Space Planning",
                 "Layout Concepts",
@@ -80,11 +76,11 @@ export default function HomePage() {
             },
             {
               title: "Moodboard",
-              description: "Curate finish palettes, textile upholstery swatches, wood veneers, laminate options, and manufacturer product finishes into visual boards.",
+              description: "Curate finish palettes, textile options, wood veneers, laminate selections, and manufacturer product finishes into visual boards.",
               tags: [
-                "Finish Swatches",
+                "Material Palettes",
                 "Textiles & Veneers",
-                "Material Palettes"
+                "Visual Styling"
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9416cac2-638a-44ab-b3d2-566ae24dc88b.webp",
               imageAlt: "Moodboard Interface"
@@ -101,17 +97,33 @@ export default function HomePage() {
               imageAlt: "Render Canvas Interface"
             },
             {
-              title: "Dedicated Schedule Section",
-              description: "Manage line-item specification schedules, manufacturer order lead times, vendor ship dates, delivery phases, and installation timelines in real time—maintaining one record from first request to closeout.",
+              title: "Schedule",
+              description: "Manage line-item specification schedules, manufacturer order lead times, vendor ship dates, and project milestones in real time—maintaining one record from first request to closeout.",
               tags: [
                 "Spec Scheduling",
                 "Order Lead Times",
-                "Delivery & Install"
+                "Project Milestones"
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/743e34b2-441b-436a-a188-006db1a1a83d.webp",
               imageAlt: "Furniture Specification Schedule Tool Interface"
             }
           ]}
+        />
+      </div>
+
+      <div id="client-collaboration" data-webild-section="ClientShareSection" data-webild-section-id="ClientShareSection-1" data-section="client-collaboration">
+        <ClientShareSection
+          title="Shareable with your client from start to finish for direct feedback"
+          subtitle="Give your clients full visibility into their project. Share live layout concepts, moodboards, 3D renderings, and schedules for seamless real-time collaboration."
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/95521fb4-0961-4c61-a813-7b7b45ec560a.webp"
+          imageAlt="Contract Furniture Dealership Client Sharing Interface"
+        />
+      </div>
+
+      <div id="team" data-webild-section="DealershipTeamSection" data-webild-section-id="DealershipTeamSection-1" data-section="team">
+        <DealershipTeamSection
+          title="Built for Dealership Teams"
+          subtitle="Empower sales, design, specification, and operations teams to work together in one unified platform."
         />
       </div>
 
@@ -126,14 +138,14 @@ export default function HomePage() {
               label: "Faster RFP parsing & proposal turnaround"
             },
             {
-              value: 500,
-              suffix: "+",
-              label: "Commercial furniture lines & finish swatches integrated"
+              value: 5,
+              suffix: " Tools",
+              label: "Core workflow modules integrated in one record"
             },
             {
-              value: 100,
-              suffix: "%",
-              label: "Specification accuracy from intake to install schedule"
+              value: 1,
+              suffix: " Record",
+              label: "Unified platform from first request to closeout"
             }
           ]}
         />
@@ -146,7 +158,7 @@ export default function HomePage() {
           items={[
             {
               title: "What is D3 Studio for contract furniture dealerships?",
-              description: "D3 Studio is a specialized workflow platform designed specifically for contract furniture dealers to manage client projects from RFP intake all the way to final delivery and installation schedules."
+              description: "D3 Studio is a specialized workflow platform designed specifically for contract furniture dealers to manage client projects from RFP intake through concept, rendering, moodboards, and project schedules."
             },
             {
               title: "How does the RFP Intake tool simplify bidding?",
@@ -158,15 +170,15 @@ export default function HomePage() {
             },
             {
               title: "How does the Moodboard tool help present finishes?",
-              description: "The Moodboard tool allows teams to pair manufacturer furniture options with upholstery textiles, metal finishes, wood veneers, and laminate swatches for polished client presentations."
+              description: "The Moodboard tool allows teams to pair manufacturer furniture options with material finish palettes, wood veneers, and laminate selections for polished client presentations."
             },
             {
               title: "What is the function of the Render Canvas?",
               description: "Render Canvas provides interactive 3D spatial rendering and layout visualization tools, letting clients see specified furniture products in high-definition 3D before placing orders."
             },
             {
-              title: "How does the Schedule tool manage logistics and installation?",
-              description: "The Schedule tool organizes furniture line items, lead times, ship dates, delivery phases, and installation schedules so dealership operations stay on time and on budget."
+              title: "How does the Schedule tool manage project timelines?",
+              description: "The Schedule tool organizes furniture line items, lead times, ship dates, and project milestones so dealership operations stay on time and on budget."
             }
           ]}
         />
@@ -180,7 +192,7 @@ export default function HomePage() {
             "Platform Demo",
             "RFP Intake & Specs",
             "Concept & Render Canvas",
-            "Schedule & Logistics"
+            "Schedule & Project Milestones"
           ]}
           submitText="Request Dealership Demo"
           successTitle="Demo Request Received"
