@@ -53,7 +53,7 @@ export interface CardWheelSliderProps {
 
 const DEFAULT_ITEMS: CardWheelSliderItem[] = [
   { quote: "D3 Studio AI revolutionized our bidding process.", name: "Connor Patel", role: "BD Director", imageSrc: "https://img.b2bpic.net/free-photo/portrait-male-dressed-stylish-blue-suit-grey-background_613910-13680.jpg" },
-  { quote: "The platform's risk logging is industry leading.", name: "Molly Walsh", role: "GovTech Lead", imageSrc: "https://img.b2bpic.net/free-photo/smiling-young-businesswoman-standing-front-office-desk_23-2147943679.jpg" },
+  { quote: "The platform's project analysis is industry leading.", name: "Molly Walsh", role: "GovTech Lead", imageSrc: "https://img.b2bpic.net/free-photo/smiling-young-businesswoman-standing-front-office-desk_23-2147943679.jpg" },
   { quote: "Efficient, precise, and mission-ready.", name: "Jordan Shaw", role: "CTO", imageSrc: "https://img.b2bpic.net/free-photo/solar-panels-manufacturing-factory-specialist-explains-production-process_482257-119833.jpg" },
   { quote: "Delivers real impact on every project.", name: "Abigail Bennett", role: "Strategy Lead", imageSrc: "https://img.b2bpic.net/free-photo/blonde-young-businesswoman-checking-document-office_23-2147899869.jpg" },
 ];

@@ -2,7 +2,6 @@ import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import AboutBlurStatementVideo from "@/components/sections/about/AboutBlurStatementVideo";
 import ServicesStackCards from "@/components/sections/features/ServicesStackCards";
 import MetricsArchBars from "@/components/sections/metrics/MetricsArchBars";
-import CardWheelSlider from "@/components/animation/CardWheelSlider";
 import FaqBlurAccordion from "@/components/sections/faq/FaqBlurAccordion";
 import ContactArchWindow from "@/components/sections/contact/ContactArchWindow";
 import LoaderArchRise from "@/components/loaders/LoaderArchRise";
@@ -16,7 +15,7 @@ export default function HomePage() {
 
       <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero" data-scene>
         <ScreenWellHero
-          title="Structured AI for project governance"
+          title="Precision Design & High-Impact Digital Systems"
           primaryButton={{
             text: "Explore Platform",
             href: "#services"
@@ -42,7 +41,7 @@ export default function HomePage() {
           title="D3 Studio AI®, BUILT BY PEOPLE WHO DO THE WORK"
           imageSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp"
           imageAlt="D3 Studio AI®, BUILT BY PEOPLE WHO DO THE WORK"
-          curveText="Strategic AI governance for business wins"
+          curveText="Strategic design & precision technology for business wins"
           curveLabel="About D3 Studio AI"
           playLabel="Play overview"
           pauseLabel="Pause overview"
@@ -70,27 +69,27 @@ export default function HomePage() {
             },
             {
               title: "Mission Critical Systems",
-              description: "Delivering complex platforms for government environments with structured governance.",
+              description: "Delivering complex platforms and high-stakes systems for government environments.",
               tags: [
                 "GovTech",
-                "Governance"
+                "Enterprise"
               ],
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp",
               imageAlt: "Mission Critical Systems"
             },
             {
               title: "AI Operational Impact",
-              description: "Transforming unstructured documentation into actionable risk logs and oversight reports.",
+              description: "Transforming unstructured documentation into actionable insights and strategic reports.",
               tags: [
                 "AI Analytics",
-                "Risk Logs",
-                "Governance"
+                "Insights",
+                "Automation"
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/man-with-headphones-analyzes-online-statistics_53876-94865.jpg",
               imageAlt: "Man with headphones analyzes online statistics"
             },
             {
-              title: "Governance & Oversight",
+              title: "System Architecture & Compliance",
               description: "Converting complex project documentation into structured compliance frameworks and executive summaries.",
               tags: [
                 "Compliance",
@@ -120,39 +119,7 @@ export default function HomePage() {
             {
               value: 100,
               suffix: "%",
-              label: "Structured risk precision"
-            }
-          ]}
-        />
-      </div>
-
-      <div id="testimonial" data-webild-section="CardWheelSlider" data-webild-section-id="CardWheelSlider-1" data-section="testimonial">
-        <CardWheelSlider
-          label="Trusted Excellence"
-          items={[
-            {
-              quote: "D3 Studio AI revolutionized our bidding process.",
-              name: "Connor Patel",
-              role: "BD Director",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-male-dressed-stylish-blue-suit-grey-background_613910-13680.jpg"
-            },
-            {
-              quote: "The platform's risk logging is industry leading.",
-              name: "Molly Walsh",
-              role: "GovTech Lead",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiling-young-businesswoman-standing-front-office-desk_23-2147943679.jpg"
-            },
-            {
-              quote: "Efficient, precise, and mission-ready.",
-              name: "Jordan Shaw",
-              role: "CTO",
-              imageSrc: "https://img.b2bpic.net/free-photo/solar-panels-manufacturing-factory-specialist-explains-production-process_482257-119833.jpg"
-            },
-            {
-              quote: "Delivers real impact on every project.",
-              name: "Abigail Bennett",
-              role: "Strategy Lead",
-              imageSrc: "https://img.b2bpic.net/free-photo/blonde-young-businesswoman-checking-document-office_23-2147899869.jpg"
+              label: "Project precision & delivery"
             }
           ]}
         />
@@ -165,7 +132,7 @@ export default function HomePage() {
           items={[
             {
               title: "What does D3 Studio AI do?",
-              description: "We transform project documentation into structured governance outputs using AI."
+              description: "We build mission-critical digital systems, senior design strategy, and AI-powered documentation analysis platforms."
             },
             {
               title: "Can I integrate this with existing systems?",
@@ -173,19 +140,19 @@ export default function HomePage() {
             },
             {
               title: "Who is D3 Studio AI for?",
-              description: "Public sector business developers and commercial organizations needing risk log oversight."
+              description: "Public sector business developers and commercial organizations needing high-precision digital systems and strategic design."
             },
             {
-              title: "How does the platform handle risk log generation?",
-              description: "Our AI engine analyzes project specifications, contract terms, and historical data to extract compliance flags and automate risk log creation."
+              title: "How does the platform handle documentation analysis?",
+              description: "Our AI engine analyzes project specifications, contract terms, and historical data to extract key insights and compliance flags."
             },
             {
               title: "What security standards are enforced for project data?",
-              description: "D3 Studio AI adheres to enterprise-grade security protocols, ensuring all documentation and governance outputs remain protected and compliant."
+              description: "D3 Studio AI adheres to enterprise-grade security protocols, ensuring all project documentation and analytical outputs remain protected and compliant."
             },
             {
-              title: "How quickly can governance reports be generated?",
-              description: "Structured oversight reports and risk logs are compiled in minutes, reducing manual review cycles and accelerating strategic decision-making."
+              title: "How quickly can analytical reports be generated?",
+              description: "Structured oversight reports and analytical summaries are compiled in minutes, reducing manual review cycles and accelerating strategic decision-making."
             }
           ]}
         />
@@ -194,10 +161,10 @@ export default function HomePage() {
       <div id="contact-arch-window" data-webild-section="ContactArchWindow" data-webild-section-id="ContactArchWindow-1" data-section="contact-arch-window">
         <ContactArchWindow
           title="Ready to Get to Market First and Win?"
-          description="Turn complex documentation into structured governance and risk logs. Contact D3 Studio AI in Nashville today."
+          description="Turn complex documentation into actionable strategy and analytical reports. Contact D3 Studio AI in Nashville today."
           projectTypes={[
-            "Governance Setup",
-            "Risk Analysis",
+            "System Architecture",
+            "Data & Analytics",
             "Oversight Reporting",
             "Platform Integration"
           ]}

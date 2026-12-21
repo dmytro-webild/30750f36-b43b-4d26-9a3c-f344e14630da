@@ -22,10 +22,6 @@ export default function Layout() {
               href: "#metrics-arch-bars"
             },
             {
-              name: "Reviews",
-              href: "#testimonial"
-            },
-            {
               name: "Contact",
               href: "#contact-arch-window"
             }
@@ -70,10 +66,10 @@ export default function Layout() {
             }
           ]}
           message="Ready to get to market first and win?"
-          messageMuted="Turn complex project documentation into structured governance and risk logs."
+          messageMuted="Turn complex project documentation into actionable insights and strategic reports."
           email="mschmeltzer@d3studioai.com"
-          newsletterTitle="Stay ahead with AI governance"
-          newsletterDescription="Monthly insights on project risk logs, oversight reporting, and strategic AI platforms."
+          newsletterTitle="Stay ahead with strategic tech insights"
+          newsletterDescription="Monthly insights on system architecture, strategic design, and AI platforms."
           submitText="Subscribe"
           links={[
             {
