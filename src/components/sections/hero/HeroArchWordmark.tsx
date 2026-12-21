@@ -41,12 +41,12 @@ const SWAP_EASE = [0.77, 0, 0.175, 1] as const;
 const LEAVE_EASE = [0.7, 0, 0.84, 0] as const;
 
 const DEFAULT_ITEMS: ArchImage[] = [
-  { imageSrc: "https://images.pexels.com/photos/11535790/pexels-photo-11535790.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "" },
-  { imageSrc: "https://images.pexels.com/photos/15483629/pexels-photo-15483629.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "" },
-  { imageSrc: "https://images.pexels.com/photos/16982921/pexels-photo-16982921.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "" },
-  { imageSrc: "https://images.pexels.com/photos/8498414/pexels-photo-8498414.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "" },
-  { imageSrc: "https://images.pexels.com/photos/34179816/pexels-photo-34179816.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "" },
-  { imageSrc: "https://images.pexels.com/photos/25752283/pexels-photo-25752283.jpeg?auto=compress&cs=tinysrgb&w=800", imageAlt: "" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/top-view-career-guidance-items-designers_23-2149443520.jpg", imageAlt: "Top view over career guidance items for designers" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/happy-young-colleagues-sitting-office-coworking_171337-17658.jpg", imageAlt: "Happy young colleagues sitting in office coworking" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/ceo-leading-meeting-online-teleconference-call-boardroom_482257-112640.jpg", imageAlt: "CEO leading a meeting on online teleconference call in the boardroom" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/close-up-architect-woman-her-working-desk-working-new-projects-architecture-design_482257-33107.jpg", imageAlt: "Close up of architect woman at her working desk. Working on new projects. Architecture and design" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/front-view-woman-with-color-palette_23-2150538718.jpg", imageAlt: "Front view woman with color palette" },
+  { imageSrc: "https://img.b2bpic.net/free-photo/desk-with-computer-it-placed-front-window_1258-296226.jpg", imageAlt: "A desk with a computer on it placed in front of a window" },
 ];
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
