@@ -183,12 +183,12 @@ const ProblemStackCard = ({ item, index, last, reduce }: ProblemCardProps) => {
   const dim = useTransform(scrollYProgress, (v) => (active ? clamp01(v) * 0.16 : 0));
   const step = Math.min(index, 5);
 
-  const isWhiteCard = item.number === "01" || item.number === "02" || index === 0 || index === 1;
+  const isWhiteCard = item.number === "01" || item.number === "02" || item.number === "03" || index <= 2;
 
   const cardTints = [
     "bg-white text-black border-black/15",
     "bg-white text-black border-black/15",
-    "bg-tint-2 text-foreground border-foreground/15",
+    "bg-white text-black border-black/15",
     "bg-tint-3 text-foreground border-foreground/15",
   ];
 
