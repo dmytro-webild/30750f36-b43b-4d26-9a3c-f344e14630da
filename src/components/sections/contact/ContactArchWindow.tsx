@@ -84,6 +84,12 @@ const ContactArchWindow = ({
 
   const heading = (
     <div className="flex min-w-0 flex-col gap-5">
+      <div className="flex items-center gap-2">
+        <span className="size-2 rounded-full bg-primary inline-block animate-pulse" />
+        <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground font-semibold">
+          [ START A PROJECT / DEMO ]
+        </p>
+      </div>
       <h2 aria-label={title} className="max-w-[12em] text-balance text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
         {words.map((word, i) => (
           <Fragment key={i}>
