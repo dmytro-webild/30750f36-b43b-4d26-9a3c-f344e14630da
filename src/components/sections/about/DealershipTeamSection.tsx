@@ -26,18 +26,18 @@ const tints = ["bg-tint-1", "bg-tint-2", "bg-tint-3", "bg-tint-1"];
 const teamMembers: TeamMember[] = [
   {
     name: "Matt",
-    role: "Co-Founder & Dealership Operations",
+    role: "Dealership Operations",
     description: "Over 15 years in commercial furniture dealership leadership and project operations. Created D3 Studio after leading bid strategy, RFP intake, vendor pricing schedules, and client deliverables for commercial dealerships.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1797897752959-ze4a9efs.png",
-    imageAlt: "Matt - Co-Founder & Dealership Operations",
+    imageAlt: "Matt - Dealership Operations",
     tags: ["Dealership Leadership", "RFP Strategy", "Operations"],
   },
   {
     name: "Melissa",
-    role: "Co-Founder & Design & Specification Lead",
+    role: "Design & Specification Lead",
     description: "Commercial space planner and specification specialist. Focused on transforming complex RFP requirements into room-by-room layout concepts, photorealistic 3D spatial renders, and zero-error spec schedules.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1797897752960-oseo9931.jpg",
-    imageAlt: "Melissa - Co-Founder & Design & Specification Lead",
+    imageAlt: "Melissa - Design & Specification Lead",
     tags: ["Space Planning", "3D Render Specialist", "Spec Accuracy"],
   },
   {
@@ -104,7 +104,7 @@ export default function DealershipTeamSection({
           <div className="flex flex-col gap-3 max-w-[36em]">
             <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground flex items-center gap-2">
               <UserCheck className="size-4 text-primary" />
-              DEALERSHIP EXPERTISE & FOUNDERS
+              DEALERSHIP EXPERTISE & TEAM
             </p>
             <h2 className="text-balance text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
               {title}

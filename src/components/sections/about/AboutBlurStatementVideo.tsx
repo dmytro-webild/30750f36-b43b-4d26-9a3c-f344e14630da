@@ -7,6 +7,7 @@ import DrawOnScroll from "@/components/animation/DrawOnScroll";
 import { MotionMedia } from "@/components/kit/Media";
 import { BeforeAfterSlider } from "@/components/kit/BeforeAfterSlider";
 import { CheckCircle2, ArrowRight } from "lucide-react";
+import DealershipTeamSection from "./DealershipTeamSection";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -329,6 +330,11 @@ const AboutBlurStatementVideo = ({
           </div>
         </motion.div>
       </div>
+
+      {/* =========================================
+          BUILT BY PEOPLE WHO DO THE WORK (TEAM)
+         ========================================= */}
+      <DealershipTeamSection className="mt-12" />
 
       {/* =========================================
           IMAGE 2 CONTENT: THE SOLUTION & 5 STEPS
