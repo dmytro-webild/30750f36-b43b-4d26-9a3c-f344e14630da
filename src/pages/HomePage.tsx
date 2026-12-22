@@ -34,12 +34,7 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutBlurStatementVideo" data-webild-section-id="AboutBlurStatementVideo-1" data-section="about">
         <AboutBlurStatementVideo
-          title="WHY BUILD IT, WHEN YOU CAN BUY IT"
-          imageSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp"
-          imageAlt="Contract Furniture Dealership Workflow Platform Interface"
-          curveLabel="THE PROBLEM"
-          playLabel="Play overview"
-          pauseLabel="Pause overview"
+          title="THE PROBLEM"
         />
       </div>
 

@@ -265,9 +265,9 @@ const ProblemStackCard = ({ item, index, last, reduce }: ProblemCardProps) => {
 };
 
 const AboutBlurStatementVideo = ({
-  title = "WHY BUILD IT, WHEN YOU CAN BUY IT",
-  curveLabel = "THE PROBLEM",
-  imageSrc = "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp",
+  title = "THE PROBLEM",
+  curveLabel,
+  imageSrc,
   imageAlt = "Contract Furniture Dealership Workflow Platform Interface",
   videoSrc,
   playLabel = "Play overview",
@@ -306,8 +306,8 @@ const AboutBlurStatementVideo = ({
       aria-label={ariaLabel ?? title}
       className={cn("relative bg-background pb-[var(--section-space)] text-foreground [:has(>&)]:bg-transparent!", className)}
     >
-      {/* Top Section Header with smaller print badge "THE PROBLEM" and Tagline title */}
-      <div className="relative pt-16 pb-6 w-full flex flex-col items-center justify-center text-center">
+      {/* Top Section Header with optional badge and Tagline title */}
+      <div className="relative pt-16 pb-4 w-full flex flex-col items-center justify-center text-center">
         <div className="flex flex-col items-center gap-3">
           <motion.svg
             viewBox="0 0 40 40"
@@ -324,7 +324,7 @@ const AboutBlurStatementVideo = ({
           <div className="h-8 w-px">
             <DrawOnScroll d="M0.5 0 V48" viewBox="0 0 1 48" strokeWidth={1} className="h-full text-current opacity-50" />
           </div>
-          {curveLabel && (
+          {curveLabel && curveLabel.trim().toUpperCase() !== title.trim().toUpperCase() && (
             <motion.p
               initial={reduce ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -337,7 +337,7 @@ const AboutBlurStatementVideo = ({
           )}
         </div>
       </div>
-      <div className="mx-auto w-[var(--container)] pb-[clamp(2rem,4vw,3.5rem)] pt-2 text-center flex justify-center">
+      <div className="mx-auto w-[var(--container)] pb-[clamp(1.5rem,3vw,2.5rem)] pt-2 text-center flex justify-center">
         <h2 ref={titleRef} className="max-w-[28em] text-balance text-[length:var(--text-h2)] leading-[1.08] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
           <p className="sr-only">{title}</p>
           <div aria-hidden="true">
@@ -359,52 +359,54 @@ const AboutBlurStatementVideo = ({
         </h2>
       </div>
 
-      <div ref={mediaRef} className="relative min-h-[45vh] lg:min-h-[55vh] w-full flex items-center justify-center py-4 px-2">
-        <motion.div data-nav-dark style={reduce ? undefined : { clipPath }} className="relative aspect-[16/10] w-full max-w-[var(--container)] overflow-hidden rounded-[var(--radius-image)] border border-foreground/15 bg-black/80 p-2 md:p-4 shadow-2xl will-change-[clip-path]">
-          {videoSrc ? (
-            <motion.video
-              ref={videoRef}
-              src={videoSrc}
-              poster={imageSrc}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              onClick={toggle}
-              aria-label={imageAlt || undefined}
-              className="h-full w-full cursor-pointer object-contain object-center rounded-[calc(var(--radius-image)-0.5rem)]"
-            />
-          ) : (
-            <MotionMedia
-              src={imageSrc}
-              alt={imageAlt}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-contain object-center rounded-[calc(var(--radius-image)-0.5rem)]"
-            />
-          )}
-          {videoSrc && (
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label={playing ? pauseLabel : playLabel}
-              className={cn(
-                "absolute left-1/2 top-[39%] grid size-[clamp(4.5rem,8vw,7.5rem)] -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white text-black transition-opacity duration-[var(--dur-fast)]",
-                playing ? "opacity-0 focus-visible:opacity-100" : "opacity-100",
-              )}
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-[8%] size-[32%] fill-current">
-                {playing ? <path d="M6 4h4v16H6zM14 4h4v16h-4z" /> : <path d="M7 4.5v15l12.5-7.5z" />}
-              </svg>
-            </button>
-          )}
-        </motion.div>
-      </div>
+      {(imageSrc || videoSrc) && (
+        <div ref={mediaRef} className="relative min-h-[45vh] lg:min-h-[55vh] w-full flex items-center justify-center py-4 px-2">
+          <motion.div data-nav-dark style={reduce ? undefined : { clipPath }} className="relative aspect-[16/10] w-full max-w-[var(--container)] overflow-hidden rounded-[var(--radius-image)] border border-foreground/15 bg-black/80 p-2 md:p-4 shadow-2xl will-change-[clip-path]">
+            {videoSrc ? (
+              <motion.video
+                ref={videoRef}
+                src={videoSrc}
+                poster={imageSrc}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                onClick={toggle}
+                aria-label={imageAlt || undefined}
+                className="h-full w-full cursor-pointer object-contain object-center rounded-[calc(var(--radius-image)-0.5rem)]"
+              />
+            ) : (
+              <MotionMedia
+                src={imageSrc!}
+                alt={imageAlt}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-contain object-center rounded-[calc(var(--radius-image)-0.5rem)]"
+              />
+            )}
+            {videoSrc && (
+              <button
+                type="button"
+                onClick={toggle}
+                aria-label={playing ? pauseLabel : playLabel}
+                className={cn(
+                  "absolute left-1/2 top-[39%] grid size-[clamp(4.5rem,8vw,7.5rem)] -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white text-black transition-opacity duration-[var(--dur-fast)]",
+                  playing ? "opacity-0 focus-visible:opacity-100" : "opacity-100",
+                )}
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-[8%] size-[32%] fill-current">
+                  {playing ? <path d="M6 4h4v16H6zM14 4h4v16h-4z" /> : <path d="M7 4.5v15l12.5-7.5z" />}
+                </svg>
+              </button>
+            )}
+          </motion.div>
+        </div>
+      )}
 
       {/* =========================================
           THE PROBLEM - STACKING CARDS SECTION
          ========================================= */}
-      <div className="mx-auto mt-20 w-[var(--container)] flex flex-col gap-8">
+      <div className={cn("mx-auto w-[var(--container)] flex flex-col gap-8", (imageSrc || videoSrc) ? "mt-20" : "mt-8 md:mt-12")}>
         <div className="flex flex-col gap-3 max-w-3xl">
           <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-primary font-semibold flex items-center gap-2">
             <span className="size-2.5 rounded-full bg-primary inline-block" />
