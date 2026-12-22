@@ -11,6 +11,7 @@ export default function HomePage() {
     <>
       <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero" data-scene>
         <ScreenWellHero
+          label="[ COMMERCIAL FURNITURE WORKFLOW PLATFORM ]"
           title="The commercial furniture workflow platform: one record from first request to closeout, so your team can win more work without hiring"
           primaryButton={{
             text: "Explore Dealership Tools",
@@ -35,6 +36,7 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutBlurStatementVideo" data-webild-section-id="AboutBlurStatementVideo-1" data-section="about">
         <AboutBlurStatementVideo
           title="THE PROBLEM"
+          curveLabel="[ PROBLEM & METHODOLOGY ]"
         />
       </div>
 
@@ -60,7 +62,7 @@ export default function HomePage() {
       <div id="metrics-arch-bars" data-webild-section="MetricsArchBars" data-webild-section-id="MetricsArchBars-1" data-section="metrics-arch-bars">
         <MetricsArchBars
           title="Proven Results for Furniture Dealerships"
-          label="Platform Performance"
+          label="[ PERFORMANCE METRICS ]"
           items={[
             {
               value: 75,
