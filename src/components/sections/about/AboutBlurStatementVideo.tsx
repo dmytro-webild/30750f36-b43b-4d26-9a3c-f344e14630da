@@ -183,11 +183,13 @@ const ProblemStackCard = ({ item, index, last, reduce }: ProblemCardProps) => {
   const dim = useTransform(scrollYProgress, (v) => (active ? clamp01(v) * 0.16 : 0));
   const step = Math.min(index, 5);
 
+  const isWhiteCard = item.number === "01" || item.number === "02" || index === 0 || index === 1;
+
   const cardTints = [
-    "bg-deep text-deep-foreground",
-    "bg-tint-1 text-foreground",
-    "bg-tint-2 text-foreground",
-    "bg-tint-3 text-foreground",
+    "bg-white text-black border-black/15",
+    "bg-white text-black border-black/15",
+    "bg-tint-2 text-foreground border-foreground/15",
+    "bg-tint-3 text-foreground border-foreground/15",
   ];
 
   return (
@@ -209,8 +211,8 @@ const ProblemStackCard = ({ item, index, last, reduce }: ProblemCardProps) => {
         <motion.div
           style={{ scale }}
           className={cn(
-            "relative origin-top overflow-hidden rounded-[var(--radius-card)] p-6 md:p-10 border border-foreground/15 shadow-2xl transition-shadow",
-            cardTints[index % cardTints.length]
+            "relative origin-top overflow-hidden rounded-[var(--radius-card)] p-6 md:p-10 border shadow-2xl transition-shadow",
+            isWhiteCard ? "bg-white text-black border-black/15" : cardTints[index % cardTints.length]
           )}
         >
           {/* Subtle background glow effect */}
