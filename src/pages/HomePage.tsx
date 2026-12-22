@@ -38,7 +38,7 @@ export default function HomePage() {
           title="WHY BUILD IT, WHEN YOU CAN BUY IT"
           imageSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp"
           imageAlt="Contract Furniture Dealership Workflow Platform Interface"
-          curveLabel="WHY BUILD IT, WHEN YOU CAN BUY IT"
+          curveLabel="THE PROBLEM"
           playLabel="Play overview"
           pauseLabel="Pause overview"
         />
@@ -126,8 +126,8 @@ export default function HomePage() {
 
       <div id="team" data-webild-section="DealershipTeamSection" data-webild-section-id="DealershipTeamSection-1" data-section="team">
         <DealershipTeamSection
-          title="Built for Dealership Teams"
-          subtitle="Empower sales, design, specification, and operations teams to work together in one unified platform."
+          title="Built by people who do the work"
+          subtitle="Designed and built by commercial furniture dealership veterans who understand every RFP, spec sheet, layout iteration, and vendor quote."
         />
       </div>
 

@@ -6,6 +6,7 @@ import { useKitMotion } from "@/components/kit/kitMotion";
 import DrawOnScroll from "@/components/animation/DrawOnScroll";
 import { MotionMedia } from "@/components/kit/Media";
 import { BeforeAfterSlider } from "@/components/kit/BeforeAfterSlider";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -85,11 +86,57 @@ const platformModules: ModuleItem[] = [
   },
 ];
 
+const problemPoints = [
+  {
+    number: "01",
+    title: "READING THE REQUEST",
+    description: "5+ files per RFP. Some never get read.",
+  },
+  {
+    number: "02",
+    title: "DESIGN CAPACITY",
+    description: "Days waiting on renders while the bid clock runs.",
+  },
+  {
+    number: "03",
+    title: "VENDOR PRICING",
+    description: "Quotes chased by email and retyped again and again.",
+  },
+];
+
+const solutionSteps = [
+  {
+    step: "1",
+    title: "INTAKE — READ EVERY REQUEST.",
+    description: "Upload the RFP's 5+ files. Scope, gaps and RFI questions drafted.",
+  },
+  {
+    step: "2",
+    title: "CONCEPT — SHOW OPTIONS FAST.",
+    description: "Room-by-room product direction. Clients add feedback.",
+  },
+  {
+    step: "3",
+    title: "RENDER — SELL THE ROOM.",
+    description: "Product board to image in minutes. Swap products, change finishes.",
+  },
+  {
+    step: "4",
+    title: "BUDGET — PRICE FROM THE RECORD.",
+    description: "Quantities, finishes, lead times and pricing built in.",
+  },
+  {
+    step: "5",
+    title: "SIGN-OFF — CLOSE CLEAN.",
+    description: "Timestamped client approvals. Spec sheets and closeout, no re-entry.",
+  },
+];
+
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
 const AboutBlurStatementVideo = ({
   title = "WHY BUILD IT, WHEN YOU CAN BUY IT",
-  curveLabel = "WHY BUILD IT, WHEN YOU CAN BUY IT",
+  curveLabel = "THE PROBLEM",
   imageSrc = "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/0b691fa6-16dd-45c2-a52a-8e22e5e6bd29.webp",
   imageAlt = "Contract Furniture Dealership Workflow Platform Interface",
   videoSrc,
@@ -129,7 +176,8 @@ const AboutBlurStatementVideo = ({
       aria-label={ariaLabel ?? title}
       className={cn("relative bg-background pb-[var(--section-space)] text-foreground [:has(>&)]:bg-transparent!", className)}
     >
-      <div className="relative pt-16 pb-8 w-full flex flex-col items-center justify-center text-center">
+      {/* Top Section Header with smaller print badge "THE PROBLEM" and Tagline title */}
+      <div className="relative pt-16 pb-6 w-full flex flex-col items-center justify-center text-center">
         <div className="flex flex-col items-center gap-3">
           <motion.svg
             viewBox="0 0 40 40"
@@ -180,7 +228,8 @@ const AboutBlurStatementVideo = ({
           </div>
         </h2>
       </div>
-      <div ref={mediaRef} className="relative min-h-[50vh] lg:min-h-[65vh] w-full flex items-center justify-center py-4 px-2">
+
+      <div ref={mediaRef} className="relative min-h-[45vh] lg:min-h-[55vh] w-full flex items-center justify-center py-4 px-2">
         <motion.div data-nav-dark style={reduce ? undefined : { clipPath }} className="relative aspect-[16/10] w-full max-w-[var(--container)] overflow-hidden rounded-[var(--radius-image)] border border-foreground/15 bg-black/80 p-2 md:p-4 shadow-2xl will-change-[clip-path]">
           {videoSrc ? (
             <motion.video
@@ -222,8 +271,128 @@ const AboutBlurStatementVideo = ({
         </motion.div>
       </div>
 
-      {/* 5 Distinct Platform Modules */}
+      {/* =========================================
+          IMAGE 1 CONTENT: THE PROBLEM & FACTS
+         ========================================= */}
+      <div className="mx-auto mt-20 w-[var(--container)] flex flex-col gap-12">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: kit.base, ease: kit.ease }}
+          className="rounded-[var(--radius-card)] bg-deep text-deep-foreground p-8 md:p-12 border border-foreground/15 shadow-2xl overflow-hidden relative"
+        >
+          {/* Decorative accent glow */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-6 flex flex-col gap-6">
+              <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-medium">
+                THE PROBLEM
+              </span>
+              <h3 className="text-[length:var(--text-h1)] leading-[1.05] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)] text-balance">
+                THE WORK YOU WIN IS LIMITED BY{" "}
+                <span className="text-accent underline underline-offset-4 decoration-accent/40">THE TIME YOU HAVE.</span>
+              </h3>
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col gap-6 divide-y divide-deep-foreground/10">
+              {problemPoints.map((item) => (
+                <div key={item.number} className="pt-6 first:pt-0 flex items-start gap-4">
+                  <span className="font-mono text-xl md:text-2xl font-bold text-accent shrink-0">
+                    {item.number}
+                  </span>
+                  <div className="space-y-1">
+                    <h4 className="font-mono font-semibold text-base md:text-lg tracking-wider uppercase">
+                      {item.title}
+                    </h4>
+                    <p className="text-[length:var(--text-body)] text-deep-foreground/80 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Undeniable Facts Sub-block */}
+          <div className="mt-12 pt-10 border-t border-deep-foreground/15 flex flex-col gap-4">
+            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-medium block">
+              THE UNDENIABLE FACTS
+            </span>
+            <h4 className="text-[length:var(--text-h2)] font-semibold font-[family-name:var(--font-heading)] tracking-[var(--heading-tracking)]">
+              TWO REQUESTS A MONTH ADDS UP FAST.
+            </h4>
+            <p className="text-[length:var(--text-body)] text-deep-foreground/75 leading-relaxed max-w-2xl">
+              Valuable team time is spent on bids, layout iterations, and RFP responses—much of it on work that isn't won without a unified platform.
+            </p>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* =========================================
+          IMAGE 2 CONTENT: THE SOLUTION & 5 STEPS
+         ========================================= */}
       <div className="mx-auto mt-16 w-[var(--container)] flex flex-col gap-10">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: kit.base, ease: kit.ease }}
+          className="rounded-[var(--radius-card)] bg-tint-1 p-8 md:p-12 border border-foreground/10 shadow-xl space-y-10"
+        >
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-foreground/10 pb-8">
+            <div className="space-y-2 max-w-2xl">
+              <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground font-semibold flex items-center gap-2">
+                <CheckCircle2 className="size-4 text-primary" />
+                THE SOLUTION
+              </span>
+              <h3 className="text-[length:var(--text-h1)] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)]">
+                ONE RECORD. FIVE STEPS.
+              </h3>
+              <p className="text-[length:var(--text-body-lg)] text-muted-foreground font-medium">
+                Nothing is re-entered.
+              </p>
+            </div>
+            <div className="font-mono text-xs md:text-sm uppercase tracking-wider bg-background/80 backdrop-blur-sm px-4 py-2 rounded-full border border-foreground/10 self-start md:self-auto">
+              Start with Intake + Budget, Render, or the full platform.
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+            {solutionSteps.map((stepItem, idx) => (
+              <motion.div
+                key={stepItem.step}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: kit.base, ease: kit.ease, delay: idx * 0.06 }}
+                className="rounded-[var(--radius)] bg-background p-5 border border-foreground/10 flex flex-col justify-between gap-4 shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div className="space-y-3">
+                  <div className="size-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-mono font-bold text-lg">
+                    {stepItem.step}
+                  </div>
+                  <h4 className="font-mono text-sm md:text-base font-semibold uppercase leading-snug">
+                    {stepItem.title}
+                  </h4>
+                  <p className="text-xs md:text-sm opacity-80 leading-relaxed">
+                    {stepItem.description}
+                  </p>
+                </div>
+                {idx < solutionSteps.length - 1 && (
+                  <div className="hidden md:flex justify-end text-muted-foreground/40">
+                    <ArrowRight className="size-4" />
+                  </div>
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+
+      {/* 5 Distinct Platform Modules Visual Cards */}
+      <div className="mx-auto mt-20 w-[var(--container)] flex flex-col gap-10">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground block">
             5 Core Platform Modules
