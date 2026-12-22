@@ -10,15 +10,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #1e1e1e;
+  --primary-cta: #d97706;
   --primary-cta-text: #ffffff;
-  --secondary-cta: #eef0f5;
-  --secondary-cta-text: #1e1e1e;
-  --background-accent: #2563eb;
+  --secondary-cta: #241c2a;
+  --secondary-cta-text: #f5f3f7;
+  --background-accent: #9d174d;
 
-  --background: #ffffff;
-  --foreground: #1e1e1e;
-  --card: #eef0f5;
+  --background: #0f0d11;
+  --foreground: #f5f3f7;
+  --card: #18141d;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -26,20 +26,20 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #eef0f5;
-  --muted-foreground: #5f636c;
+  --muted: #1c1724;
+  --muted-foreground: #a79bb3;
   --accent: var(--background-accent);
   --accent-foreground: #ffffff;
-  --deep: #1e1e1e;
+  --deep: #09070a;
   --deep-foreground: #ffffff;
-  --destructive: #f35b3a;
-  --destructive-foreground: #252525;
-  --border: #e3e5ea;
-  --input: #c9ccd4;
-  --ring: var(--primary-cta);
-  --tint-1: #e6dcf5;
-  --tint-2: #dbe6f6;
-  --tint-3: #fbd3d1;
+  --destructive: #f43f5e;
+  --destructive-foreground: #ffffff;
+  --border: #2e2336;
+  --input: #382a43;
+  --ring: #c026d3;
+  --tint-1: #331528;
+  --tint-2: #381c15;
+  --tint-3: #261536;
 
   --font-heading: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -288,17 +288,17 @@
 [data-tone="deep"] {
   --background: var(--deep);
   --foreground: var(--deep-foreground);
-  --card: #eef0f5;
+  --card: #18141d;
   --card-foreground: var(--deep-foreground);
-  --primary: var(--deep-foreground);
-  --primary-foreground: var(--deep);
-  --secondary: #eef0f5;
+  --primary: var(--primary-cta);
+  --primary-foreground: var(--primary-cta-text);
+  --secondary: #241c2a;
   --secondary-foreground: var(--deep-foreground);
-  --muted: #eef0f5;
-  --muted-foreground: #5f636c;
-  --border: #e3e5ea;
-  --input: color-mix(in srgb, var(--deep-foreground) 30%, var(--deep));
-  --ring: var(--deep-foreground);
+  --muted: #1c1724;
+  --muted-foreground: #a79bb3;
+  --border: #2e2336;
+  --input: #382a43;
+  --ring: var(--primary-cta);
   background-color: var(--background);
   color: var(--foreground);
 }
