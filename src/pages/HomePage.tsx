@@ -2,7 +2,6 @@ import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import AboutBlurStatementVideo from "@/components/sections/about/AboutBlurStatementVideo";
 import ServicesStackCards from "@/components/sections/features/ServicesStackCards";
 import ClientShareSection from "@/components/sections/features/ClientShareSection";
-import DealershipTeamSection from "@/components/sections/about/DealershipTeamSection";
 import MetricsArchBars from "@/components/sections/metrics/MetricsArchBars";
 import FaqBlurAccordion from "@/components/sections/faq/FaqBlurAccordion";
 import ContactArchWindow from "@/components/sections/contact/ContactArchWindow";
@@ -121,13 +120,6 @@ export default function HomePage() {
           subtitle="Give your clients full visibility into their project. Share live layout concepts, moodboards, 3D renderings, and schedules for seamless real-time collaboration."
           imageSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/95521fb4-0961-4c61-a813-7b7b45ec560a.webp"
           imageAlt="Contract Furniture Dealership Client Sharing Interface"
-        />
-      </div>
-
-      <div id="team" data-webild-section="DealershipTeamSection" data-webild-section-id="DealershipTeamSection-1" data-section="team">
-        <DealershipTeamSection
-          title="Built by people who do the work"
-          subtitle="Designed and built by commercial furniture dealership veterans who understand every RFP, spec sheet, layout iteration, and vendor quote."
         />
       </div>
 
