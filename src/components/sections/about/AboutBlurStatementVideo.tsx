@@ -149,13 +149,13 @@ const solutionSteps = [
   },
   {
     step: "4",
-    title: "BUDGET — PRICE FROM THE RECORD.",
-    description: "Quantities, finishes, lead times and pricing built in.",
+    title: "MOODBOARD — CURATE FINISH PALETTES.",
+    description: "Curate finish palettes, textile options, wood veneers, and visual styling.",
   },
   {
     step: "5",
-    title: "SIGN-OFF — CLOSE CLEAN.",
-    description: "Timestamped client approvals. Spec sheets and closeout, no re-entry.",
+    title: "BUDGET & SIGN-OFF — PRICE & CLOSE CLEAN.",
+    description: "Quantities, pricing, lead times, and timestamped client approvals with closeout spec sheets.",
   },
 ];
 
