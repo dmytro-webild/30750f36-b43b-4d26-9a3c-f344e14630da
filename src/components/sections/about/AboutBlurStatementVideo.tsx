@@ -122,7 +122,7 @@ const problemCards: ProblemItem[] = [
     tags: ["Manual Inquiries", "Spreadsheet Errors", "Email Clutter"],
   },
   {
-    number: "04",
+    number: "01",
     badge: "The Undeniable Facts",
     title: "TWO REQUESTS A MONTH ADDS UP FAST.",
     description: "Valuable team time is spent on bids, layout iterations, and RFP responses—much of it on work that isn't won without a unified platform.",
@@ -220,24 +220,24 @@ const ProblemStackCard = ({ item, index, last, reduce }: ProblemCardProps) => {
             {/* Left Column: Number & Badge & Title */}
             <div className="lg:col-span-5 flex flex-col gap-4">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-2xl md:text-3xl font-bold text-accent shrink-0">
+                <span className="font-mono text-2xl md:text-3xl font-bold shrink-0 text-current opacity-90">
                   {item.number}
                 </span>
-                <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] px-3 py-1 rounded-full border border-current/20 bg-background/30 backdrop-blur-sm">
+                <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] px-3 py-1 rounded-full border border-current/20 bg-current/10 backdrop-blur-sm text-current font-medium">
                   {item.badge}
                 </span>
               </div>
-              <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)] leading-[1.08] text-balance">
+              <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)] leading-[1.08] text-balance text-current">
                 {item.title}
               </h3>
-              <p className="font-mono text-base md:text-lg font-medium text-accent leading-snug">
+              <p className="font-mono text-base md:text-lg font-medium text-current/80 leading-snug">
                 {item.description}
               </p>
             </div>
 
             {/* Right Column: Detailed body & tags */}
             <div className="lg:col-span-7 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-current/15 pt-6 lg:pt-0 lg:pl-8">
-              <p className="text-[length:var(--text-body)] opacity-90 leading-relaxed">
+              <p className="text-[length:var(--text-body)] text-current/90 leading-relaxed font-normal">
                 {item.details}
               </p>
 
@@ -246,7 +246,7 @@ const ProblemStackCard = ({ item, index, last, reduce }: ProblemCardProps) => {
                   {item.tags.map((tag, tagIdx) => (
                     <span
                       key={tagIdx}
-                      className="whitespace-nowrap rounded-full border border-current/25 px-3.5 py-1 font-mono text-[length:var(--text-small)] uppercase leading-none tracking-[var(--label-tracking)] opacity-85"
+                      className="whitespace-nowrap rounded-full border border-current/25 bg-current/5 px-3.5 py-1 font-mono text-[length:var(--text-small)] uppercase leading-none tracking-[var(--label-tracking)] text-current/85"
                     >
                       {tag}
                     </span>
@@ -406,13 +406,13 @@ const AboutBlurStatementVideo = ({
          ========================================= */}
       <div className="mx-auto mt-20 w-[var(--container)] flex flex-col gap-8">
         <div className="flex flex-col gap-3 max-w-3xl">
-          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-semibold flex items-center gap-2">
-            <span className="size-2.5 rounded-full bg-accent inline-block" />
+          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-primary font-semibold flex items-center gap-2">
+            <span className="size-2.5 rounded-full bg-primary inline-block" />
             THE PROBLEM
           </span>
-          <h2 className="text-[length:var(--text-h1)] leading-[1.05] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)] text-balance">
+          <h2 className="text-[length:var(--text-h1)] leading-[1.05] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)] text-balance text-foreground">
             THE WORK YOU WIN IS LIMITED BY{" "}
-            <span className="text-accent underline underline-offset-4 decoration-accent/40">THE TIME YOU HAVE.</span>
+            <span className="text-primary underline underline-offset-4 decoration-primary/40">THE TIME YOU HAVE.</span>
           </h2>
           <p className="text-[length:var(--text-body-lg)] text-muted-foreground font-medium max-w-2xl">
             When commercial furniture operations rely on fragmented tools, manual parsing, and email back-and-forth, dealership capacity is strictly bottlenecked.

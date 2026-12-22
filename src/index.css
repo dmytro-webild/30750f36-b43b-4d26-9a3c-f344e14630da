@@ -14,7 +14,7 @@
   --primary-cta-text: #ffffff;
   --secondary-cta: #eef0f5;
   --secondary-cta-text: #1e1e1e;
-  --background-accent: #d6fcb8;
+  --background-accent: #2563eb;
 
   --background: #ffffff;
   --foreground: #1e1e1e;
@@ -29,7 +29,7 @@
   --muted: #eef0f5;
   --muted-foreground: #5f636c;
   --accent: var(--background-accent);
-  --accent-foreground: #1e1e1e;
+  --accent-foreground: #ffffff;
   --deep: #1e1e1e;
   --deep-foreground: #ffffff;
   --destructive: #f35b3a;
@@ -38,7 +38,7 @@
   --input: #c9ccd4;
   --ring: var(--primary-cta);
   --tint-1: #e6dcf5;
-  --tint-2: #d6fcb8;
+  --tint-2: #dbe6f6;
   --tint-3: #fbd3d1;
 
   --font-heading: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
