@@ -110,7 +110,7 @@ export default function ClientShareSection({
               />
               <div className="absolute inset-x-6 bottom-6 rounded-xl bg-background/90 backdrop-blur-md p-4 border border-foreground/15 shadow-xl flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="size-3 rounded-full bg-amber-400 animate-pulse" />
+                  <div className="size-3 rounded-full bg-white animate-pulse" />
                   <div>
                     <p className="text-[length:var(--text-small)] font-semibold leading-none">Live Client Portal Active</p>
                     <p className="text-[length:var(--text-label)] font-mono text-muted-foreground mt-1">Direct Client Feedback Enabled</p>

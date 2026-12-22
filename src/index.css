@@ -10,15 +10,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #d97706;
-  --primary-cta-text: #ffffff;
-  --secondary-cta: #241c2a;
-  --secondary-cta-text: #f5f3f7;
-  --background-accent: #9d174d;
+  --primary-cta: #ffffff;
+  --primary-cta-text: #000000;
+  --secondary-cta: #18181b;
+  --secondary-cta-text: #ffffff;
+  --background-accent: #ffffff;
 
-  --background: #0f0d11;
-  --foreground: #f5f3f7;
-  --card: #18141d;
+  --background: #050505;
+  --foreground: #ffffff;
+  --card: #121212;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -26,20 +26,20 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #1c1724;
-  --muted-foreground: #a79bb3;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
   --accent: var(--background-accent);
-  --accent-foreground: #ffffff;
-  --deep: #09070a;
+  --accent-foreground: #000000;
+  --deep: #000000;
   --deep-foreground: #ffffff;
-  --destructive: #f43f5e;
+  --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #2e2336;
-  --input: #382a43;
-  --ring: #c026d3;
-  --tint-1: #331528;
-  --tint-2: #381c15;
-  --tint-3: #261536;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #ffffff;
+  --tint-1: #121212;
+  --tint-2: #18181b;
+  --tint-3: #262626;
 
   --font-heading: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -288,16 +288,16 @@
 [data-tone="deep"] {
   --background: var(--deep);
   --foreground: var(--deep-foreground);
-  --card: #18141d;
+  --card: #121212;
   --card-foreground: var(--deep-foreground);
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
-  --secondary: #241c2a;
+  --secondary: #18181b;
   --secondary-foreground: var(--deep-foreground);
-  --muted: #1c1724;
-  --muted-foreground: #a79bb3;
-  --border: #2e2336;
-  --input: #382a43;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --border: #27272a;
+  --input: #27272a;
   --ring: var(--primary-cta);
   background-color: var(--background);
   color: var(--foreground);
