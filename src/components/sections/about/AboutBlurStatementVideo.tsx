@@ -281,7 +281,7 @@ const WalkthroughVideoReveal = ({
   const reduce = useReducedMotion();
 
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -293,18 +293,6 @@ const WalkthroughVideoReveal = ({
       videoRef.current.muted = isMuted;
     }
   }, [isMuted]);
-
-  // Autoplay muted on mount safely
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = true;
-    void video.play().then(() => {
-      setIsPlaying(true);
-    }).catch(() => {
-      setIsPlaying(false);
-    });
-  }, []);
 
   // Mouse 3D Tilt values
   const [tilt, setTilt] = useState({ rx: 4, ry: -3 });
@@ -340,9 +328,8 @@ const WalkthroughVideoReveal = ({
   const togglePlay = () => {
     const video = videoRef.current;
     if (!video) return;
-    if (video.paused || video.muted) {
-      video.muted = false;
-      setIsMuted(false);
+    if (video.paused) {
+      video.muted = isMuted;
       void video.play().catch(() => {});
       setIsPlaying(true);
     } else {
@@ -506,7 +493,7 @@ const WalkthroughVideoReveal = ({
                   muted={isMuted}
                   loop
                   playsInline
-                  autoPlay
+                  preload="metadata"
                   onTimeUpdate={handleTimeUpdate}
                   onPlay={() => setIsPlaying(true)}
                   onPause={() => setIsPlaying(false)}
