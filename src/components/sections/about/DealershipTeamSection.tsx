@@ -25,13 +25,13 @@ const tints = ["bg-tint-1", "bg-tint-2", "bg-tint-3", "bg-tint-1"];
 const teamMembers: TeamMember[] = [
   {
     name: "Matt",
-    description: "Over 15 years in commercial furniture dealership leadership and project operations. Created D3 Studio after leading bid strategy, RFP intake, vendor pricing schedules, and client deliverables for commercial dealerships.",
+    description: "25 years of experience delivering complex software platforms across public sector and commercial environments, including custom development, SaaS, and mission-critical government systems. He has focused on building AI-driven tools that turn complex project documentation into structured governance outputs, risk logs, and oversight reports that create real operational impact.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1797897752959-ze4a9efs.png",
     imageAlt: "Matt",
   },
   {
     name: "Melissa",
-    description: "Commercial space planner and specification specialist. Focused on transforming complex RFP requirements into room-by-room layout concepts, photorealistic 3D spatial renders, and zero-error spec schedules.",
+    description: "36 Years experience from working as a Dealer Designer, Design Manager, and Account Manager as well as a corporate Senior Design Consultant for Haworth. Specializing in bids and product strategy. Works on 250 projects a year to help business developers be first to market and WIN.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1797897752960-oseo9931.jpg",
     imageAlt: "Melissa",
   },
@@ -141,11 +141,6 @@ export default function DealershipTeamSection({
                   alt={member.imageAlt}
                   className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-[var(--dur-medium)] ease-[var(--ease-out)]"
                 />
-                {member.role && (
-                  <span className="absolute bottom-4 left-4 rounded-full bg-background/90 backdrop-blur-sm px-3.5 py-1 font-mono text-[length:var(--text-label)] font-semibold text-foreground uppercase tracking-[var(--label-tracking)] border border-foreground/15">
-                    {member.role}
-                  </span>
-                )}
               </div>
 
               <div className="flex flex-1 flex-col p-6 md:p-8 justify-between gap-6">
