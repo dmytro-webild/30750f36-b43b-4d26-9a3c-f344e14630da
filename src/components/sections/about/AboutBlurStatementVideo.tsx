@@ -435,11 +435,6 @@ const AboutBlurStatementVideo = ({
       </div>
 
       {/* =========================================
-          BUILT BY PEOPLE WHO DO THE WORK (TEAM)
-         ========================================= */}
-      <DealershipTeamSection className="mt-16" />
-
-      {/* =========================================
           IMAGE 2 CONTENT: THE SOLUTION & 5 STEPS
          ========================================= */}
       <div className="mx-auto mt-16 w-[var(--container)] flex flex-col gap-10">
@@ -583,6 +578,11 @@ const AboutBlurStatementVideo = ({
           })}
         </div>
       </div>
+
+      {/* =========================================
+          BUILT BY PEOPLE WHO DO THE WORK (TEAM)
+         ========================================= */}
+      <DealershipTeamSection className="mt-16" />
     </section>
   );
 };
