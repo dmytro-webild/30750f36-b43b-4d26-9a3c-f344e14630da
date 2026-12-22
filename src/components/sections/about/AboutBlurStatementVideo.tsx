@@ -1,4 +1,4 @@
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -281,11 +281,30 @@ const WalkthroughVideoReveal = ({
   const reduce = useReducedMotion();
 
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
   const [progress, setProgress] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [showControls, setShowControls] = useState(true);
+
+  // Synchronize DOM video.muted with isMuted state
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = isMuted;
+    }
+  }, [isMuted]);
+
+  // Autoplay muted on mount safely
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    void video.play().then(() => {
+      setIsPlaying(true);
+    }).catch(() => {
+      setIsPlaying(false);
+    });
+  }, []);
 
   // Mouse 3D Tilt values
   const [tilt, setTilt] = useState({ rx: 4, ry: -3 });
@@ -321,8 +340,10 @@ const WalkthroughVideoReveal = ({
   const togglePlay = () => {
     const video = videoRef.current;
     if (!video) return;
-    if (video.paused) {
-      void video.play();
+    if (video.paused || video.muted) {
+      video.muted = false;
+      setIsMuted(false);
+      void video.play().catch(() => {});
       setIsPlaying(true);
     } else {
       video.pause();
@@ -333,8 +354,13 @@ const WalkthroughVideoReveal = ({
   const toggleMute = () => {
     const video = videoRef.current;
     if (!video) return;
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
+    const nextMuted = !isMuted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
+    if (!nextMuted && video.paused) {
+      void video.play().catch(() => {});
+      setIsPlaying(true);
+    }
   };
 
   const handleTimeUpdate = () => {
@@ -645,7 +671,8 @@ const AboutBlurStatementVideo = ({
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
-      void video.play();
+      video.muted = false;
+      void video.play().catch(() => {});
       setPlaying(true);
     } else {
       video.pause();
