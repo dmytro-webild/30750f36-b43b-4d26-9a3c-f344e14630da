@@ -1,5 +1,5 @@
 import { Fragment, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
@@ -36,6 +36,15 @@ type ModuleItem = {
   afterAlt?: string;
   beforeLabel?: string;
   afterLabel?: string;
+};
+
+type ProblemItem = {
+  number: string;
+  badge: string;
+  title: string;
+  description: string;
+  details: string;
+  tags: string[];
 };
 
 const tints = ["bg-tint-1", "bg-tint-2", "bg-tint-3"];
@@ -87,21 +96,38 @@ const platformModules: ModuleItem[] = [
   },
 ];
 
-const problemPoints = [
+const problemCards: ProblemItem[] = [
   {
     number: "01",
+    badge: "Intake & RFP Parsing",
     title: "READING THE REQUEST",
     description: "5+ files per RFP. Some never get read.",
+    details: "Valuable sales and engineering hours are consumed sifting through multi-page RFP documents, line-item specs, and addendums manually before any real design work even begins.",
+    tags: ["5+ RFP Files", "Unread Specs", "Intake Delay"],
   },
   {
     number: "02",
+    badge: "Design Capacity",
     title: "DESIGN CAPACITY",
     description: "Days waiting on renders while the bid clock runs.",
+    details: "Commercial space planning and high-fidelity 3D rendering teams face endless backlogs, slowing down proposal turnarounds while client decision deadlines tick away.",
+    tags: ["3-5 Day Delay", "Render Backlog", "Clock Ticking"],
   },
   {
     number: "03",
+    badge: "Vendor Chasing",
     title: "VENDOR PRICING",
     description: "Quotes chased by email and retyped again and again.",
+    details: "Pricing, lead times, and finishes are requested manually across dozens of vendor reps, leading to email clutter and re-entry errors across disconnected spreadsheets.",
+    tags: ["Manual Inquiries", "Spreadsheet Errors", "Email Clutter"],
+  },
+  {
+    number: "04",
+    badge: "The Undeniable Facts",
+    title: "TWO REQUESTS A MONTH ADDS UP FAST.",
+    description: "Valuable team time is spent on bids, layout iterations, and RFP responses—much of it on work that isn't won without a unified platform.",
+    details: "Without one single record from first request to closeout, your team's win rate and overall project capacity remain strictly limited by the available hours in the day.",
+    tags: ["Unified Record Needed", "Cap on Capacity", "Hours Wasted"],
   },
 ];
 
@@ -134,6 +160,109 @@ const solutionSteps = [
 ];
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+
+type ProblemCardProps = {
+  item: ProblemItem;
+  index: number;
+  last: boolean;
+  reduce: boolean;
+};
+
+const ProblemStackCard = ({ item, index, last, reduce }: ProblemCardProps) => {
+  const kit = useKitMotion();
+  const sentinelRef = useRef<HTMLLIElement>(null);
+  const cardRef = useRef<HTMLLIElement>(null);
+  const inView = useInView(cardRef, { once: true, amount: 0.15 });
+  const { scrollYProgress } = useScroll({
+    target: sentinelRef,
+    offset: ["start end", "start start"],
+  });
+
+  const active = !reduce && !last;
+  const scale = useTransform(scrollYProgress, (v) => (active ? 1 - clamp01(v) * 0.05 : 1));
+  const dim = useTransform(scrollYProgress, (v) => (active ? clamp01(v) * 0.16 : 0));
+  const step = Math.min(index, 5);
+
+  const cardTints = [
+    "bg-deep text-deep-foreground",
+    "bg-tint-1 text-foreground",
+    "bg-tint-2 text-foreground",
+    "bg-tint-3 text-foreground",
+  ];
+
+  return (
+    <>
+      <motion.li
+        ref={cardRef}
+        initial={reduce ? false : { opacity: 0, y: 24 }}
+        animate={reduce || inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+        transition={{ duration: kit.base, ease: kit.ease }}
+        style={
+          reduce
+            ? undefined
+            : {
+                top: `calc(clamp(4rem, 3rem + 2.5vw, 6rem) + ${step} * clamp(0.75rem, 0.5rem + 0.8vw, 1.25rem))`,
+              }
+        }
+        className={cn("relative", !reduce && "sticky", index > 0 && "mt-[clamp(1rem,2vw,1.5rem)]")}
+      >
+        <motion.div
+          style={{ scale }}
+          className={cn(
+            "relative origin-top overflow-hidden rounded-[var(--radius-card)] p-6 md:p-10 border border-foreground/15 shadow-2xl transition-shadow",
+            cardTints[index % cardTints.length]
+          )}
+        >
+          {/* Subtle background glow effect */}
+          <div className="absolute -top-24 -right-24 size-80 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start relative z-10">
+            {/* Left Column: Number & Badge & Title */}
+            <div className="lg:col-span-5 flex flex-col gap-4">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-2xl md:text-3xl font-bold text-accent shrink-0">
+                  {item.number}
+                </span>
+                <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] px-3 py-1 rounded-full border border-current/20 bg-background/30 backdrop-blur-sm">
+                  {item.badge}
+                </span>
+              </div>
+              <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)] leading-[1.08] text-balance">
+                {item.title}
+              </h3>
+              <p className="font-mono text-base md:text-lg font-medium text-accent leading-snug">
+                {item.description}
+              </p>
+            </div>
+
+            {/* Right Column: Detailed body & tags */}
+            <div className="lg:col-span-7 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-current/15 pt-6 lg:pt-0 lg:pl-8">
+              <p className="text-[length:var(--text-body)] opacity-90 leading-relaxed">
+                {item.details}
+              </p>
+
+              {item.tags && item.tags.length > 0 && (
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {item.tags.map((tag, tagIdx) => (
+                    <span
+                      key={tagIdx}
+                      className="whitespace-nowrap rounded-full border border-current/25 px-3.5 py-1 font-mono text-[length:var(--text-small)] uppercase leading-none tracking-[var(--label-tracking)] opacity-85"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-black" />
+        </motion.div>
+      </motion.li>
+      <li ref={sentinelRef} aria-hidden="true" className="h-0 list-none" />
+    </>
+  );
+};
 
 const AboutBlurStatementVideo = ({
   title = "WHY BUILD IT, WHEN YOU CAN BUY IT",
@@ -273,68 +402,40 @@ const AboutBlurStatementVideo = ({
       </div>
 
       {/* =========================================
-          IMAGE 1 CONTENT: THE PROBLEM & FACTS
+          THE PROBLEM - STACKING CARDS SECTION
          ========================================= */}
-      <div className="mx-auto mt-20 w-[var(--container)] flex flex-col gap-12">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: kit.base, ease: kit.ease }}
-          className="rounded-[var(--radius-card)] bg-deep text-deep-foreground p-8 md:p-12 border border-foreground/15 shadow-2xl overflow-hidden relative"
-        >
-          {/* Decorative accent glow */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="mx-auto mt-20 w-[var(--container)] flex flex-col gap-8">
+        <div className="flex flex-col gap-3 max-w-3xl">
+          <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-semibold flex items-center gap-2">
+            <span className="size-2.5 rounded-full bg-accent inline-block" />
+            THE PROBLEM
+          </span>
+          <h2 className="text-[length:var(--text-h1)] leading-[1.05] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)] text-balance">
+            THE WORK YOU WIN IS LIMITED BY{" "}
+            <span className="text-accent underline underline-offset-4 decoration-accent/40">THE TIME YOU HAVE.</span>
+          </h2>
+          <p className="text-[length:var(--text-body-lg)] text-muted-foreground font-medium max-w-2xl">
+            When commercial furniture operations rely on fragmented tools, manual parsing, and email back-and-forth, dealership capacity is strictly bottlenecked.
+          </p>
+        </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-6 flex flex-col gap-6">
-              <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-medium">
-                THE PROBLEM
-              </span>
-              <h3 className="text-[length:var(--text-h1)] leading-[1.05] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)] text-balance">
-                THE WORK YOU WIN IS LIMITED BY{" "}
-                <span className="text-accent underline underline-offset-4 decoration-accent/40">THE TIME YOU HAVE.</span>
-              </h3>
-            </div>
-
-            <div className="lg:col-span-6 flex flex-col gap-6 divide-y divide-deep-foreground/10">
-              {problemPoints.map((item) => (
-                <div key={item.number} className="pt-6 first:pt-0 flex items-start gap-4">
-                  <span className="font-mono text-xl md:text-2xl font-bold text-accent shrink-0">
-                    {item.number}
-                  </span>
-                  <div className="space-y-1">
-                    <h4 className="font-mono font-semibold text-base md:text-lg tracking-wider uppercase">
-                      {item.title}
-                    </h4>
-                    <p className="text-[length:var(--text-body)] text-deep-foreground/80 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Undeniable Facts Sub-block */}
-          <div className="mt-12 pt-10 border-t border-deep-foreground/15 flex flex-col gap-4">
-            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-medium block">
-              THE UNDENIABLE FACTS
-            </span>
-            <h4 className="text-[length:var(--text-h2)] font-semibold font-[family-name:var(--font-heading)] tracking-[var(--heading-tracking)]">
-              TWO REQUESTS A MONTH ADDS UP FAST.
-            </h4>
-            <p className="text-[length:var(--text-body)] text-deep-foreground/75 leading-relaxed max-w-2xl">
-              Valuable team time is spent on bids, layout iterations, and RFP responses—much of it on work that isn't won without a unified platform.
-            </p>
-          </div>
-        </motion.div>
+        <ol className="relative mt-4">
+          {problemCards.map((item, index) => (
+            <ProblemStackCard
+              key={item.number}
+              item={item}
+              index={index}
+              last={index === problemCards.length - 1}
+              reduce={!!reduce}
+            />
+          ))}
+        </ol>
       </div>
 
       {/* =========================================
           BUILT BY PEOPLE WHO DO THE WORK (TEAM)
          ========================================= */}
-      <DealershipTeamSection className="mt-12" />
+      <DealershipTeamSection className="mt-16" />
 
       {/* =========================================
           IMAGE 2 CONTENT: THE SOLUTION & 5 STEPS
