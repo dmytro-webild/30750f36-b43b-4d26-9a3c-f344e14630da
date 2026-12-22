@@ -75,7 +75,7 @@ const toolSegments: ToolSegment[] = [
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9964e104-5a8c-4f0e-a52c-3babdb5383ac.webp?_wi=2",
     imageAlt: "RFP Intake Tool Interface",
-    color: "#38bdf8",
+    color: "#d97706",
     position: [-3.2, 1.3, -0.2],
   },
   {
@@ -103,7 +103,7 @@ const toolSegments: ToolSegment[] = [
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp?_wi=2",
     imageAlt: "Concept Canvas Interface",
-    color: "#60a5fa",
+    color: "#c026d3",
     position: [3.2, 1.3, -0.2],
   },
   {
@@ -131,7 +131,7 @@ const toolSegments: ToolSegment[] = [
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9416cac2-638a-44ab-b3d2-566ae24dc88b.webp?_wi=2",
     imageAlt: "Moodboard Interface",
-    color: "#c084fc",
+    color: "#9d174d",
     position: [3.4, -1.7, 0.4],
   },
   {
@@ -165,7 +165,7 @@ const toolSegments: ToolSegment[] = [
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
     beforeLabel: "2D Floorplan Concept",
     afterLabel: "3D Render Canvas",
-    color: "#34d399",
+    color: "#ea580c",
     position: [0, 2.3, 0.6],
   },
   {
@@ -193,7 +193,7 @@ const toolSegments: ToolSegment[] = [
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/743e34b2-441b-436a-a188-006db1a1a83d.webp?_wi=2",
     imageAlt: "Furniture Specification Schedule Tool Interface",
-    color: "#f472b6",
+    color: "#e02678",
     position: [-3.4, -1.7, 0.4],
   },
 ];
@@ -413,10 +413,10 @@ function SegmentNode3D({
           className={cn(
             "flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-1.5 font-mono text-xs font-medium shadow-lg transition-all duration-300 backdrop-blur-md border cursor-pointer pointer-events-auto",
             isActive
-              ? "bg-background text-foreground border-primary shadow-primary/30 scale-110 font-bold"
+              ? "bg-primary text-primary-foreground border-primary shadow-primary/30 scale-110 font-bold"
               : isHovered
-              ? "bg-slate-900 text-white border-white/50 scale-105"
-              : "bg-slate-900/90 text-slate-200 border-white/20"
+              ? "bg-[#241c2a] text-foreground border-white/50 scale-105"
+              : "bg-[#18141d]/90 text-foreground/90 border-white/20"
           )}
           onClick={(e) => {
             e.stopPropagation();
@@ -647,7 +647,7 @@ export default function ServicesStackCards({
         {/* Main 3D Model Stage + In-Depth View Container */}
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left Column: Interactive 3D Model Stage Canvas in dark glass frame matching Walkthrough video */}
-          <div className="lg:col-span-6 xl:col-span-5 relative min-h-[440px] lg:min-h-[580px] rounded-[var(--radius-card)] border border-foreground/15 bg-slate-950 overflow-hidden shadow-2xl flex flex-col justify-between p-4">
+          <div className="lg:col-span-6 xl:col-span-5 relative min-h-[440px] lg:min-h-[580px] rounded-[var(--radius-card)] border border-foreground/20 bg-[#141019] overflow-hidden shadow-2xl flex flex-col justify-between p-4">
             {/* 3D Scene Background Canvas */}
             <div className="absolute inset-0">
               <StageScene3D
@@ -659,8 +659,8 @@ export default function ServicesStackCards({
 
             {/* Top 3D View Overlay Badge */}
             <div className="relative z-10 flex items-center justify-between gap-2 pointer-events-none">
-              <div className="flex items-center gap-2 rounded-full bg-slate-900/90 border border-white/15 px-3 py-1 text-xs text-slate-200 backdrop-blur-md shadow-md">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+              <div className="flex items-center gap-2 rounded-full bg-[#1d1724]/90 border border-white/15 px-3 py-1 text-xs text-foreground/90 backdrop-blur-md shadow-md">
+                <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
                 <span className="font-mono uppercase text-[10px] tracking-wider font-medium">
                   {activeSegmentId ? `Zoomed: ${activeSegment.title}` : "Interactive 3D Orbit"}
                 </span>
@@ -670,7 +670,7 @@ export default function ServicesStackCards({
                 <button
                   type="button"
                   onClick={() => setActiveSegmentId(null)}
-                  className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-slate-900/90 border border-white/20 px-3 py-1 text-xs text-slate-100 hover:bg-white hover:text-slate-950 transition-all cursor-pointer backdrop-blur-md shadow-md"
+                  className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-[#1d1724]/90 border border-white/20 px-3 py-1 text-xs text-foreground hover:bg-white hover:text-slate-950 transition-all cursor-pointer backdrop-blur-md shadow-md"
                 >
                   <RotateCcw className="h-3 w-3" />
                   <span>Reset 3D View</span>
@@ -679,7 +679,7 @@ export default function ServicesStackCards({
             </div>
 
             {/* Bottom 3D Hint */}
-            <div className="relative z-10 flex items-center justify-between text-xs text-slate-300 pointer-events-none bg-slate-900/90 p-2.5 rounded-xl border border-white/10 backdrop-blur-md shadow-md">
+            <div className="relative z-10 flex items-center justify-between text-xs text-foreground/80 pointer-events-none bg-[#1d1724]/90 p-2.5 rounded-xl border border-white/10 backdrop-blur-md shadow-md">
               <div className="flex items-center gap-2 font-mono text-[11px]">
                 <Eye className="h-3.5 w-3.5 text-primary" />
                 <span>Drag to rotate 3D hub • Click nodes to zoom</span>

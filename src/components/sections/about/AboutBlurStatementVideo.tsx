@@ -431,8 +431,8 @@ const WalkthroughVideoReveal = ({
         {/* 3D-Perspective Floating Glass Container Wrap */}
         <div className="relative z-10 py-4 [perspective:1400px]">
           {/* Multi-layer Ambient Backlight Glow behind 3D Frame */}
-          <div className="absolute -inset-4 md:-inset-8 rounded-[calc(var(--radius-image)+1rem)] bg-gradient-to-r from-blue-600/35 via-cyan-500/30 to-purple-600/35 blur-3xl opacity-80 animate-pulse pointer-events-none" />
-          <div className="absolute -inset-2 rounded-[calc(var(--radius-image)+0.5rem)] bg-blue-500/20 blur-xl opacity-60 pointer-events-none" />
+          <div className="absolute -inset-4 md:-inset-8 rounded-[calc(var(--radius-image)+1rem)] bg-gradient-to-r from-amber-600/35 via-pink-600/30 to-purple-800/35 blur-3xl opacity-80 animate-pulse pointer-events-none" />
+          <div className="absolute -inset-2 rounded-[calc(var(--radius-image)+0.5rem)] bg-amber-500/20 blur-xl opacity-60 pointer-events-none" />
 
           {/* Motion 3D Glass Container with Scroll Entrance + Mouse Interactive Tilt */}
           <motion.div
@@ -451,7 +451,7 @@ const WalkthroughVideoReveal = ({
             onMouseMove={handleMouseMove}
             onMouseEnter={() => setShowControls(true)}
             onMouseLeave={handleMouseLeave}
-            className="relative rounded-[var(--radius-image)] border border-white/30 border-t-white/50 border-l-white/40 bg-slate-950/85 backdrop-blur-2xl p-2.5 md:p-5 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85),0_0_60px_rgba(37,99,235,0.3)] group"
+            className="relative rounded-[var(--radius-image)] border border-white/20 border-t-white/40 border-l-white/30 bg-[#16121b]/90 backdrop-blur-2xl p-2.5 md:p-5 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.9),0_0_60px_rgba(157,23,77,0.35)] group"
           >
             {/* Additional Mouse Tilt Inner Container */}
             <motion.div
@@ -464,20 +464,20 @@ const WalkthroughVideoReveal = ({
               <div className="absolute inset-0 rounded-[calc(var(--radius-image)-0.25rem)] bg-gradient-to-br from-white/15 via-white/5 to-transparent pointer-events-none z-20" />
 
               {/* Studio Device Frame Header Bar */}
-              <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-white/15 bg-slate-900/90 backdrop-blur-md rounded-t-[calc(var(--radius-image)-0.5rem)] mb-2.5 relative z-10">
+              <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-white/15 bg-[#1d1724]/90 backdrop-blur-md rounded-t-[calc(var(--radius-image)-0.5rem)] mb-2.5 relative z-10">
                 <div className="flex items-center gap-2">
                   <div className="size-3 rounded-full bg-red-500/90 shadow-[0_0_8px_rgba(239,68,68,0.5)]" />
                   <div className="size-3 rounded-full bg-yellow-500/90 shadow-[0_0_8px_rgba(234,179,8,0.5)]" />
                   <div className="size-3 rounded-full bg-green-500/90 shadow-[0_0_8px_rgba(34,197,94,0.5)]" />
                 </div>
 
-                <div className="flex items-center gap-2 bg-slate-950/90 border border-white/15 px-4 py-1 rounded-full text-slate-300 font-mono text-xs max-w-[220px] md:max-w-md truncate shadow-inner">
-                  <Lock className="size-3.5 text-emerald-400 shrink-0" />
+                <div className="flex items-center gap-2 bg-[#0f0d11]/90 border border-white/15 px-4 py-1 rounded-full text-foreground/80 font-mono text-xs max-w-[220px] md:max-w-md truncate shadow-inner">
+                  <Lock className="size-3.5 text-amber-400 shrink-0" />
                   <span className="truncate tracking-wide">d3studio.app/walkthrough-demo</span>
                 </div>
 
-                <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-200 bg-blue-600/30 border border-blue-400/30 px-2.5 py-1 rounded-md shadow-sm">
-                  <span className="size-2 rounded-full bg-emerald-400 animate-ping" />
+                <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-foreground bg-amber-600/30 border border-amber-400/30 px-2.5 py-1 rounded-md shadow-sm">
+                  <span className="size-2 rounded-full bg-amber-400 animate-ping" />
                   <span>HD 3D DEMO</span>
                 </div>
               </div>
@@ -509,8 +509,8 @@ const WalkthroughVideoReveal = ({
                 >
                   {/* Concentric Pulse Rings */}
                   <div className="absolute -inset-4 rounded-full bg-white/35 animate-ping opacity-75 pointer-events-none" />
-                  <div className="absolute -inset-8 rounded-full bg-blue-500/30 animate-pulse pointer-events-none" />
-                  <div className="absolute -inset-12 rounded-full bg-cyan-400/20 animate-pulse pointer-events-none duration-1000" />
+                  <div className="absolute -inset-8 rounded-full bg-amber-500/30 animate-pulse pointer-events-none" />
+                  <div className="absolute -inset-12 rounded-full bg-pink-600/20 animate-pulse pointer-events-none duration-1000" />
 
                   <button
                     type="button"
@@ -519,7 +519,7 @@ const WalkthroughVideoReveal = ({
                       togglePlay();
                     }}
                     aria-label={isPlaying ? "Pause walkthrough video" : "Play walkthrough video"}
-                    className="relative grid size-16 md:size-22 place-items-center rounded-full bg-white text-slate-950 shadow-[0_0_40px_rgba(255,255,255,0.8),0_0_80px_rgba(37,99,235,0.4)] backdrop-blur-md transition-transform duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+                    className="relative grid size-16 md:size-22 place-items-center rounded-full bg-white text-slate-950 shadow-[0_0_40px_rgba(255,255,255,0.8),0_0_80px_rgba(217,119,6,0.4)] backdrop-blur-md transition-transform duration-300 hover:scale-110 active:scale-95 cursor-pointer"
                   >
                     {isPlaying ? (
                       <Pause className="size-7 md:size-10 fill-current text-slate-950" />
@@ -540,21 +540,21 @@ const WalkthroughVideoReveal = ({
                   {/* Scrubber / Timeline Progress Bar */}
                   <div
                     onClick={handleSeek}
-                    className="relative h-2 w-full bg-slate-800/90 rounded-full cursor-pointer overflow-hidden group/track"
+                    className="relative h-2 w-full bg-[#241c2a]/90 rounded-full cursor-pointer overflow-hidden group/track"
                   >
                     <div
-                      className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full transition-all duration-100"
+                      className="h-full bg-gradient-to-r from-amber-500 to-pink-600 rounded-full transition-all duration-100"
                       style={{ width: `${progress}%` }}
                     />
                   </div>
 
                   {/* Controls Row */}
-                  <div className="flex items-center justify-between text-slate-200">
+                  <div className="flex items-center justify-between text-foreground/90">
                     <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={togglePlay}
-                        className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg hover:bg-white/10 text-foreground/90 hover:text-white transition-colors cursor-pointer"
                       >
                         {isPlaying ? <Pause className="size-5" /> : <Play className="size-5" />}
                       </button>
@@ -562,7 +562,7 @@ const WalkthroughVideoReveal = ({
                       <button
                         type="button"
                         onClick={toggleMute}
-                        className="flex items-center gap-1.5 p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-white transition-colors font-mono text-xs cursor-pointer"
+                        className="flex items-center gap-1.5 p-1.5 rounded-lg hover:bg-white/10 text-foreground/90 hover:text-white transition-colors font-mono text-xs cursor-pointer"
                       >
                         {isMuted ? (
                           <>
@@ -577,7 +577,7 @@ const WalkthroughVideoReveal = ({
                         )}
                       </button>
 
-                      <span className="font-mono text-xs text-slate-400">
+                      <span className="font-mono text-xs text-muted-foreground">
                         {formatTime(currentTime)} / {formatTime(duration)}
                       </span>
                     </div>
@@ -586,7 +586,7 @@ const WalkthroughVideoReveal = ({
                       <button
                         type="button"
                         onClick={toggleFullscreen}
-                        className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg hover:bg-white/10 text-foreground/90 hover:text-white transition-colors cursor-pointer"
                       >
                         <Maximize className="size-5" />
                       </button>
