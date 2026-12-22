@@ -6,7 +6,7 @@ import { useKitMotion } from "@/components/kit/kitMotion";
 import DrawOnScroll from "@/components/animation/DrawOnScroll";
 import { MotionMedia } from "@/components/kit/Media";
 import { BeforeAfterSlider } from "@/components/kit/BeforeAfterSlider";
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import { CheckCircle2, ArrowRight, Film, Play, Pause, Volume2, VolumeX, Maximize, Lock } from "lucide-react";
 import DealershipTeamSection from "./DealershipTeamSection";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -264,6 +264,260 @@ const ProblemStackCard = ({ item, index, last, reduce }: ProblemCardProps) => {
   );
 };
 
+type WalkthroughVideoRevealProps = {
+  videoSrc: string;
+  title?: string;
+  subtitle?: string;
+};
+
+const WalkthroughVideoReveal = ({
+  videoSrc,
+  title = "SEE THE PLATFORM IN ACTION",
+  subtitle = "Experience how D3 Studio connects bid intake, space planning, 3D renders, finish palettes, and client sign-off in a single interactive record.",
+}: WalkthroughVideoRevealProps) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [showControls, setShowControls] = useState(true);
+  const reduce = useReducedMotion();
+  const kit = useKitMotion();
+
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      void video.play();
+      setIsPlaying(true);
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setIsMuted(video.muted);
+  };
+
+  const handleTimeUpdate = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    setCurrentTime(video.currentTime);
+    setDuration(video.duration || 0);
+    if (video.duration) {
+      setProgress((video.currentTime / video.duration) * 100);
+    }
+  };
+
+  const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
+    const video = videoRef.current;
+    if (!video || !video.duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const newTime = (clickX / rect.width) * video.duration;
+    video.currentTime = newTime;
+    setCurrentTime(newTime);
+    setProgress((newTime / video.duration) * 100);
+  };
+
+  const toggleFullscreen = () => {
+    const container = containerRef.current;
+    if (!container) return;
+    if (!document.fullscreenElement) {
+      void container.requestFullscreen();
+    } else {
+      void document.exitFullscreen();
+    }
+  };
+
+  const formatTime = (seconds: number) => {
+    if (isNaN(seconds) || seconds === 0) return "0:00";
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+  };
+
+  return (
+    <motion.div
+      initial={reduce ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: kit.base, ease: kit.ease }}
+      className="mx-auto mt-16 w-[var(--container)] flex flex-col gap-6"
+    >
+      <div className="rounded-[var(--radius-card)] bg-tint-2 p-6 md:p-10 border border-foreground/10 shadow-xl space-y-6">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-foreground/10 pb-6">
+          <div className="space-y-2 max-w-2xl">
+            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-primary font-semibold flex items-center gap-2">
+              <Film className="size-4 text-primary" />
+              WALKTHROUGH DEMO
+            </span>
+            <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)] text-foreground">
+              {title}
+            </h3>
+            <p className="text-[length:var(--text-body)] text-muted-foreground font-medium">
+              {subtitle}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={toggleMute}
+            className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider bg-background/80 hover:bg-background transition-colors px-4 py-2 rounded-full border border-foreground/15 self-start md:self-auto cursor-pointer shadow-sm"
+          >
+            {isMuted ? (
+              <>
+                <VolumeX className="size-4 text-muted-foreground" />
+                <span>Sound Muted — Click for Audio</span>
+              </>
+            ) : (
+              <>
+                <Volume2 className="size-4 text-primary animate-pulse" />
+                <span className="text-primary font-semibold">Sound On 🔊</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Device Frame / Studio Video Showcase */}
+        <div
+          ref={containerRef}
+          onMouseEnter={() => setShowControls(true)}
+          onMouseLeave={() => isPlaying && setShowControls(false)}
+          className="relative rounded-[var(--radius-image)] border border-slate-800 bg-slate-950 p-2 md:p-4 shadow-2xl overflow-hidden group"
+        >
+          {/* Studio Device Frame Top Header Bar */}
+          <div className="flex items-center justify-between px-3 py-2 border-b border-slate-800/80 bg-slate-900/90 rounded-t-[calc(var(--radius-image)-0.5rem)] mb-2">
+            <div className="flex items-center gap-2">
+              <div className="size-3 rounded-full bg-red-500/80" />
+              <div className="size-3 rounded-full bg-yellow-500/80" />
+              <div className="size-3 rounded-full bg-green-500/80" />
+            </div>
+
+            <div className="flex items-center gap-2 bg-slate-950/80 border border-slate-800 px-3 py-1 rounded-full text-slate-400 font-mono text-xs max-w-[220px] md:max-w-md truncate">
+              <Lock className="size-3 text-slate-500 shrink-0" />
+              <span className="truncate">d3studio.app/walkthrough-demo</span>
+            </div>
+
+            <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase text-slate-400 bg-slate-800/60 px-2 py-0.5 rounded">
+              <span className="size-1.5 rounded-full bg-emerald-400 animate-ping" />
+              <span>HD VIDEO</span>
+            </div>
+          </div>
+
+          {/* Video Container */}
+          <div className="relative aspect-[16/9] w-full bg-black rounded-[calc(var(--radius-image)-0.75rem)] overflow-hidden cursor-pointer" onClick={togglePlay}>
+            <video
+              ref={videoRef}
+              src={videoSrc}
+              muted={isMuted}
+              loop
+              playsInline
+              autoPlay
+              onTimeUpdate={handleTimeUpdate}
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+              className="h-full w-full object-contain"
+            />
+
+            {/* Central Big Play/Pause Button Overlay */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                togglePlay();
+              }}
+              aria-label={isPlaying ? "Pause walkthrough video" : "Play walkthrough video"}
+              className={cn(
+                "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 grid size-16 md:size-20 place-items-center rounded-full bg-white/95 text-slate-950 shadow-2xl transition-all duration-300 backdrop-blur-md hover:scale-110",
+                isPlaying && !showControls ? "opacity-0 pointer-events-none scale-90" : "opacity-100 scale-100"
+              )}
+            >
+              {isPlaying ? (
+                <Pause className="size-7 md:size-9 fill-current" />
+              ) : (
+                <Play className="size-7 md:size-9 fill-current ml-1" />
+              )}
+            </button>
+
+            {/* Bottom Floating Control Bar */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className={cn(
+                "absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-slate-950/95 via-slate-950/80 to-transparent flex flex-col gap-2.5 transition-opacity duration-300",
+                showControls || !isPlaying ? "opacity-100" : "opacity-0 pointer-events-none"
+              )}
+            >
+              {/* Scrubber / Timeline Progress Bar */}
+              <div
+                onClick={handleSeek}
+                className="relative h-2 w-full bg-slate-800/90 rounded-full cursor-pointer overflow-hidden group/track"
+              >
+                <div
+                  className="h-full bg-primary rounded-full transition-all duration-100"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+
+              {/* Controls Row */}
+              <div className="flex items-center justify-between text-slate-200">
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={togglePlay}
+                    className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
+                  >
+                    {isPlaying ? <Pause className="size-5" /> : <Play className="size-5" />}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    className="flex items-center gap-1.5 p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-white transition-colors font-mono text-xs cursor-pointer"
+                  >
+                    {isMuted ? (
+                      <>
+                        <VolumeX className="size-5 text-red-400" />
+                        <span className="hidden sm:inline text-red-400">Unmute</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="size-5 text-emerald-400" />
+                        <span className="hidden sm:inline text-emerald-400">Sound On</span>
+                      </>
+                    )}
+                  </button>
+
+                  <span className="font-mono text-xs text-slate-400">
+                    {formatTime(currentTime)} / {formatTime(duration)}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={toggleFullscreen}
+                    className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
+                  >
+                    <Maximize className="size-5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
 const AboutBlurStatementVideo = ({
   title = "THE PROBLEM",
   curveLabel,
@@ -494,6 +748,15 @@ const AboutBlurStatementVideo = ({
           </div>
         </motion.div>
       </div>
+
+      {/* =========================================
+          WALKTHROUGH VIDEO (RIGHT AFTER SOLUTION)
+         ========================================= */}
+      <WalkthroughVideoReveal
+        videoSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1797950605751-hritumry.mp4"
+        title="SEE THE PLATFORM IN ACTION"
+        subtitle="Watch how D3 Studio unifies bid intake, space planning, 3D renderings, finish palettes, and client sign-off in a single interactive record."
+      />
 
       {/* 5 Distinct Platform Modules Visual Cards */}
       <div className="mx-auto mt-20 w-[var(--container)] flex flex-col gap-10">
