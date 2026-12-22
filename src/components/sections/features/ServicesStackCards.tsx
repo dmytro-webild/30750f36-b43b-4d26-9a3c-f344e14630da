@@ -75,7 +75,7 @@ const toolSegments: ToolSegment[] = [
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9964e104-5a8c-4f0e-a52c-3babdb5383ac.webp?_wi=2",
     imageAlt: "RFP Intake Tool Interface",
-    color: "#d97706",
+    color: "#ffffff",
     position: [-3.2, 1.3, -0.2],
   },
   {
@@ -103,7 +103,7 @@ const toolSegments: ToolSegment[] = [
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp?_wi=2",
     imageAlt: "Concept Canvas Interface",
-    color: "#c026d3",
+    color: "#e4e4e7",
     position: [3.2, 1.3, -0.2],
   },
   {
@@ -131,7 +131,7 @@ const toolSegments: ToolSegment[] = [
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9416cac2-638a-44ab-b3d2-566ae24dc88b.webp?_wi=2",
     imageAlt: "Moodboard Interface",
-    color: "#9d174d",
+    color: "#d4d4d8",
     position: [3.4, -1.7, 0.4],
   },
   {
@@ -157,7 +157,7 @@ const toolSegments: ToolSegment[] = [
     },
     tags: ["3D Rendering", "Spatial Layout", "3D Product Specs"],
     imageSrc:
-      "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp?_wi=2",
+      "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
     imageAlt: "Render Canvas Interface",
     beforeImageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp",
@@ -165,7 +165,7 @@ const toolSegments: ToolSegment[] = [
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
     beforeLabel: "2D Floorplan Concept",
     afterLabel: "3D Render Canvas",
-    color: "#ea580c",
+    color: "#ffffff",
     position: [0, 2.3, 0.6],
   },
   {
@@ -193,7 +193,7 @@ const toolSegments: ToolSegment[] = [
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/743e34b2-441b-436a-a188-006db1a1a83d.webp?_wi=2",
     imageAlt: "Furniture Specification Schedule Tool Interface",
-    color: "#e02678",
+    color: "#a1a1aa",
     position: [-3.4, -1.7, 0.4],
   },
 ];
@@ -273,8 +273,8 @@ function CentralCoreHub({ activeId }: { activeId: string | null }) {
         <mesh>
           <torusGeometry args={[1.8, 0.02, 16, 100]} />
           <meshStandardMaterial
-            color={isOverview ? "#38bdf8" : "#94a3b8"}
-            emissive={isOverview ? "#0284c7" : "#334155"}
+            color={isOverview ? "#ffffff" : "#71717a"}
+            emissive={isOverview ? "#ffffff" : "#3f3f46"}
             emissiveIntensity={isOverview ? 0.8 : 0.2}
             transparent
             opacity={0.6}
@@ -286,8 +286,8 @@ function CentralCoreHub({ activeId }: { activeId: string | null }) {
         <mesh>
           <torusGeometry args={[2.2, 0.015, 16, 100]} />
           <meshStandardMaterial
-            color={isOverview ? "#c084fc" : "#64748b"}
-            emissive={isOverview ? "#7e22ce" : "#1e293b"}
+            color={isOverview ? "#e4e4e7" : "#71717a"}
+            emissive={isOverview ? "#d4d4d8" : "#27272a"}
             emissiveIntensity={isOverview ? 0.8 : 0.2}
             transparent
             opacity={0.5}
@@ -299,8 +299,8 @@ function CentralCoreHub({ activeId }: { activeId: string | null }) {
       <mesh ref={innerMeshRef}>
         <octahedronGeometry args={[0.7, 0]} />
         <meshPhysicalMaterial
-          color="#1e293b"
-          emissive="#38bdf8"
+          color="#18181b"
+          emissive="#ffffff"
           emissiveIntensity={0.6}
           roughness={0.2}
           metalness={0.8}
@@ -309,7 +309,7 @@ function CentralCoreHub({ activeId }: { activeId: string | null }) {
         />
       </mesh>
 
-      <pointLight color="#38bdf8" intensity={2} distance={6} />
+      <pointLight color="#ffffff" intensity={2} distance={6} />
     </group>
   );
 }
@@ -378,7 +378,7 @@ function SegmentNode3D({
       <mesh>
         <boxGeometry args={[0.9, 0.9, 0.9]} />
         <meshPhysicalMaterial
-          color={isActive ? segment.color : "#0f172a"}
+          color={isActive ? segment.color : "#18181b"}
           emissive={segment.color}
           emissiveIntensity={isActive ? 0.8 : isHovered ? 0.5 : 0.25}
           roughness={0.15}
@@ -415,8 +415,8 @@ function SegmentNode3D({
             isActive
               ? "bg-primary text-primary-foreground border-primary shadow-primary/30 scale-110 font-bold"
               : isHovered
-              ? "bg-[#241c2a] text-foreground border-white/50 scale-105"
-              : "bg-[#18141d]/90 text-foreground/90 border-white/20"
+              ? "bg-[#18181b] text-foreground border-white/50 scale-105"
+              : "bg-[#121212]/90 text-foreground/90 border-white/20"
           )}
           onClick={(e) => {
             e.stopPropagation();
@@ -466,7 +466,7 @@ function StageScene3D({
     >
       <ambientLight intensity={0.9} />
       <directionalLight position={[10, 10, 10]} intensity={1.8} />
-      <directionalLight position={[-10, -10, -5]} intensity={0.8} color="#38bdf8" />
+      <directionalLight position={[-10, -10, -5]} intensity={0.8} color="#ffffff" />
       <pointLight position={[0, 0, 2]} intensity={1.2} color="#ffffff" />
 
       <CameraController activeSegment={activeSegment} />
@@ -647,7 +647,7 @@ export default function ServicesStackCards({
         {/* Main 3D Model Stage + In-Depth View Container */}
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left Column: Interactive 3D Model Stage Canvas in dark glass frame matching Walkthrough video */}
-          <div className="lg:col-span-6 xl:col-span-5 relative min-h-[440px] lg:min-h-[580px] rounded-[var(--radius-card)] border border-foreground/20 bg-[#141019] overflow-hidden shadow-2xl flex flex-col justify-between p-4">
+          <div className="lg:col-span-6 xl:col-span-5 relative min-h-[440px] lg:min-h-[580px] rounded-[var(--radius-card)] border border-foreground/20 bg-[#0a0a0a] overflow-hidden shadow-2xl flex flex-col justify-between p-4">
             {/* 3D Scene Background Canvas */}
             <div className="absolute inset-0">
               <StageScene3D
@@ -659,8 +659,8 @@ export default function ServicesStackCards({
 
             {/* Top 3D View Overlay Badge */}
             <div className="relative z-10 flex items-center justify-between gap-2 pointer-events-none">
-              <div className="flex items-center gap-2 rounded-full bg-[#1d1724]/90 border border-white/15 px-3 py-1 text-xs text-foreground/90 backdrop-blur-md shadow-md">
-                <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
+              <div className="flex items-center gap-2 rounded-full bg-[#18181b]/90 border border-white/15 px-3 py-1 text-xs text-foreground/90 backdrop-blur-md shadow-md">
+                <span className="h-2 w-2 rounded-full bg-white animate-ping" />
                 <span className="font-mono uppercase text-[10px] tracking-wider font-medium">
                   {activeSegmentId ? `Zoomed: ${activeSegment.title}` : "Interactive 3D Orbit"}
                 </span>
@@ -670,7 +670,7 @@ export default function ServicesStackCards({
                 <button
                   type="button"
                   onClick={() => setActiveSegmentId(null)}
-                  className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-[#1d1724]/90 border border-white/20 px-3 py-1 text-xs text-foreground hover:bg-white hover:text-slate-950 transition-all cursor-pointer backdrop-blur-md shadow-md"
+                  className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-[#18181b]/90 border border-white/20 px-3 py-1 text-xs text-foreground hover:bg-white hover:text-slate-950 transition-all cursor-pointer backdrop-blur-md shadow-md"
                 >
                   <RotateCcw className="h-3 w-3" />
                   <span>Reset 3D View</span>
@@ -679,7 +679,7 @@ export default function ServicesStackCards({
             </div>
 
             {/* Bottom 3D Hint */}
-            <div className="relative z-10 flex items-center justify-between text-xs text-foreground/80 pointer-events-none bg-[#1d1724]/90 p-2.5 rounded-xl border border-white/10 backdrop-blur-md shadow-md">
+            <div className="relative z-10 flex items-center justify-between text-xs text-foreground/80 pointer-events-none bg-[#18181b]/90 p-2.5 rounded-xl border border-white/10 backdrop-blur-md shadow-md">
               <div className="flex items-center gap-2 font-mono text-[11px]">
                 <Eye className="h-3.5 w-3.5 text-primary" />
                 <span>Drag to rotate 3D hub • Click nodes to zoom</span>
@@ -776,7 +776,7 @@ export default function ServicesStackCards({
                     <div className="md:col-span-7 space-y-2">
                       {activeSegment.inDepthDetails.highlights.map((item, idx) => (
                         <div key={idx} className="flex items-start gap-2.5 text-sm">
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-white mt-0.5" />
                           <span className="text-[length:var(--text-body)] opacity-90 leading-snug">{item}</span>
                         </div>
                       ))}
