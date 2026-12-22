@@ -275,15 +275,48 @@ const WalkthroughVideoReveal = ({
   title = "SEE THE PLATFORM IN ACTION",
   subtitle = "Experience how D3 Studio connects bid intake, space planning, 3D renders, finish palettes, and client sign-off in a single interactive record.",
 }: WalkthroughVideoRevealProps) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const reduce = useReducedMotion();
+
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [showControls, setShowControls] = useState(true);
-  const reduce = useReducedMotion();
+
+  // Mouse 3D Tilt values
+  const [tilt, setTilt] = useState({ rx: 4, ry: -3 });
+
+  // Scroll Entrance 3D Transform
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "center center"],
+  });
+
+  const scrollRotateX = useTransform(scrollYProgress, [0, 1], [22, 0]);
+  const scrollScale = useTransform(scrollYProgress, [0, 1], [0.88, 1]);
+  const scrollY = useTransform(scrollYProgress, [0, 1], [80, 0]);
+  const scrollOpacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (reduce) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const ry = ((x - centerX) / centerX) * 8;
+    const rx = -((y - centerY) / centerY) * 8;
+    setTilt({ rx, ry });
+  };
+
+  const handleMouseLeave = () => {
+    if (isPlaying) setShowControls(false);
+    setTilt({ rx: 4, ry: -3 });
+  };
 
   const togglePlay = () => {
     const video = videoRef.current;
@@ -343,23 +376,17 @@ const WalkthroughVideoReveal = ({
   };
 
   return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y: 36, scale: 0.97 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-      className="mx-auto mt-16 w-[var(--container)] flex flex-col gap-6"
-    >
-      <div className="relative rounded-[var(--radius-card)] bg-tint-2 p-6 md:p-10 border border-foreground/10 shadow-2xl space-y-6 overflow-hidden">
+    <div ref={sectionRef} className="mx-auto mt-20 w-[var(--container)] flex flex-col gap-6">
+      <div className="relative rounded-[var(--radius-card)] bg-tint-2 p-6 md:p-12 border border-foreground/10 shadow-2xl space-y-8 overflow-hidden">
         {/* Soft Ambient Background Glow */}
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-3/4 h-48 bg-primary/10 blur-3xl rounded-full pointer-events-none" />
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-4/5 h-64 bg-gradient-to-r from-blue-600/20 via-indigo-500/20 to-purple-600/20 blur-3xl rounded-full pointer-events-none animate-pulse" />
 
         {/* Section Header */}
         <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-foreground/10 pb-6">
           <div className="space-y-2 max-w-2xl">
             <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-primary font-semibold flex items-center gap-2">
               <Film className="size-4 text-primary" />
-              WALKTHROUGH DEMO
+              INTERACTIVE WALKTHROUGH DEMO
             </span>
             <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)] text-foreground">
               {title}
@@ -372,181 +399,207 @@ const WalkthroughVideoReveal = ({
           <button
             type="button"
             onClick={toggleMute}
-            className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider bg-background/90 hover:bg-background transition-all px-4 py-2.5 rounded-full border border-foreground/15 self-start md:self-auto cursor-pointer shadow-sm hover:shadow group"
+            className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider bg-background/90 hover:bg-background transition-all px-4 py-2.5 rounded-full border border-foreground/20 self-start md:self-auto cursor-pointer shadow-md hover:shadow-lg group"
           >
             {isMuted ? (
               <>
-                <VolumeX className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                <span>Sound Muted — Click for Audio</span>
+                <VolumeX className="size-4 text-amber-500 group-hover:scale-110 transition-transform" />
+                <span className="text-foreground font-medium">Sound Muted — Click for Audio</span>
               </>
             ) : (
               <>
-                <Volume2 className="size-4 text-primary animate-pulse" />
-                <span className="text-primary font-semibold">Sound On 🔊</span>
+                <Volume2 className="size-4 text-emerald-500 animate-pulse group-hover:scale-110 transition-transform" />
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Sound On 🔊</span>
               </>
             )}
           </button>
         </div>
 
         {/* 3D-Perspective Floating Glass Container Wrap */}
-        <div className="relative z-10 pt-2 pb-2 [perspective:1200px]">
-          {/* Soft Outer Glow Behind Container */}
-          <div className="absolute -inset-2 md:-inset-4 rounded-[calc(var(--radius-image)+0.5rem)] bg-gradient-to-r from-blue-600/30 via-indigo-500/25 to-purple-600/30 blur-2xl opacity-75 animate-pulse pointer-events-none" />
+        <div className="relative z-10 py-4 [perspective:1400px]">
+          {/* Multi-layer Ambient Backlight Glow behind 3D Frame */}
+          <div className="absolute -inset-4 md:-inset-8 rounded-[calc(var(--radius-image)+1rem)] bg-gradient-to-r from-blue-600/35 via-cyan-500/30 to-purple-600/35 blur-3xl opacity-80 animate-pulse pointer-events-none" />
+          <div className="absolute -inset-2 rounded-[calc(var(--radius-image)+0.5rem)] bg-blue-500/20 blur-xl opacity-60 pointer-events-none" />
 
-          {/* Floating Glass Container with 3D Tilt */}
+          {/* Motion 3D Glass Container with Scroll Entrance + Mouse Interactive Tilt */}
           <motion.div
             ref={containerRef}
-            animate={reduce ? undefined : { y: [0, -8, 0] }}
-            transition={reduce ? undefined : { duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            style={
+              reduce
+                ? undefined
+                : {
+                    rotateX: scrollRotateX,
+                    scale: scrollScale,
+                    y: scrollY,
+                    opacity: scrollOpacity,
+                    transformStyle: "preserve-3d",
+                  }
+            }
+            onMouseMove={handleMouseMove}
             onMouseEnter={() => setShowControls(true)}
-            onMouseLeave={() => isPlaying && setShowControls(false)}
-            className="relative rounded-[var(--radius-image)] border border-white/20 bg-slate-950/80 backdrop-blur-xl p-2 md:p-4 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6),0_0_50px_rgba(37,99,235,0.25)] transition-all duration-700 ease-out hover:[transform:rotateX(0deg)_rotateY(0deg)] [transform-style:preserve-3d] [transform:rotateX(4deg)_rotateY(-2deg)] group"
+            onMouseLeave={handleMouseLeave}
+            className="relative rounded-[var(--radius-image)] border border-white/30 border-t-white/50 border-l-white/40 bg-slate-950/85 backdrop-blur-2xl p-2.5 md:p-5 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85),0_0_60px_rgba(37,99,235,0.3)] group"
           >
-            {/* Studio Device Frame Top Header Bar */}
-            <div className="flex items-center justify-between px-3 py-2 border-b border-white/10 bg-slate-900/80 backdrop-blur-md rounded-t-[calc(var(--radius-image)-0.5rem)] mb-2">
-              <div className="flex items-center gap-2">
-                <div className="size-3 rounded-full bg-red-500/80 shadow-sm" />
-                <div className="size-3 rounded-full bg-yellow-500/80 shadow-sm" />
-                <div className="size-3 rounded-full bg-green-500/80 shadow-sm" />
+            {/* Additional Mouse Tilt Inner Container */}
+            <motion.div
+              animate={reduce ? undefined : { rotateX: tilt.rx, rotateY: tilt.ry }}
+              transition={{ type: "spring", stiffness: 300, damping: 25 }}
+              style={{ transformStyle: "preserve-3d" }}
+              className="relative w-full"
+            >
+              {/* Glass Specular Reflection Highlight Overlay */}
+              <div className="absolute inset-0 rounded-[calc(var(--radius-image)-0.25rem)] bg-gradient-to-br from-white/15 via-white/5 to-transparent pointer-events-none z-20" />
+
+              {/* Studio Device Frame Header Bar */}
+              <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-white/15 bg-slate-900/90 backdrop-blur-md rounded-t-[calc(var(--radius-image)-0.5rem)] mb-2.5 relative z-10">
+                <div className="flex items-center gap-2">
+                  <div className="size-3 rounded-full bg-red-500/90 shadow-[0_0_8px_rgba(239,68,68,0.5)]" />
+                  <div className="size-3 rounded-full bg-yellow-500/90 shadow-[0_0_8px_rgba(234,179,8,0.5)]" />
+                  <div className="size-3 rounded-full bg-green-500/90 shadow-[0_0_8px_rgba(34,197,94,0.5)]" />
+                </div>
+
+                <div className="flex items-center gap-2 bg-slate-950/90 border border-white/15 px-4 py-1 rounded-full text-slate-300 font-mono text-xs max-w-[220px] md:max-w-md truncate shadow-inner">
+                  <Lock className="size-3.5 text-emerald-400 shrink-0" />
+                  <span className="truncate tracking-wide">d3studio.app/walkthrough-demo</span>
+                </div>
+
+                <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-200 bg-blue-600/30 border border-blue-400/30 px-2.5 py-1 rounded-md shadow-sm">
+                  <span className="size-2 rounded-full bg-emerald-400 animate-ping" />
+                  <span>HD 3D DEMO</span>
+                </div>
               </div>
 
-              <div className="flex items-center gap-2 bg-slate-950/80 border border-white/10 px-3.5 py-1 rounded-full text-slate-300 font-mono text-xs max-w-[220px] md:max-w-md truncate shadow-inner">
-                <Lock className="size-3 text-emerald-400 shrink-0" />
-                <span className="truncate">d3studio.app/walkthrough-demo</span>
-              </div>
-
-              <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-300 bg-slate-800/80 border border-white/10 px-2.5 py-1 rounded-md shadow-sm">
-                <span className="size-1.5 rounded-full bg-emerald-400 animate-ping" />
-                <span>HD 3D DEMO</span>
-              </div>
-            </div>
-
-            {/* Video Container */}
-            <div className="relative aspect-[16/9] w-full bg-black rounded-[calc(var(--radius-image)-0.75rem)] overflow-hidden cursor-pointer shadow-inner" onClick={togglePlay}>
-              <video
-                ref={videoRef}
-                src={videoSrc}
-                muted={isMuted}
-                loop
-                playsInline
-                autoPlay
-                onTimeUpdate={handleTimeUpdate}
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                className="h-full w-full object-contain"
-              />
-
-              {/* Central Big Play/Pause Button Overlay with Subtle Pulse Animation */}
+              {/* Video Player Container */}
               <div
-                className={cn(
-                  "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto transition-all duration-300",
-                  isPlaying && !showControls ? "opacity-0 pointer-events-none scale-90" : "opacity-100 scale-100"
-                )}
+                className="relative aspect-[16/9] w-full bg-black rounded-[calc(var(--radius-image)-0.75rem)] overflow-hidden cursor-pointer shadow-inner z-10"
+                onClick={togglePlay}
               >
-                {/* Pulse Outer Rings */}
-                <div className="absolute -inset-3 rounded-full bg-white/30 animate-ping opacity-60 pointer-events-none" />
-                <div className="absolute -inset-6 rounded-full bg-blue-500/20 animate-pulse pointer-events-none" />
+                <video
+                  ref={videoRef}
+                  src={videoSrc}
+                  muted={isMuted}
+                  loop
+                  playsInline
+                  autoPlay
+                  onTimeUpdate={handleTimeUpdate}
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                  className="h-full w-full object-contain"
+                />
 
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    togglePlay();
-                  }}
-                  aria-label={isPlaying ? "Pause walkthrough video" : "Play walkthrough video"}
-                  className="relative grid size-16 md:size-20 place-items-center rounded-full bg-white/95 text-slate-950 shadow-[0_0_30px_rgba(255,255,255,0.6)] backdrop-blur-md transition-transform duration-300 hover:scale-110 active:scale-95 cursor-pointer"
-                >
-                  {isPlaying ? (
-                    <Pause className="size-7 md:size-9 fill-current text-slate-900" />
-                  ) : (
-                    <Play className="size-7 md:size-9 fill-current text-slate-900 ml-1" />
-                  )}
-                </button>
-              </div>
-
-              {/* Bottom Floating Control Bar */}
-              <div
-                onClick={(e) => e.stopPropagation()}
-                className={cn(
-                  "absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-slate-950/95 via-slate-950/80 to-transparent flex flex-col gap-2.5 transition-opacity duration-300",
-                  showControls || !isPlaying ? "opacity-100" : "opacity-0 pointer-events-none"
-                )}
-              >
-                {/* Scrubber / Timeline Progress Bar */}
+                {/* Central Big Play/Pause Button Overlay with Concentric Pulse Rings */}
                 <div
-                  onClick={handleSeek}
-                  className="relative h-2 w-full bg-slate-800/90 rounded-full cursor-pointer overflow-hidden group/track"
+                  className={cn(
+                    "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto transition-all duration-300 z-30",
+                    isPlaying && !showControls ? "opacity-0 pointer-events-none scale-90" : "opacity-100 scale-100"
+                  )}
                 >
-                  <div
-                    className="h-full bg-primary rounded-full transition-all duration-100"
-                    style={{ width: `${progress}%` }}
-                  />
+                  {/* Concentric Pulse Rings */}
+                  <div className="absolute -inset-4 rounded-full bg-white/35 animate-ping opacity-75 pointer-events-none" />
+                  <div className="absolute -inset-8 rounded-full bg-blue-500/30 animate-pulse pointer-events-none" />
+                  <div className="absolute -inset-12 rounded-full bg-cyan-400/20 animate-pulse pointer-events-none duration-1000" />
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      togglePlay();
+                    }}
+                    aria-label={isPlaying ? "Pause walkthrough video" : "Play walkthrough video"}
+                    className="relative grid size-16 md:size-22 place-items-center rounded-full bg-white text-slate-950 shadow-[0_0_40px_rgba(255,255,255,0.8),0_0_80px_rgba(37,99,235,0.4)] backdrop-blur-md transition-transform duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+                  >
+                    {isPlaying ? (
+                      <Pause className="size-7 md:size-10 fill-current text-slate-950" />
+                    ) : (
+                      <Play className="size-7 md:size-10 fill-current text-slate-950 ml-1" />
+                    )}
+                  </button>
                 </div>
 
-                {/* Controls Row */}
-                <div className="flex items-center justify-between text-slate-200">
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={togglePlay}
-                      className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
-                    >
-                      {isPlaying ? <Pause className="size-5" /> : <Play className="size-5" />}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={toggleMute}
-                      className="flex items-center gap-1.5 p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-white transition-colors font-mono text-xs cursor-pointer"
-                    >
-                      {isMuted ? (
-                        <>
-                          <VolumeX className="size-5 text-red-400" />
-                          <span className="hidden sm:inline text-red-400">Unmute</span>
-                        </>
-                      ) : (
-                        <>
-                          <Volume2 className="size-5 text-emerald-400" />
-                          <span className="hidden sm:inline text-emerald-400">Sound On</span>
-                        </>
-                      )}
-                    </button>
-
-                    <span className="font-mono text-xs text-slate-400">
-                      {formatTime(currentTime)} / {formatTime(duration)}
-                    </span>
+                {/* Bottom Floating Glass Control Bar */}
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className={cn(
+                    "absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-slate-950/95 via-slate-950/85 to-transparent flex flex-col gap-2.5 transition-opacity duration-300 z-30",
+                    showControls || !isPlaying ? "opacity-100" : "opacity-0 pointer-events-none"
+                  )}
+                >
+                  {/* Scrubber / Timeline Progress Bar */}
+                  <div
+                    onClick={handleSeek}
+                    className="relative h-2 w-full bg-slate-800/90 rounded-full cursor-pointer overflow-hidden group/track"
+                  >
+                    <div
+                      className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full transition-all duration-100"
+                      style={{ width: `${progress}%` }}
+                    />
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={toggleFullscreen}
-                      className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
-                    >
-                      <Maximize className="size-5" />
-                    </button>
+                  {/* Controls Row */}
+                  <div className="flex items-center justify-between text-slate-200">
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={togglePlay}
+                        className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
+                      >
+                        {isPlaying ? <Pause className="size-5" /> : <Play className="size-5" />}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={toggleMute}
+                        className="flex items-center gap-1.5 p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-white transition-colors font-mono text-xs cursor-pointer"
+                      >
+                        {isMuted ? (
+                          <>
+                            <VolumeX className="size-5 text-amber-400" />
+                            <span className="hidden sm:inline text-amber-400 font-medium">Unmute</span>
+                          </>
+                        ) : (
+                          <>
+                            <Volume2 className="size-5 text-emerald-400" />
+                            <span className="hidden sm:inline text-emerald-400 font-medium">Sound On</span>
+                          </>
+                        )}
+                      </button>
+
+                      <span className="font-mono text-xs text-slate-400">
+                        {formatTime(currentTime)} / {formatTime(duration)}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={toggleFullscreen}
+                        className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
+                      >
+                        <Maximize className="size-5" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
 
-          {/* "Click for Audio" Indicator Below the Frame */}
-          <div className="mt-5 flex items-center justify-center">
+          {/* "Click for Audio" Pulse Indicator Below the Frame */}
+          <div className="mt-6 flex items-center justify-center">
             <button
               type="button"
               onClick={toggleMute}
-              className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-background/90 hover:bg-background border border-foreground/15 shadow-md hover:shadow-lg transition-all duration-300 text-xs font-mono uppercase tracking-wider text-foreground cursor-pointer"
+              className="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-background/95 hover:bg-background border border-foreground/20 shadow-lg hover:shadow-xl transition-all duration-300 text-xs font-mono uppercase tracking-wider text-foreground cursor-pointer"
             >
-              <span className="relative flex size-2.5 items-center justify-center">
+              <span className="relative flex size-3 items-center justify-center">
                 <span className={cn("absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping", isMuted ? "bg-amber-500" : "bg-emerald-500")} />
-                <span className={cn("relative inline-flex size-2 rounded-full", isMuted ? "bg-amber-500" : "bg-emerald-500")} />
+                <span className={cn("relative inline-flex size-2.5 rounded-full", isMuted ? "bg-amber-500" : "bg-emerald-500")} />
               </span>
               {isMuted ? (
                 <>
                   <VolumeX className="size-4 text-amber-500 group-hover:scale-110 transition-transform" />
                   <span className="font-semibold text-foreground">Click for Audio</span>
-                  <span className="text-muted-foreground text-[10px] lowercase font-sans">(sound is currently off)</span>
+                  <span className="text-muted-foreground text-[10px] lowercase font-sans">(sound is muted)</span>
                 </>
               ) : (
                 <>
@@ -559,7 +612,7 @@ const WalkthroughVideoReveal = ({
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
