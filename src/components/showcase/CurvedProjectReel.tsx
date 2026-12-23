@@ -2,11 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { AnimatePresence, motion } from "motion/react";
 import { FilmWaves, waveGlsl } from "@/components/kit/filmWaves";
 import { frameBudget } from "@/components/kit/frameBudget";
 import ScrollRuler from "@/components/kit/ScrollRuler";
-import MarkerText from "@/components/kit/MarkerText";
 import "./markerReveal.css";
 
 export type CurvedModuleItem = {
@@ -24,7 +22,6 @@ export type CurvedModuleItem = {
 type CurvedProjectReelProps = {
   items?: CurvedModuleItem[];
   label?: string;
-  linkText?: string;
   ariaLabel?: string;
   runway?: number;
   sectionId?: string;
@@ -189,7 +186,6 @@ type Key = { x: number; y: number; z: number; rx: number; ry: number; rz: number
 export default function CurvedProjectReel({
   items = DEFAULT_MODULES,
   label = "[ CORE PLATFORM MODULES ]",
-  linkText = "Book Platform Demo",
   ariaLabel = "Core Platform Modules",
   runway = 100,
   sectionId = "services",
@@ -272,14 +268,14 @@ export default function CurvedProjectReel({
     const keys = (): [Key, Key, Key] =>
       isMobile
         ? [
-            { x: -2.4, y: 5.2, z: -3, rx: 0.3, ry: 0.4, rz: 0.3, s: 0.45 },
-            { x: 0, y: 1.3, z: 0, rx: 0, ry: 0, rz: 0, s: 0.62 },
-            { x: 2.2, y: -4.6, z: -3, rx: -0.3, ry: 0.4, rz: -0.25, s: 0.45 },
+            { x: -2.2, y: 4.8, z: -3, rx: 0.3, ry: 0.35, rz: 0.25, s: 0.48 },
+            { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 0.78 },
+            { x: 2.2, y: -4.8, z: -3, rx: -0.3, ry: -0.35, rz: -0.25, s: 0.48 },
           ]
         : [
-            { x: -6.6, y: 4.8, z: -3.2, rx: 0.35, ry: 0.75, rz: 0.38, s: 0.62 },
-            { x: -1.45, y: 0, z: 0, rx: 0, ry: 0.32, rz: 0, s: 0.9 },
-            { x: -6.2, y: -4.7, z: -3.4, rx: -0.35, ry: 0.75, rz: -0.32, s: 0.62 },
+            { x: -5.8, y: 4.8, z: -3.2, rx: 0.32, ry: 0.55, rz: 0.32, s: 0.65 },
+            { x: 0, y: 0, z: 0, rx: 0, ry: 0.08, rz: 0, s: 1.08 },
+            { x: 5.8, y: -4.8, z: -3.2, rx: -0.32, ry: -0.55, rz: -0.32, s: 0.65 },
           ];
     let K = keys();
     const lerpKey = (a: Key, b: Key, t: number): Key => ({
@@ -493,89 +489,9 @@ export default function CurvedProjectReel({
           className="scroll-ruler--inline [--scroll-ruler-color:var(--foreground)]! [--scroll-ruler-accent:var(--primary)]! [&_.scroll-ruler\_\_label]:[font-family:var(--font-mono)]!"
         />
 
-        {/* Module Content Info Box on the Right */}
-        <div className="absolute inset-x-6 bottom-12 z-20 flex min-w-0 flex-col items-start gap-3.5 md:right-12 md:bottom-auto md:left-[52%] md:top-1/2 md:-translate-y-1/2 md:max-w-xl">
-          {/* Index Counter */}
-          <div className="flex items-center gap-2">
-            <p className="text-xs font-mono tracking-widest text-muted-foreground uppercase font-semibold">
-              {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
-            </p>
-            {moduleItem.badge && (
-              <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-primary uppercase">
-                {moduleItem.badge}
-              </span>
-            )}
-          </div>
-
-          {/* Module Name (Replaces project title on right side) */}
-          <div className="relative w-full min-w-0">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  filter: "blur(0px)",
-                  transition: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] },
-                }}
-                exit={{
-                  opacity: 0,
-                  y: -8,
-                  filter: "blur(6px)",
-                  transition: { duration: 0.18, ease: [0.4, 0, 0.6, 1] },
-                }}
-                className="space-y-3"
-              >
-                {/* Primary Module Name Title */}
-                <MarkerText
-                  as="h2"
-                  color="var(--foreground)"
-                  duration={0.45}
-                  ease="power2.inOut"
-                  className="font-[family-name:var(--font-heading)] [font-weight:var(--heading-weight)] text-[length:var(--text-h1)] leading-[1.05] tracking-tight text-balance"
-                >
-                  {moduleItem.title}
-                </MarkerText>
-
-                {/* Subtitle / Headline text from ref images */}
-                {moduleItem.subtitle && (
-                  <p className="text-[length:var(--text-h3)] font-medium text-foreground opacity-90 leading-snug">
-                    {moduleItem.subtitle}
-                  </p>
-                )}
-
-                {/* Detailed module description */}
-                <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
-                  {moduleItem.description}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Tags */}
-          {moduleItem.tags && moduleItem.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 pt-1">
-              {moduleItem.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="inline-flex items-center rounded-full border border-foreground/15 bg-background/80 px-3 py-1 font-mono text-xs font-medium text-foreground backdrop-blur-sm"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {/* CTA Action Button */}
-          {moduleItem.href && (
-            <a
-              href={moduleItem.href}
-              className="btn-primary mt-2 flex items-center gap-2 cursor-pointer"
-            >
-              <span className="btn-label">{linkText}</span>
-            </a>
-          )}
+        {/* Module Index Badge at Top Right */}
+        <div className="pointer-events-none absolute right-6 top-6 z-20 inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-background/80 px-3.5 py-1.5 text-xs font-mono font-medium text-foreground backdrop-blur-md shadow-sm md:right-10 md:top-8">
+          <span>{String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>
         </div>
       </div>
     </section>

@@ -43,10 +43,6 @@ export default function HomePage() {
       <div id="services" data-webild-section="ServicesStackCards" data-webild-section-id="ServicesStackCards-1" data-section="services" data-scene>
         <ServicesStackCards
           title="Dealership Platform Tools"
-          cta={{
-            text: "Book Platform Demo",
-            href: "#contact-arch-window"
-          }}
         />
       </div>
 
