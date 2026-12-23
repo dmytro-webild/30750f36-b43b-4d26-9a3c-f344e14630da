@@ -1,74 +1,99 @@
-import CurvedProjectReel, { type CurvedModuleItem } from "@/components/showcase/CurvedProjectReel";
+import PinnedFoldCardStack, { type FoldCardItem } from "@/components/showcase/PinnedFoldCardStack";
 
-const defaultModules: CurvedModuleItem[] = [
+const defaultModules: FoldCardItem[] = [
   {
     id: "dashboard",
     title: "The Dashboard",
-    description: "The dashboard turns project activity into an ownership view.",
+    badge: "PIPELINE OVERVIEW",
+    description: "The dashboard turns project activity into an ownership view—what is moving, what is stuck, and what needs attention.",
+    tags: ["Pipeline Overview", "Project Activity", "Ownership View"],
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798064175053-lc2b98wj.png?_wi=1",
+    href: "#contact-arch-window",
   },
   {
     id: "rfp-intake",
     title: "01 RFP Intake",
-    description: "Scope is extracted, gaps are surfaced and RFI questions are created.",
+    badge: "BID INGESTION & SPECS",
+    description: "Scope is extracted, gaps are surfaced, and RFI questions are created before the project gets re-keyed into another file.",
+    tags: ["RFP Extraction", "RFI Questions", "Vendor Reachout"],
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798064175055-t7gunvlm.png?_wi=1",
+    href: "#contact-arch-window",
   },
   {
     id: "concept-canvas",
     title: "02 Concept Canvas",
-    description: "Concept Canvas keeps room by room product visual direction together.",
+    badge: "2D & 3D SPACE PLANNER",
+    description: "Concept Canvas keeps room-by-room product visual direction together for layout co-design and client proposals.",
+    tags: ["Space Planning", "Layout Concepts", "Visual Proposals"],
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798065296812-o29ttmxh.png",
+    href: "#contact-arch-window",
   },
   {
     id: "moodboard",
     title: "03 Moodboard",
-    description: "Bring all of your ideas into one place and share with your client.",
+    badge: "FINISH PALETTES & TEXTILES",
+    description: "Bring all of your ideas into one place, curate finish palettes, and share with your client for fast sign-off.",
+    tags: ["Finish Palettes", "Material Selection", "Client Sharing"],
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798065296815-s7kdwhfd.png",
+    href: "#contact-arch-window",
   },
   {
     id: "schedule-budget",
     title: "04 Schedule",
-    description: "The budget is built directly from the same project record.",
+    badge: "PROJECT BUDGET & QUANTITIES",
+    description: "The budget is built directly from the same project record with automated line-item specs and lead times.",
+    tags: ["Automated Budgeting", "Line Items", "Lead Times"],
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798065296815-22yrnxud.png",
+    href: "#contact-arch-window",
   },
   {
     id: "schedule-alternates",
     title: "05 Schedule - Alternates",
-    description: "Show alternates in the budget so your customer can select options.",
+    badge: "OPTIONS & COMPARISONS",
+    description: "Show alternates in the budget so your customer can select options and compare cost tiers effortlessly.",
+    tags: ["Option Sets", "Tiered Pricing", "Client Selection"],
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798065296816-qecy9l1t.png",
+    href: "#contact-arch-window",
   },
   {
     id: "schedule-library",
     title: "06 Schedule - Product Library",
-    description: "The product library makes every project faster.",
+    badge: "GLOBAL ASSET CATALOG",
+    description: "The product library makes every project faster with reusable vendor specs, pricing, and finish rules.",
+    tags: ["Vendor Catalog", "Reusable Specs", "Fast Bidding"],
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798065296816-i4os3f2m.png",
+    href: "#contact-arch-window",
   },
 ];
 
 type ServicesStackCardsProps = {
   title?: string;
+  description?: string;
   ariaLabel?: string;
   className?: string;
 };
 
 export default function ServicesStackCards({
   title = "Dealership Platform Tools",
+  description = "One record from first request to closeout. Explore the core modules that accelerate commercial furniture operations.",
   ariaLabel,
+  className,
 }: ServicesStackCardsProps) {
   return (
-    <CurvedProjectReel
+    <PinnedFoldCardStack
+      title={title}
+      description={description}
+      badge="[ DEALERSHIP PLATFORM TOOLS ]"
       items={defaultModules}
-      label={`[ ${title.toUpperCase()} ]`}
       ariaLabel={ariaLabel ?? title}
-      sectionId="services"
-      runway={70}
+      className={className}
     />
   );
 }
