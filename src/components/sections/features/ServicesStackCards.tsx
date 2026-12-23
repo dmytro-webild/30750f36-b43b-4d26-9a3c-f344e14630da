@@ -68,7 +68,7 @@ export default function ServicesStackCards({
       label={`[ ${title.toUpperCase()} ]`}
       ariaLabel={ariaLabel ?? title}
       sectionId="services"
-      runway={160}
+      runway={70}
     />
   );
 }

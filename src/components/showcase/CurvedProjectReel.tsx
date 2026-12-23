@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import * as THREE from "three";
-import { FilmWaves, waveGlsl } from "@/components/kit/filmWaves";
-import { frameBudget } from "@/components/kit/frameBudget";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ScrollRuler from "@/components/kit/ScrollRuler";
+import { MotionMedia } from "@/components/kit/Media";
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import "./markerReveal.css";
 
 export type CurvedModuleItem = {
@@ -30,11 +30,11 @@ type CurvedProjectReelProps = {
 const DEFAULT_MODULES: CurvedModuleItem[] = [
   {
     id: "dashboard",
-    title: "THE DASHBOARD",
+    title: "The Dashboard",
     badge: "[ PIPELINE OVERVIEW ]",
     subtitle: "See the entire pipeline without asking for an update.",
     description:
-      "The dashboard turns project activity into an ownership view— what is moving, what is stuck and what needs attention",
+      "The dashboard turns project activity into an ownership view—what is moving, what is stuck and what needs attention.",
     tags: ["Pipeline Overview", "Project Activity", "Ownership View"],
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798064175053-lc2b98wj.png?_wi=2",
@@ -46,7 +46,7 @@ const DEFAULT_MODULES: CurvedModuleItem[] = [
     badge: "[ BID INGESTION & SPECS ]",
     subtitle: "Scope is extracted, gaps are surfaced and RFI questions are created.",
     description:
-      "Scope is extracted, gaps are surfaced and RFI questions are created before the project gets re-keyed into another file. Vendor reach out list is also created to keep you on track and quotes organized.",
+      "Scope is extracted, gaps are surfaced and RFI questions are created before the project gets re-keyed into another file.",
     tags: ["RFP Extraction", "RFI Questions", "Vendor Reachout"],
     imageSrc:
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798064175055-t7gunvlm.png?_wi=2",
@@ -64,405 +64,66 @@ const DEFAULT_MODULES: CurvedModuleItem[] = [
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/4616eeba-3cdc-4333-82f5-95dcf9830b50.webp",
     href: "#contact-arch-window",
   },
-  {
-    id: "moodboard",
-    title: "03 Moodboard",
-    badge: "[ FINISH & MATERIAL STUDIO ]",
-    subtitle: "Digital Swatch Curation & Finish Palette Studio.",
-    description:
-      "Curate finish palettes, textile options, wood veneers, laminate selections, and manufacturer product finishes into visual boards.",
-    tags: ["Material Palettes", "Textiles & Veneers", "Visual Styling"],
-    imageSrc:
-      "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/9416cac2-638a-44ab-b3d2-566ae24dc88b.webp",
-    href: "#contact-arch-window",
-  },
-  {
-    id: "render-canvas",
-    title: "04 Render Canvas",
-    badge: "[ 3D VISUALIZATION ENGINE ]",
-    subtitle: "Photorealistic 3D Spatial Rendering & Interactive View.",
-    description:
-      "Generate high-fidelity 3D spatial visual renderings and real-time furniture model placements to showcase designs before ordering.",
-    tags: ["3D Rendering", "Spatial Layout", "3D Product Specs"],
-    imageSrc:
-      "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/93e9917f-e0e8-4311-a875-7e8094786979.webp",
-    href: "#contact-arch-window",
-  },
-  {
-    id: "schedule",
-    title: "05 Schedule",
-    badge: "[ TIMELINE & MILESTONE SYNC ]",
-    subtitle: "Single-Record Specification Schedule & Milestone Sync.",
-    description:
-      "Manage line-item specification schedules, manufacturer order lead times, vendor ship dates, and project milestones in real time—maintaining one record from first request to closeout.",
-    tags: ["Spec Scheduling", "Order Lead Times", "Project Milestones"],
-    imageSrc:
-      "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/743e34b2-441b-436a-a188-006db1a1a83d.webp",
-    href: "#contact-arch-window",
-  },
 ];
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-const smooth = (t: number) => t * t * (3 - 2 * t);
-
-const PLANE_W = 4.8;
-const PLANE_H = 3;
-
-const SCREEN_VERTEX = `
-  uniform float uBend;
-  uniform float uTime;
-  uniform float uSpeedWave;
-  uniform float uAspect;
-  varying vec2 vUv;
-  ${waveGlsl}
-  void main() {
-    vUv = uv;
-    vec3 p = position;
-    p.z += uBend * (p.x * p.x * 0.085 + p.y * p.y * 0.04);
-    p.z += sin(p.x * 1.6 + uTime * 3.0) * uSpeedWave * 0.25;
-    vec4 viewPosition = modelViewMatrix * vec4(p, 1.0);
-    vec4 flat_ = projectionMatrix * viewPosition;
-    vec2 sp = flat_.xy / flat_.w * vec2(uAspect, 1.0);
-    float facing = clamp(normalize(normalMatrix * vec3(0.0, 0.0, 1.0)).z, 0.0, 1.0);
-    viewPosition.z += waveHeight(sp) * facing;
-    vec4 clip = projectionMatrix * viewPosition;
-    clip.xy += waveDrag(sp) * vec2(1.0 / uAspect, 1.0) * clip.w * facing;
-    gl_Position = clip;
-  }
-`;
-
-const SCREEN_FRAGMENT = `
-  uniform sampler2D uMap;
-  uniform float uOpacity;
-  uniform vec2 uSize;
-  uniform float uArrow;
-  varying vec2 vUv;
-  float roundedBox(vec2 p, vec2 b, float r) {
-    vec2 q = abs(p) - b + r;
-    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
-  }
-  float seg(vec2 p, vec2 a, vec2 b) {
-    vec2 pa = p - a;
-    vec2 ba = b - a;
-    return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0));
-  }
-  void main() {
-    vec2 p = (vUv - 0.5) * uSize;
-    float d = roundedBox(p, uSize * 0.5, 0.16);
-    float edge = 1.0 - smoothstep(-0.01, 0.01, d);
-    vec2 uv = vUv;
-    vec4 color = texture2D(uMap, uv);
-    if (uArrow > 0.001) {
-      float frameAspect = uSize.x / uSize.y;
-      vec2 aq = vUv * vec2(frameAspect, 1.0);
-      float pop = smoothstep(0.0, 1.0, uArrow);
-      float R = 0.07;
-      vec2 b = aq - vec2(frameAspect - 1.75 * R, 1.0 - 1.75 * R);
-      float r = R * mix(0.55, 1.0, pop);
-      float cd = length(b) - r;
-      float caa = max(fwidth(cd), 0.0005);
-      float inside = (1.0 - smoothstep(-caa, caa, cd)) * pop;
-      if (inside > 0.0) {
-        float bo = 0.02;
-        vec3 blur = (texture2D(uMap, uv + vec2(bo, bo)).rgb + texture2D(uMap, uv + vec2(-bo, bo)).rgb
-          + texture2D(uMap, uv + vec2(bo, -bo)).rgb + texture2D(uMap, uv - vec2(bo)).rgb) * 0.25;
-        vec3 glass = mix(blur, vec3(0.04), 0.45);
-        glass += (1.0 - smoothstep(0.0, caa * 1.5, abs(cd + caa))) * 0.2;
-        glass += (1.0 - smoothstep(0.0, caa * 4.0, -cd)) * clamp(dot(normalize(b + 1e-5), vec2(-0.7071, 0.7071)), 0.0, 1.0) * 0.18;
-        vec2 a = b / (r / 11.0);
-        float stroke = min(seg(a, vec2(-3.0, -3.0), vec2(3.0, 3.0)), min(seg(a, vec2(-3.0, 3.0), vec2(3.0, 3.0)), seg(a, vec2(3.0, 3.0), vec2(3.0, -3.0))));
-        float sw = max(fwidth(stroke), 0.05);
-        glass = mix(glass, vec3(0.98), 1.0 - smoothstep(0.42 - sw, 0.42 + sw, stroke));
-        color.rgb = mix(color.rgb, glass, inside);
-      }
-    }
-    gl_FragColor = vec4(color.rgb, edge * uOpacity);
-    #include <colorspace_fragment>
-  }
-`;
-
-type Key = { x: number; y: number; z: number; rx: number; ry: number; rz: number; s: number };
 
 export default function CurvedProjectReel({
   items = DEFAULT_MODULES,
-  label = "[ CORE PLATFORM MODULES ]",
-  ariaLabel = "Core Platform Modules",
-  runway = 160,
+  label = "[ DEALERSHIP PLATFORM TOOLS ]",
+  ariaLabel = "Dealership Platform Tools",
+  runway = 70,
   sectionId = "services",
 }: CurvedProjectReelProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const hostRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [fractionalActive, setFractionalActive] = useState(0);
   const progressRef = useRef(0);
-  const activeRef = useRef(-1);
+  const activeRef = useRef(0);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
-    const host = hostRef.current;
     const section = sectionRef.current;
-    if (!host || !section || items.length === 0) return;
+    if (!section || items.length === 0) return;
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    } catch {
-      return;
-    }
-    const budget = frameBudget();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    host.appendChild(renderer.domElement);
-    renderer.domElement.style.cssText = "width:100%;height:100%;display:block";
+    let animationFrameId: number;
+    let targetF = 0;
+    let currentF = 0;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-    camera.position.z = 10;
-
-    const waves = new FilmWaves();
-    waves.setScale({ speed: 1.5, wavelength: 0.42, height: 0.08, reach: 0.22, drag: 0.009, spacing: 0.05, fullSpeed: 4.5 });
-    const press = { uAspect: { value: 1 }, ...waves.uniforms };
-
-    const loader = new THREE.TextureLoader();
-    loader.setCrossOrigin("anonymous");
-    const geometry = new THREE.PlaneGeometry(PLANE_W, PLANE_H, 48, 30);
-    const screens = items.map((item) => {
-      let video: HTMLVideoElement | null = null;
-      let map: THREE.Texture;
-      if (item.videoSrc && !reduce) {
-        video = document.createElement("video");
-        video.src = item.videoSrc;
-        video.poster = item.imageSrc;
-        video.muted = true;
-        video.loop = true;
-        video.playsInline = true;
-        video.preload = "metadata";
-        video.crossOrigin = "anonymous";
-        map = new THREE.VideoTexture(video);
-      } else {
-        map = loader.load(item.imageSrc);
-      }
-      map.colorSpace = THREE.SRGBColorSpace;
-      map.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      const material = new THREE.ShaderMaterial({
-        vertexShader: SCREEN_VERTEX,
-        fragmentShader: SCREEN_FRAGMENT,
-        uniforms: {
-          uMap: { value: map },
-          uBend: { value: 0.5 },
-          uTime: { value: 0 },
-          uSpeedWave: { value: 0 },
-          uOpacity: { value: 1 },
-          uSize: { value: new THREE.Vector2(PLANE_W, PLANE_H) },
-          uArrow: { value: 0 },
-          ...press,
-        },
-        transparent: true,
-        side: THREE.DoubleSide,
-      });
-      const mesh = new THREE.Mesh(geometry, material);
-      scene.add(mesh);
-      return { mesh, material, map, video, hover: 0, hoverTarget: 0 };
-    });
-
-    let isMobile = window.innerWidth < 768;
-    const keys = (): [Key, Key, Key] =>
-      isMobile
-        ? [
-            { x: -1.4, y: 2.1, z: -2.0, rx: 0.2, ry: 0.25, rz: 0.12, s: 0.48 },
-            { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 0.78 },
-            { x: 1.4, y: -2.1, z: -2.0, rx: -0.2, ry: -0.25, rz: -0.12, s: 0.48 },
-          ]
-        : [
-            { x: -3.2, y: 2.1, z: -2.2, rx: 0.2, ry: 0.35, rz: 0.15, s: 0.62 },
-            { x: 0, y: 0, z: 0, rx: 0, ry: 0.08, rz: 0, s: 1.08 },
-            { x: 3.2, y: -2.1, z: -2.2, rx: -0.2, ry: -0.35, rz: -0.15, s: 0.62 },
-          ];
-    let K = keys();
-    const lerpKey = (a: Key, b: Key, t: number): Key => ({
-      x: a.x + (b.x - a.x) * t,
-      y: a.y + (b.y - a.y) * t,
-      z: a.z + (b.z - a.z) * t,
-      rx: a.rx + (b.rx - a.rx) * t,
-      ry: a.ry + (b.ry - a.ry) * t,
-      rz: a.rz + (b.rz - a.rz) * t,
-      s: a.s + (b.s - a.s) * t,
-    });
-    const keyAt = (d: number): Key => {
-      if (d <= -1) {
-        const k = K[0];
-        const extra = d + 1;
-        return {
-          ...k,
-          x: k.x + extra * 1.5,
-          y: k.y - extra * 0.8,
-          z: k.z + extra * 1.5,
-          s: Math.max(0.25, k.s + extra * 0.15),
-        };
-      }
-      if (d >= 1) {
-        const k = K[2];
-        const extra = d - 1;
-        return {
-          ...k,
-          x: k.x + extra * 1.5,
-          y: k.y - extra * 0.8,
-          z: k.z - extra * 1.5,
-          s: Math.max(0.25, k.s - extra * 0.15),
-        };
-      }
-      return d < 0 ? lerpKey(K[1], K[0], smooth(-d)) : lerpKey(K[1], K[2], smooth(d));
-    };
-
-    const resize = () => {
-      const w = host.clientWidth;
-      const h = host.clientHeight;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75) * budget.scale());
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      press.uAspect.value = w / h;
-      camera.updateProjectionMatrix();
-      isMobile = w < 768;
-      K = keys();
-    };
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(host);
-
-    let visible = false;
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (!visible) screens.forEach(({ video }) => video?.pause());
-    });
-    io.observe(section);
-
-    const onVisibility = () => {
-      if (document.hidden) screens.forEach(({ video }) => video?.pause());
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-
-    const raycaster = new THREE.Raycaster();
-    const ndc = new THREE.Vector2(9, 9);
-    const onMove = (e: PointerEvent) => {
-      const r = host.getBoundingClientRect();
-      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-    };
-    const onLeave = () => ndc.set(9, 9);
-    host.addEventListener("pointermove", onMove);
-    host.addEventListener("pointerleave", onLeave);
-
-    let shownIndex = -1;
-    let lost = false;
-    let lastDrawn = -1;
-    const canvasEl = renderer.domElement;
-    const onLost = (e: Event) => {
-      e.preventDefault();
-      lost = true;
-    };
-    const onRestored = () => {
-      lost = false;
-      lastDrawn = -1;
-    };
-    canvasEl.addEventListener("webglcontextlost", onLost);
-    canvasEl.addEventListener("webglcontextrestored", onRestored);
-
-    let raf = 0;
-    let last = performance.now();
-    let f = 0;
-    let prevF = 0;
-    const tick = (now: number) => {
-      raf = requestAnimationFrame(tick);
-      const dtMs = Math.min(50, now - last);
-      const dt = dtMs / 1000;
-      last = now;
-      if (!visible || document.hidden) {
-        lastDrawn = -1;
-        return;
-      }
-      if (lastDrawn > 0 && budget.measure(now - lastDrawn)) resize();
-      lastDrawn = now;
-
+    const handleScroll = () => {
       const rect = section.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
       const p = total > 0 ? clamp01(-rect.top / total) : 0;
-      const raw = p * (items.length - 1);
-      const i0 = Math.max(0, Math.min(items.length - 2, Math.floor(raw)));
-      const frac = raw - i0;
-      const transitionFrac = clamp01((frac - 0.15) / 0.7);
-      const target = items.length > 1 ? i0 + smooth(transitionFrac) : 0;
-      f += (target - f) * (1 - Math.exp(-dt * 6.5));
-      const speed = Math.abs(f - prevF) / Math.max(dt, 0.001);
-      progressRef.current = items.length > 1 ? f / (items.length - 1) : 0;
-      prevF = f;
+      targetF = p * (items.length - 1);
+      progressRef.current = items.length > 1 ? p : 0;
+    };
 
-      const current = Math.min(items.length - 1, Math.round(f));
-      raycaster.setFromCamera(ndc, camera);
-      const hit = raycaster.intersectObject(screens[current].mesh, false)[0];
-      waves.update(now, ndc.x * press.uAspect.value, ndc.y, !!hit);
-      const cursor = hit ? "pointer" : "";
-      if (host.style.cursor !== cursor) host.style.cursor = cursor;
-
-      screens.forEach((screen, i) => {
-        const { mesh, material, video } = screen;
-        const d = i - f;
-        const k = keyAt(d);
-        mesh.position.set(k.x, k.y, k.z);
-        mesh.rotation.set(k.rx, k.ry, k.rz);
-        mesh.scale.setScalar(k.s);
-        mesh.visible = Math.abs(d) < 2.5;
-        material.uniforms.uOpacity.value = 1 - clamp01((Math.abs(d) - 1.1) / 0.9);
-        material.uniforms.uBend.value = 0.45 + (reduce ? 0 : Math.min(speed, 2) * 0.08);
-        material.uniforms.uSpeedWave.value = reduce ? 0 : Math.min(speed, 2) * 0.08;
-        material.uniforms.uTime.value = now / 1000;
-        mesh.renderOrder = 100 - Math.round(Math.abs(d) * 10);
-
-        if (video) {
-          const near = Math.abs(d) < 1.4;
-          if (near && video.paused) video.play().catch(() => {});
-          else if (!near && !video.paused) video.pause();
-        }
-
-        screen.hoverTarget = hit && i === current ? 1 : 0;
-        const hoverEase = 1 - Math.pow(1 - (screen.hoverTarget ? 0.09 : 0.07), dtMs * 0.2);
-        screen.hover += (screen.hoverTarget - screen.hover) * hoverEase;
-        material.uniforms.uArrow.value = screen.hover;
-      });
-
-      const destination = Math.min(items.length - 1, Math.max(0, Math.round(target)));
-      if (Math.abs(f - destination) < 0.3 && destination !== shownIndex) {
-        shownIndex = destination;
-        activeRef.current = destination;
-        setActive(destination);
+    const tick = () => {
+      currentF += (targetF - currentF) * 0.15;
+      if (Math.abs(targetF - currentF) < 0.001) {
+        currentF = targetF;
       }
 
-      if (!lost) renderer.render(scene, camera);
+      setFractionalActive(currentF);
+      const rounded = Math.min(items.length - 1, Math.max(0, Math.round(currentF)));
+      activeRef.current = rounded;
+      setActive((prev) => (prev !== rounded ? rounded : prev));
+
+      animationFrameId = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+    handleScroll();
+    animationFrameId = requestAnimationFrame(tick);
 
     return () => {
-      cancelAnimationFrame(raf);
-      host.removeEventListener("pointermove", onMove);
-      host.removeEventListener("pointerleave", onLeave);
-      document.removeEventListener("visibilitychange", onVisibility);
-      canvasEl.removeEventListener("webglcontextlost", onLost);
-      canvasEl.removeEventListener("webglcontextrestored", onRestored);
-      ro.disconnect();
-      io.disconnect();
-      screens.forEach(({ material, map, video }) => {
-        material.dispose();
-        map.dispose();
-        if (video) {
-          video.pause();
-          video.removeAttribute("src");
-          video.load();
-        }
-      });
-      geometry.dispose();
-      renderer.dispose();
-      renderer.domElement.remove();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      cancelAnimationFrame(animationFrameId);
     };
-  }, [items]);
+  }, [items.length]);
 
-  const moduleItem = items[Math.min(active, items.length - 1)];
   const rulerLabels = useMemo(
     () =>
       items.map((item) =>
@@ -471,7 +132,21 @@ export default function CurvedProjectReel({
     [items]
   );
 
-  if (!moduleItem) return null;
+  const activeModule = items[Math.min(active, items.length - 1)];
+  if (!activeModule) return null;
+
+  const scrollToModule = (index: number) => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const rect = section.getBoundingClientRect();
+    const sectionTop = rect.top + window.scrollY;
+    const total = Math.max(section.offsetHeight - window.innerHeight, 1);
+    const fraction = items.length > 1 ? index / (items.length - 1) : 0;
+    window.scrollTo({
+      top: sectionTop + fraction * total,
+      behavior: reduce ? "auto" : "smooth",
+    });
+  };
 
   return (
     <section
@@ -484,30 +159,203 @@ export default function CurvedProjectReel({
       aria-label={ariaLabel || label}
     >
       <div className="sticky top-0 h-svh w-full overflow-hidden flex flex-col justify-between">
-        {/* WebGL Curved Strip Canvas Host */}
-        <div ref={hostRef} className="absolute inset-0" />
+        {/* Subtle Ambient Radial Glow Backdrop */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_35%_50%,rgba(255,255,255,0.05),transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
 
-        {/* Section Top Header Tag */}
-        {label && (
-          <div className="pointer-events-none absolute left-6 top-6 z-20 inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-background/80 px-3.5 py-1.5 text-xs font-mono font-medium text-foreground backdrop-blur-md shadow-sm md:left-10 md:top-8">
-            <span className="size-2 rounded-full bg-primary animate-pulse" />
-            <span>{label}</span>
+        {/* Top Bar Header Navigation / Labels */}
+        <div className="relative z-20 flex items-center justify-between px-6 pt-6 md:px-10 md:pt-8 pointer-events-none">
+          {label && (
+            <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-background/85 px-3.5 py-1.5 text-xs font-mono font-medium text-foreground backdrop-blur-md shadow-sm">
+              <span className="size-2 rounded-full bg-primary animate-pulse" />
+              <span>{label}</span>
+            </div>
+          )}
+
+          <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-background/85 px-3.5 py-1.5 text-xs font-mono font-medium text-foreground backdrop-blur-md shadow-sm">
+            <span>
+              {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+            </span>
           </div>
-        )}
-
-        {/* Scroll Ruler Sidebar Indicator */}
-        <ScrollRuler
-          sectionRef={sectionRef}
-          labels={rulerLabels}
-          progressRef={progressRef}
-          activeRef={activeRef}
-          className="scroll-ruler--inline [--scroll-ruler-color:var(--foreground)]! [--scroll-ruler-accent:var(--primary)]! [&_.scroll-ruler\_\_label]:[font-family:var(--font-mono)]!"
-        />
-
-        {/* Module Index Badge at Top Right */}
-        <div className="pointer-events-none absolute right-6 top-6 z-20 inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-background/80 px-3.5 py-1.5 text-xs font-mono font-medium text-foreground backdrop-blur-md shadow-sm md:right-10 md:top-8">
-          <span>{String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>
         </div>
+
+        {/* Main Content Layout: 3D Curved Reel on Left, Content Details on Right */}
+        <div className="relative z-10 grid h-full w-full grid-cols-1 items-center px-4 md:grid-cols-12 md:gap-8 md:px-10 lg:px-14">
+          
+          {/* Scroll Ruler Sidebar (Left Edge Desktop) */}
+          <ScrollRuler
+            sectionRef={sectionRef}
+            labels={rulerLabels}
+            progressRef={progressRef}
+            activeRef={activeRef}
+            className="hidden lg:flex scroll-ruler--inline [--scroll-ruler-color:var(--foreground)]! [--scroll-ruler-accent:var(--primary)]! [&_.scroll-ruler\_\_label]:[font-family:var(--font-mono)]!"
+          />
+
+          {/* 3D Curved Reel Card Stage */}
+          <div className="relative flex h-[40vh] sm:h-[48vh] md:h-[62vh] w-full items-center justify-center md:col-span-7 lg:col-span-7">
+            <div
+              className="relative h-full w-full max-w-2xl flex items-center justify-center"
+              style={{ perspective: "1200px" }}
+            >
+              {items.map((item, index) => {
+                const diff = index - fractionalActive;
+                const absDiff = Math.abs(diff);
+                const isVisible = absDiff < 3.2;
+
+                if (!isVisible) return null;
+
+                // 3D Arc math positioning
+                const rotateY = diff * -16; // Curves cards along Y axis
+                const rotateX = diff * 2.5; // Subtle pitch
+                const translateX = diff * 52; // Offset horizontally
+                const translateY = diff * 18; // Offset vertically
+                const translateZ = -absDiff * 110; // Depth setback
+                const scale = Math.max(0.45, 1 - absDiff * 0.12);
+                const opacity = Math.max(0, 1 - absDiff * 0.38);
+                const isCurrent = index === active;
+
+                return (
+                  <motion.div
+                    key={item.id}
+                    onClick={() => scrollToModule(index)}
+                    style={{
+                      transform: `translate3d(${translateX}px, ${translateY}px, ${translateZ}px) rotateY(${rotateY}deg) rotateX(${rotateX}deg) scale(${scale})`,
+                      opacity,
+                      zIndex: 100 - Math.round(absDiff * 10),
+                      transformStyle: "preserve-3d",
+                    }}
+                    className={`absolute aspect-[16/10] w-[90%] sm:w-[82%] md:w-[86%] max-w-xl cursor-pointer overflow-hidden rounded-[var(--radius-card)] border transition-shadow duration-300 ${
+                      isCurrent
+                        ? "border-primary/60 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(255,255,255,0.1)] ring-1 ring-primary/40 bg-card"
+                        : "border-foreground/15 bg-card/90 opacity-70 hover:opacity-100 shadow-xl"
+                    }`}
+                  >
+                    <div className="relative h-full w-full overflow-hidden bg-black/90">
+                      <MotionMedia
+                        src={item.imageSrc}
+                        alt={item.title}
+                        className="h-full w-full object-cover object-top"
+                      />
+                      {/* Subtle Top & Bottom Gradient Overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none" />
+
+                      {/* Card Header Badge on Image */}
+                      <div className="absolute top-3 left-3.5 right-3.5 flex items-center justify-between">
+                        {item.badge && (
+                          <span className="rounded-full bg-background/80 backdrop-blur-md px-2.5 py-1 text-[10px] font-mono font-medium text-foreground/90 border border-foreground/10">
+                            {item.badge}
+                          </span>
+                        )}
+                        <span className="rounded-full bg-primary/90 text-primary-foreground px-2 py-0.5 text-[10px] font-mono font-bold">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+
+                      {/* Title Bar inside card footer */}
+                      <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between">
+                        <p className="font-heading font-semibold text-xs sm:text-sm text-foreground truncate max-w-[80%]">
+                          {item.title}
+                        </p>
+                        <span className="size-6 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-foreground shrink-0">
+                          <ExternalLink className="size-3" />
+                        </span>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Active Module Text Details Panel (Right Side Desktop) */}
+          <div className="relative z-20 flex flex-col justify-center gap-4 py-4 md:col-span-5 lg:col-span-5">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active}
+                initial={{ opacity: 0, y: 16, filter: "blur(4px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: -12, filter: "blur(4px)" }}
+                transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+                className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-foreground/15 bg-card/80 p-6 md:p-8 backdrop-blur-md shadow-2xl"
+              >
+                {activeModule.badge && (
+                  <span className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-primary uppercase tracking-[var(--label-tracking)]">
+                    <span className="size-1.5 rounded-full bg-primary" />
+                    {activeModule.badge}
+                  </span>
+                )}
+
+                <h3 className="text-[length:var(--text-h2)] font-heading font-semibold text-foreground leading-tight tracking-tight">
+                  {activeModule.title}
+                </h3>
+
+                {activeModule.subtitle && (
+                  <p className="font-mono text-xs md:text-sm text-foreground/80 font-medium">
+                    {activeModule.subtitle}
+                  </p>
+                )}
+
+                {activeModule.description && (
+                  <p className="text-sm md:text-base text-muted-foreground font-sans leading-relaxed">
+                    {activeModule.description}
+                  </p>
+                )}
+
+                {activeModule.tags && activeModule.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {activeModule.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-flex items-center rounded-full border border-border bg-tint-1 px-3 py-1 text-xs font-mono font-medium text-foreground/90"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {activeModule.href && (
+                  <div className="pt-3 flex items-center gap-4">
+                    <a
+                      href={activeModule.href}
+                      className="btn-primary"
+                    >
+                      <span>Explore Feature</span>
+                    </a>
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Mobile / Tablet Next & Prev Controls */}
+            <div className="flex items-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => scrollToModule(Math.max(0, active - 1))}
+                disabled={active === 0}
+                aria-label="Previous module"
+                className="inline-flex size-9 items-center justify-center rounded-full border border-foreground/15 bg-background/80 text-foreground transition-all hover:bg-foreground/10 disabled:opacity-30 disabled:pointer-events-none"
+              >
+                <ChevronLeft className="size-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToModule(Math.min(items.length - 1, active + 1))}
+                disabled={active === items.length - 1}
+                aria-label="Next module"
+                className="inline-flex size-9 items-center justify-center rounded-full border border-foreground/15 bg-background/80 text-foreground transition-all hover:bg-foreground/10 disabled:opacity-30 disabled:pointer-events-none"
+              >
+                <ChevronRight className="size-4" />
+              </button>
+              <span className="font-mono text-xs text-muted-foreground pl-2">
+                Scroll or tap arrows to navigate
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Bar Spacer */}
+        <div className="px-6 pb-6 md:px-10 md:pb-8" />
       </div>
     </section>
   );
