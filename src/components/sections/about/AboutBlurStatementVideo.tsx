@@ -571,11 +571,9 @@ const AboutBlurStatementVideo = ({
           <div className="relative aspect-[16/9] w-full max-w-5xl overflow-hidden rounded-[var(--radius-image)] border border-foreground/15 bg-black/90 p-2 md:p-3 shadow-2xl">
             <video
               src={videoSrc || "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1797950605751-hritumry.mp4"}
-              autoPlay
-              muted
-              loop
-              playsInline
               controls
+              playsInline
+              preload="metadata"
               aria-label="D3 Studio Walkthrough Demo"
               className="h-full w-full object-contain object-center rounded-[calc(var(--radius-image)-0.5rem)]"
             />
