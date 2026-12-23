@@ -187,7 +187,7 @@ export default function CurvedProjectReel({
   items = DEFAULT_MODULES,
   label = "[ CORE PLATFORM MODULES ]",
   ariaLabel = "Core Platform Modules",
-  runway = 100,
+  runway = 160,
   sectionId = "services",
 }: CurvedProjectReelProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -373,7 +373,7 @@ export default function CurvedProjectReel({
       const raw = p * (items.length - 1);
       const i0 = Math.max(0, Math.min(items.length - 2, Math.floor(raw)));
       const frac = raw - i0;
-      const target = items.length > 1 ? i0 + smooth(clamp01((frac - 0.25) / 0.5)) : 0;
+      const target = items.length > 1 ? i0 + smooth(clamp01((frac - 0.35) / 0.3)) : 0;
       f += (target - f) * (1 - Math.exp(-dt * 7));
       const speed = Math.abs(f - prevF) / Math.max(dt, 0.001);
       progressRef.current = items.length > 1 ? f / (items.length - 1) : 0;
