@@ -6,14 +6,14 @@ const defaultModules: CurvedModuleItem[] = [
     title: "The Dashboard",
     description: "The dashboard turns project activity into an ownership view.",
     imageSrc:
-      "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798064175053-lc2b98wj.png",
+      "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798064175053-lc2b98wj.png?_wi=1",
   },
   {
     id: "rfp-intake",
     title: "01 RFP Intake",
     description: "Scope is extracted, gaps are surfaced and RFI questions are created.",
     imageSrc:
-      "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798064175055-t7gunvlm.png",
+      "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798064175055-t7gunvlm.png?_wi=1",
   },
   {
     id: "concept-canvas",
