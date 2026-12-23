@@ -37,7 +37,7 @@ const DEFAULT_MODULES: CurvedModuleItem[] = [
       "The dashboard turns project activity into an ownership view— what is moving, what is stuck and what needs attention",
     tags: ["Pipeline Overview", "Project Activity", "Ownership View"],
     imageSrc:
-      "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798064175053-lc2b98wj.png",
+      "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798064175053-lc2b98wj.png?_wi=2",
     href: "#contact-arch-window",
   },
   {
@@ -49,7 +49,7 @@ const DEFAULT_MODULES: CurvedModuleItem[] = [
       "Scope is extracted, gaps are surfaced and RFI questions are created before the project gets re-keyed into another file. Vendor reach out list is also created to keep you on track and quotes organized.",
     tags: ["RFP Extraction", "RFI Questions", "Vendor Reachout"],
     imageSrc:
-      "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798064175055-t7gunvlm.png",
+      "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798064175055-t7gunvlm.png?_wi=2",
     href: "#contact-arch-window",
   },
   {
