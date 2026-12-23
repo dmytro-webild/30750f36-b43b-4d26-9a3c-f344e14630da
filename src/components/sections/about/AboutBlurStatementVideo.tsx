@@ -8,7 +8,6 @@ import { MotionMedia } from "@/components/kit/Media";
 import { BeforeAfterSlider } from "@/components/kit/BeforeAfterSlider";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import DealershipTeamSection from "./DealershipTeamSection";
-import LaptopScroll from "@/components/showcase/LaptopScroll";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -614,11 +613,40 @@ const AboutBlurStatementVideo = ({
       {/* =========================================
           WALKTHROUGH VIDEO (RIGHT AFTER SOLUTION)
          ========================================= */}
-      <LaptopScroll
-        videoSrc={videoSrc || "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1797950605751-hritumry.mp4"}
-        title="SEE THE PLATFORM IN ACTION"
-        imageAlt="D3 Studio Walkthrough Demo"
-      />
+      <div className="mx-auto mt-16 w-[var(--container)] flex flex-col gap-8">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: kit.base, ease: kit.ease }}
+          className="rounded-[var(--radius-card)] bg-tint-1 p-6 md:p-10 border border-foreground/10 shadow-xl space-y-6 text-center flex flex-col items-center"
+        >
+          <div className="space-y-2 max-w-2xl">
+            <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-primary font-semibold block">
+              [ WALKTHROUGH DEMO ]
+            </span>
+            <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)]">
+              SEE THE PLATFORM IN ACTION
+            </h3>
+            <p className="text-[length:var(--text-body)] text-muted-foreground font-medium">
+              Explore how D3 Studio unifies RFP intake, space planning, 3D renders, and finish schedules into a single workflow.
+            </p>
+          </div>
+
+          <div className="relative aspect-[16/9] w-full max-w-5xl overflow-hidden rounded-[var(--radius-image)] border border-foreground/15 bg-black/90 p-2 md:p-3 shadow-2xl">
+            <video
+              src={videoSrc || "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1797950605751-hritumry.mp4"}
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              aria-label="D3 Studio Walkthrough Demo"
+              className="h-full w-full object-contain object-center rounded-[calc(var(--radius-image)-0.5rem)]"
+            />
+          </div>
+        </motion.div>
+      </div>
 
       {/* 5 Distinct Platform Modules Visual Cards */}
       <div className="mx-auto mt-20 w-[var(--container)] flex flex-col gap-10">
