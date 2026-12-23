@@ -102,7 +102,7 @@ const problemCards: ProblemItem[] = [
     badge: "Intake & RFP Parsing",
     title: "READING THE REQUEST",
     description: "5+ files per RFP. Some never get read.",
-    details: "Valuable sales and engineering hours are consumed sifting through multi-page RFP documents, line-item specs, and addendums manually before any real design work even begins.",
+    details: "Valuable sales hours are consumed sifting through multi-page RFP documents, line-item specs, and addendums manually before any real design work even begins.",
     tags: ["5+ RFP Files", "Unread Specs", "Intake Delay"],
   },
   {
@@ -110,7 +110,7 @@ const problemCards: ProblemItem[] = [
     badge: "Design Capacity",
     title: "DESIGN CAPACITY",
     description: "Days waiting on renders while the bid clock runs.",
-    details: "Commercial space planning and high-fidelity 3D rendering teams face endless backlogs, slowing down proposal turnarounds while client decision deadlines tick away.",
+    details: "Commercial space planning and high-quality 3D rendering teams face endless backlogs, slowing down proposal turnarounds while client decision deadlines tick away.",
     tags: ["3-5 Day Delay", "Render Backlog", "Clock Ticking"],
   },
   {
@@ -122,12 +122,12 @@ const problemCards: ProblemItem[] = [
     tags: ["Manual Inquiries", "Spreadsheet Errors", "Email Clutter"],
   },
   {
-    number: "01",
+    number: "04",
     badge: "The Undeniable Facts",
-    title: "TWO REQUESTS A MONTH ADDS UP FAST.",
-    description: "Valuable team time is spent on bids, layout iterations, and RFP responses—much of it on work that isn't won without a unified platform.",
-    details: "Without one single record from first request to closeout, your team's win rate and overall project capacity remain strictly limited by the available hours in the day.",
-    tags: ["Unified Record Needed", "Cap on Capacity", "Hours Wasted"],
+    title: "EVEN 2 BID REQUESTS A MONTH ADDS UP FAST.",
+    description: "Valuable team time is spent on bids, layout iterations, and RFP responses—much of it on work that isn't won.",
+    details: "And this doesn't even include project work. Your team's win rate and overall project capacity remain strictly limited by the available hours in the day.",
+    tags: ["Cap on Capacity", "Hours Wasted"],
   },
 ];
 
@@ -239,9 +239,11 @@ const ProblemStackCard = ({ item, index, last, reduce }: ProblemCardProps) => {
 
             {/* Right Column: Detailed body & tags */}
             <div className="lg:col-span-7 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-current/15 pt-6 lg:pt-0 lg:pl-8">
-              <p className="text-[length:var(--text-body)] text-current/90 leading-relaxed font-normal">
-                {item.details}
-              </p>
+              <div className="space-y-4">
+                <p className="text-[length:var(--text-body)] text-current/90 leading-relaxed font-normal">
+                  {item.details}
+                </p>
+              </div>
 
               {item.tags && item.tags.length > 0 && (
                 <div className="flex flex-wrap gap-2 pt-2">
