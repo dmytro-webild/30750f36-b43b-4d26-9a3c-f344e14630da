@@ -50,8 +50,6 @@ export default function HomePage() {
         <ClientShareSection
           title="Shareable with your client from start to finish for direct feedback"
           subtitle="Give your clients full visibility into their project. Share live layout concepts, moodboards, 3D renderings, and schedules for seamless real-time collaboration."
-          imageSrc="https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/site/95521fb4-0961-4c61-a813-7b7b45ec560a.webp"
-          imageAlt="Contract Furniture Dealership Client Sharing Interface"
         />
       </div>
 
