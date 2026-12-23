@@ -45,6 +45,27 @@ type ProblemItem = {
   description: string;
   details: string;
   tags: string[];
+  costBreakdown?: {
+    requests: {
+      label: string;
+      value: string;
+      subtitle: string;
+      detail: string;
+    };
+    teamTime: {
+      label: string;
+      value: string;
+      subtitle: string;
+      detail: string;
+    };
+    lost: {
+      label: string;
+      value: string;
+      subtitle: string;
+      detail: string;
+    };
+    footerNote: string;
+  };
 };
 
 const tints = ["bg-tint-1", "bg-tint-2", "bg-tint-3"];
@@ -115,19 +136,32 @@ const problemCards: ProblemItem[] = [
   },
   {
     number: "03",
-    badge: "Vendor Chasing",
-    title: "VENDOR PRICING",
-    description: "Quotes chased by email and retyped again and again.",
-    details: "Pricing, lead times, and finishes are requested manually across dozens of vendor reps, leading to email clutter and re-entry errors across disconnected spreadsheets.",
-    tags: ["Manual Inquiries", "Spreadsheet Errors", "Email Clutter"],
-  },
-  {
-    number: "04",
-    badge: "The Undeniable Facts",
+    badge: "WHAT IT COSTS TODAY",
     title: "EVEN 2 BID REQUESTS A MONTH ADDS UP FAST.",
-    description: "Valuable team time is spent on bids, layout iterations, and RFP responses—much of it on work that isn't won.",
-    details: "And this doesn't even include project work. Your team's win rate and overall project capacity remain strictly limited by the available hours in the day.",
-    tags: ["Cap on Capacity", "Hours Wasted"],
+    description: "And this doesn't even include project work.",
+    details: "Example: 5 people, 40 hours each, and a 1-in-3 win rate.",
+    tags: [],
+    costBreakdown: {
+      requests: {
+        label: "REQUESTS",
+        value: "24",
+        subtitle: "Requests a year",
+        detail: "Two a month, a real small dealer's pace.",
+      },
+      teamTime: {
+        label: "TEAM TIME",
+        value: "$480K",
+        subtitle: "Spent building them",
+        detail: "24 requests × 5 people × 40 hours.",
+      },
+      lost: {
+        label: "LOST",
+        value: "$320K",
+        subtitle: "On requests you lose",
+        detail: "At 1 win in 3, 16 of those 24 requests do not convert.",
+      },
+      footerNote: "Example: 5 people, 40 hours each, and a 1-in-3 win rate.",
+    },
   },
 ];
 
@@ -220,7 +254,7 @@ const ProblemStackCard = ({ item, index, last, reduce }: ProblemCardProps) => {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start relative z-10">
             {/* Left Column: Number & Badge & Title */}
-            <div className="lg:col-span-5 flex flex-col gap-4">
+            <div className={cn("flex flex-col gap-4", item.costBreakdown ? "lg:col-span-4" : "lg:col-span-5")}>
               <div className="flex items-center justify-between">
                 <span className="font-mono text-2xl md:text-3xl font-bold shrink-0 text-current opacity-90">
                   {item.number}
@@ -237,27 +271,103 @@ const ProblemStackCard = ({ item, index, last, reduce }: ProblemCardProps) => {
               </p>
             </div>
 
-            {/* Right Column: Detailed body & tags */}
-            <div className="lg:col-span-7 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-current/15 pt-6 lg:pt-0 lg:pl-8">
-              <div className="space-y-4">
-                <p className="text-[length:var(--text-body)] text-current/90 leading-relaxed font-normal">
-                  {item.details}
+            {/* Right Column: Detailed body & tags OR cost breakdown */}
+            {item.costBreakdown ? (
+              <div className="lg:col-span-8 flex flex-col justify-between gap-4 border-t lg:border-t-0 lg:border-l border-current/15 pt-6 lg:pt-0 lg:pl-8">
+                <div className="relative">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 items-stretch relative">
+                    {/* Sub-box 1: Requests */}
+                    <div className="rounded-[var(--radius-card)] bg-[#f4f1ea] border border-black/10 p-5 flex flex-col justify-between gap-3 shadow-sm text-black">
+                      <div className="space-y-2">
+                        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#786028]">
+                          {item.costBreakdown.requests.label}
+                        </span>
+                        <div className="text-3xl md:text-4xl font-bold font-serif tracking-tight text-black">
+                          {item.costBreakdown.requests.value}
+                        </div>
+                        <div className="font-serif text-base font-semibold text-black leading-snug">
+                          {item.costBreakdown.requests.subtitle}
+                        </div>
+                      </div>
+                      <p className="text-xs text-neutral-600 leading-relaxed font-sans">
+                        {item.costBreakdown.requests.detail}
+                      </p>
+                    </div>
+
+                    {/* Circle Arrow 1 (Desktop) */}
+                    <div className="hidden md:flex absolute top-1/2 -translate-y-1/2 left-[33.33%] -translate-x-1/2 z-20 size-7 rounded-full bg-black text-white items-center justify-center shadow-md pointer-events-none">
+                      <ArrowRight className="size-3.5" />
+                    </div>
+
+                    {/* Sub-box 2: Team Time */}
+                    <div className="rounded-[var(--radius-card)] bg-[#f4f1ea] border border-black/10 p-5 flex flex-col justify-between gap-3 shadow-sm text-black">
+                      <div className="space-y-2">
+                        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#786028]">
+                          {item.costBreakdown.teamTime.label}
+                        </span>
+                        <div className="text-3xl md:text-4xl font-bold font-serif tracking-tight text-[#786028]">
+                          {item.costBreakdown.teamTime.value}
+                        </div>
+                        <div className="font-serif text-base font-semibold text-black leading-snug">
+                          {item.costBreakdown.teamTime.subtitle}
+                        </div>
+                      </div>
+                      <p className="text-xs text-neutral-600 leading-relaxed font-sans">
+                        {item.costBreakdown.teamTime.detail}
+                      </p>
+                    </div>
+
+                    {/* Circle Arrow 2 (Desktop) */}
+                    <div className="hidden md:flex absolute top-1/2 -translate-y-1/2 left-[66.66%] -translate-x-1/2 z-20 size-7 rounded-full bg-black text-white items-center justify-center shadow-md pointer-events-none">
+                      <ArrowRight className="size-3.5" />
+                    </div>
+
+                    {/* Sub-box 3: Lost */}
+                    <div className="rounded-[var(--radius-card)] bg-[#856a29] border border-[#6e561e] p-5 flex flex-col justify-between gap-3 shadow-md text-white">
+                      <div className="space-y-2">
+                        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-200/90">
+                          {item.costBreakdown.lost.label}
+                        </span>
+                        <div className="text-3xl md:text-4xl font-bold font-serif tracking-tight text-white">
+                          {item.costBreakdown.lost.value}
+                        </div>
+                        <div className="font-serif text-base font-semibold text-white leading-snug">
+                          {item.costBreakdown.lost.subtitle}
+                        </div>
+                      </div>
+                      <p className="text-xs text-amber-100/85 leading-relaxed font-sans">
+                        {item.costBreakdown.lost.detail}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-xs font-mono text-neutral-500 tracking-wide mt-1">
+                  {item.costBreakdown.footerNote}
                 </p>
               </div>
-
-              {item.tags && item.tags.length > 0 && (
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {item.tags.map((tag, tagIdx) => (
-                    <span
-                      key={tagIdx}
-                      className="whitespace-nowrap rounded-full border border-current/25 bg-current/5 px-3.5 py-1 font-mono text-[length:var(--text-small)] uppercase leading-none tracking-[var(--label-tracking)] text-current/85"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+            ) : (
+              <div className="lg:col-span-7 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-current/15 pt-6 lg:pt-0 lg:pl-8">
+                <div className="space-y-4">
+                  <p className="text-[length:var(--text-body)] text-current/90 leading-relaxed font-normal">
+                    {item.details}
+                  </p>
                 </div>
-              )}
-            </div>
+
+                {item.tags && item.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {item.tags.map((tag, tagIdx) => (
+                      <span
+                        key={tagIdx}
+                        className="whitespace-nowrap rounded-full border border-current/25 bg-current/5 px-3.5 py-1 font-mono text-[length:var(--text-small)] uppercase leading-none tracking-[var(--label-tracking)] text-current/85"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           <motion.div aria-hidden="true" style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-black" />
