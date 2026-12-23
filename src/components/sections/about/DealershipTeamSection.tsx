@@ -24,16 +24,16 @@ const tints = ["bg-tint-1", "bg-tint-2", "bg-tint-3", "bg-tint-1"];
 
 const teamMembers: TeamMember[] = [
   {
-    name: "Matt Kissinger",
-    description: "25 years of experience delivering complex software platforms across public sector and commercial environments, including custom development, SaaS, and mission-critical government systems. He has focused on building AI-driven tools that turn complex project documentation into structured governance outputs, risk logs, and oversight reports that create real operational impact.",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1797897752959-ze4a9efs.png",
-    imageAlt: "Matt Kissinger",
-  },
-  {
     name: "Melissa Schmeltzer",
     description: "36 Years experience from working as a Dealer Designer, Design Manager, and Account Manager as well as a corporate Senior Design Consultant for Haworth. Specializing in bids and product strategy. Works on 250 projects a year to help business developers be first to market and WIN.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1797897752960-oseo9931.jpg",
     imageAlt: "Melissa Schmeltzer",
+  },
+  {
+    name: "Matt Kissinger",
+    description: "25 years of experience delivering complex software platforms across public sector and commercial environments, including custom development, SaaS, and mission-critical government systems. He has focused on building AI-driven tools that turn complex project documentation into structured governance outputs, risk logs, and oversight reports that create real operational impact.",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1797897752959-ze4a9efs.png",
+    imageAlt: "Matt Kissinger",
   },
 ];
 
