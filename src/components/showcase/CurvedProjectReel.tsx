@@ -268,14 +268,14 @@ export default function CurvedProjectReel({
     const keys = (): [Key, Key, Key] =>
       isMobile
         ? [
-            { x: -2.2, y: 4.8, z: -3, rx: 0.3, ry: 0.35, rz: 0.25, s: 0.48 },
+            { x: -1.4, y: 2.1, z: -2.0, rx: 0.2, ry: 0.25, rz: 0.12, s: 0.48 },
             { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 0.78 },
-            { x: 2.2, y: -4.8, z: -3, rx: -0.3, ry: -0.35, rz: -0.25, s: 0.48 },
+            { x: 1.4, y: -2.1, z: -2.0, rx: -0.2, ry: -0.25, rz: -0.12, s: 0.48 },
           ]
         : [
-            { x: -5.8, y: 4.8, z: -3.2, rx: 0.32, ry: 0.55, rz: 0.32, s: 0.65 },
+            { x: -3.2, y: 2.1, z: -2.2, rx: 0.2, ry: 0.35, rz: 0.15, s: 0.62 },
             { x: 0, y: 0, z: 0, rx: 0, ry: 0.08, rz: 0, s: 1.08 },
-            { x: 5.8, y: -4.8, z: -3.2, rx: -0.32, ry: -0.55, rz: -0.32, s: 0.65 },
+            { x: 3.2, y: -2.1, z: -2.2, rx: -0.2, ry: -0.35, rz: -0.15, s: 0.62 },
           ];
     let K = keys();
     const lerpKey = (a: Key, b: Key, t: number): Key => ({
@@ -290,11 +290,25 @@ export default function CurvedProjectReel({
     const keyAt = (d: number): Key => {
       if (d <= -1) {
         const k = K[0];
-        return { ...k, x: k.x + (d + 1) * 2.5, y: k.y - (d + 1) * 2.5, z: k.z + (d + 1) * 2 };
+        const extra = d + 1;
+        return {
+          ...k,
+          x: k.x + extra * 1.5,
+          y: k.y - extra * 0.8,
+          z: k.z + extra * 1.5,
+          s: Math.max(0.25, k.s + extra * 0.15),
+        };
       }
       if (d >= 1) {
         const k = K[2];
-        return { ...k, x: k.x - (d - 1) * 2.5, y: k.y - (d - 1) * 2.5, z: k.z - (d - 1) * 2 };
+        const extra = d - 1;
+        return {
+          ...k,
+          x: k.x + extra * 1.5,
+          y: k.y - extra * 0.8,
+          z: k.z - extra * 1.5,
+          s: Math.max(0.25, k.s - extra * 0.15),
+        };
       }
       return d < 0 ? lerpKey(K[1], K[0], smooth(-d)) : lerpKey(K[1], K[2], smooth(d));
     };
@@ -373,8 +387,9 @@ export default function CurvedProjectReel({
       const raw = p * (items.length - 1);
       const i0 = Math.max(0, Math.min(items.length - 2, Math.floor(raw)));
       const frac = raw - i0;
-      const target = items.length > 1 ? i0 + smooth(clamp01((frac - 0.35) / 0.3)) : 0;
-      f += (target - f) * (1 - Math.exp(-dt * 7));
+      const transitionFrac = clamp01((frac - 0.15) / 0.7);
+      const target = items.length > 1 ? i0 + smooth(transitionFrac) : 0;
+      f += (target - f) * (1 - Math.exp(-dt * 6.5));
       const speed = Math.abs(f - prevF) / Math.max(dt, 0.001);
       progressRef.current = items.length > 1 ? f / (items.length - 1) : 0;
       prevF = f;
@@ -393,8 +408,8 @@ export default function CurvedProjectReel({
         mesh.position.set(k.x, k.y, k.z);
         mesh.rotation.set(k.rx, k.ry, k.rz);
         mesh.scale.setScalar(k.s);
-        mesh.visible = Math.abs(d) < 2.2;
-        material.uniforms.uOpacity.value = 1 - clamp01(Math.abs(d) - 1.2);
+        mesh.visible = Math.abs(d) < 2.5;
+        material.uniforms.uOpacity.value = 1 - clamp01((Math.abs(d) - 1.1) / 0.9);
         material.uniforms.uBend.value = 0.45 + (reduce ? 0 : Math.min(speed, 2) * 0.08);
         material.uniforms.uSpeedWave.value = reduce ? 0 : Math.min(speed, 2) * 0.08;
         material.uniforms.uTime.value = now / 1000;
