@@ -40,7 +40,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="services" data-webild-section="ServicesStackCards" data-webild-section-id="ServicesStackCards-1" data-section="services" data-scene>
+      <div id="services" data-webild-section="ServicesStackCards" data-webild-section-id="ServicesStackCards-1" data-section="services">
         <ServicesStackCards
           title="Dealership Platform Tools"
         />

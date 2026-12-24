@@ -14,9 +14,9 @@ export type FoldCardItem = {
 };
 
 const TONES = [
-  "bg-card text-card-foreground border-foreground/15 shadow-2xl",
-  "bg-tint-1 text-foreground border-foreground/15 shadow-2xl",
-  "bg-tint-2 text-foreground border-foreground/15 shadow-2xl",
+  "bg-card text-card-foreground border-border shadow-2xl",
+  "bg-tint-1 text-foreground border-border shadow-2xl",
+  "bg-tint-2 text-foreground border-border shadow-2xl",
 ];
 
 type PinnedFoldCardStackProps = {
@@ -45,7 +45,7 @@ export default function PinnedFoldCardStack({
       {(title || badge) && (
         <header className="mx-auto mb-12 flex w-[var(--container)] flex-col items-center text-center md:mb-16">
           {badge && (
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-background/85 px-3.5 py-1.5 font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground backdrop-blur-md shadow-sm">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-background/85 px-3.5 py-1.5 font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground backdrop-blur-md shadow-sm">
               <span className="size-2 rounded-full bg-primary inline-block" />
               <span>{badge}</span>
             </div>
@@ -64,18 +64,18 @@ export default function PinnedFoldCardStack({
       )}
 
       {/* Sticky Card Stack Container */}
-      <div className="relative mx-auto w-[var(--container)] space-y-8 md:space-y-12 pb-8">
+      <div className="relative mx-auto w-[var(--container)] space-y-8 pb-12 md:space-y-12">
         {items.map((item, i) => (
           <article
             key={item.id ?? `${item.imageSrc}-${i}`}
             data-card
             style={{
-              top: `calc(5.5rem + ${Math.min(i, 6)} * 0.75rem)`,
+              top: `calc(5rem + ${i * 0.75}rem)`,
               zIndex: 10 + i,
             }}
             className={`sticky ${
               TONES[i % TONES.length]
-            } flex w-full flex-col gap-5 overflow-hidden rounded-[var(--radius-card)] p-6 md:p-8 backdrop-blur-md transition-all duration-300 min-[880px]:grid min-[880px]:min-h-[28rem] min-[880px]:grid-cols-[2fr_3fr] min-[880px]:gap-8 min-[880px]:p-10 border border-foreground/15 shadow-2xl`}
+            } flex w-full flex-col gap-6 overflow-hidden rounded-[var(--radius-card)] p-6 md:p-8 backdrop-blur-md transition-all duration-300 min-[880px]:grid min-[880px]:min-h-[28rem] min-[880px]:grid-cols-[2fr_3fr] min-[880px]:gap-8 min-[880px]:p-10 border border-border shadow-2xl`}
           >
             {/* Card Left Details */}
             <div className="flex min-w-0 flex-col justify-between gap-6">
@@ -84,7 +84,7 @@ export default function PinnedFoldCardStack({
                   {item.number ?? `${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}
                 </p>
                 {item.badge && (
-                  <span className="rounded-full border border-foreground/20 bg-foreground/5 px-3 py-1 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-primary">
+                  <span className="rounded-full border border-border bg-foreground/5 px-3 py-1 font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-primary">
                     {item.badge}
                   </span>
                 )}
@@ -111,7 +111,7 @@ export default function PinnedFoldCardStack({
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-foreground/15 bg-foreground/5 px-3 py-1 font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground"
+                      className="rounded-full border border-border bg-foreground/5 px-3 py-1 font-mono text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground"
                     >
                       {tag}
                     </span>
@@ -130,7 +130,7 @@ export default function PinnedFoldCardStack({
             {/* Card Right Media */}
             <div
               aria-hidden="true"
-              className="relative h-full min-h-60 min-w-0 flex-none overflow-hidden rounded-[calc(var(--radius-image)-0.5rem)] bg-black/60 max-[879px]:h-60 md:max-[879px]:h-80 border border-foreground/15 shadow-lg"
+              className="relative h-full min-h-60 min-w-0 flex-none overflow-hidden rounded-[calc(var(--radius-image)-0.5rem)] bg-black/60 max-[879px]:h-60 md:max-[879px]:h-80 border border-border shadow-lg"
             >
               <Media
                 src={item.imageSrc}
