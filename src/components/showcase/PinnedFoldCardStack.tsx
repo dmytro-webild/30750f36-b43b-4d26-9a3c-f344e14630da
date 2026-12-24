@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
 import Media from "@/components/kit/Media";
+import { holdWebildReady } from "@/components/kit/webildReady";
 
 gsap.registerPlugin(ScrollTrigger, CustomEase);
 
@@ -71,8 +72,12 @@ export default function PinnedFoldCardStack({
     const stack = stackRef.current;
     if (!root || !runway || !stack || reduce) return;
 
+    const release = holdWebildReady();
     const cards = [...root.querySelectorAll<HTMLElement>("[data-card]")];
-    if (cards.length === 0) return;
+    if (cards.length === 0) {
+      release();
+      return;
+    }
 
     let ease: string | gsap.EaseFunction;
     try {
@@ -101,7 +106,7 @@ export default function PinnedFoldCardStack({
     const build = () => {
       context?.revert();
       context = gsap.context(() => {
-        runway.style.height = "";
+        runway.style.height = `${Math.round(runwayHeight())}px`;
         stack.style.perspective = `${Math.round(perspective())}px`;
 
         cards.forEach((card, index) => {
@@ -116,9 +121,9 @@ export default function PinnedFoldCardStack({
           scrollTrigger: {
             trigger: runway,
             start: () => `top top+=${Math.round(pinOffset())}`,
-            end: () => `+=${Math.round(runwayHeight())}`,
+            end: "bottom top",
             pin: stack,
-            pinSpacing: true,
+            pinSpacing: false,
             scrub: settings.scroll.scrub > 0 ? settings.scroll.scrub : true,
             invalidateOnRefresh: true,
           },
@@ -160,6 +165,7 @@ export default function PinnedFoldCardStack({
       }, root);
 
       ScrollTrigger.refresh();
+      release();
     };
 
     const onResize = () => {
