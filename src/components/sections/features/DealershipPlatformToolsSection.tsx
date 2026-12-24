@@ -5,6 +5,7 @@ import { BeforeAfterSlider } from "@/components/kit/BeforeAfterSlider";
 export interface DealershipToolPair {
   id: string;
   labelUnderSlider: string;
+  subLabelUnderSlider?: string;
   beforeImageSrc: string;
   afterImageSrc: string;
   beforeAlt?: string;
@@ -67,6 +68,23 @@ const defaultPairs: DealershipToolPair[] = [
     afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798152579066-q9r9iyl7.jpg",
     beforeAlt: "Rendering to white sweep before",
     afterAlt: "Rendering to white sweep after",
+  },
+  {
+    id: "render-to-sketch",
+    labelUnderSlider: "render to sketch",
+    beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798153032806-yg8tth8c.jpg",
+    afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798153032807-pnsyksbp.jpg",
+    beforeAlt: "Render to sketch before",
+    afterAlt: "Render to sketch after",
+  },
+  {
+    id: "hero-shot",
+    labelUnderSlider: "hero shot",
+    subLabelUnderSlider: "no need to build online",
+    beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798153032808-2mwl6s3x.jpg",
+    afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798153032809-lldiyk9k.jpg",
+    beforeAlt: "Hero shot before",
+    afterAlt: "Hero shot after",
   },
 ];
 
@@ -148,6 +166,11 @@ export default function DealershipPlatformToolsSection({
                 <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)] text-foreground">
                   {item.labelUnderSlider}
                 </h3>
+                {item.subLabelUnderSlider && (
+                  <p className="mt-1 text-[length:var(--text-body)] text-muted-foreground font-sans">
+                    {item.subLabelUnderSlider}
+                  </p>
+                )}
               </div>
             </motion.div>
           ))}
