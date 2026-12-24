@@ -2,7 +2,6 @@ import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import AboutBlurStatementVideo from "@/components/sections/about/AboutBlurStatementVideo";
 import ServicesStackCards from "@/components/sections/features/ServicesStackCards";
 import ClientShareSection from "@/components/sections/features/ClientShareSection";
-import MetricsArchBars from "@/components/sections/metrics/MetricsArchBars";
 import FaqBlurAccordion from "@/components/sections/faq/FaqBlurAccordion";
 import ContactArchWindow from "@/components/sections/contact/ContactArchWindow";
 
@@ -50,30 +49,6 @@ export default function HomePage() {
         <ClientShareSection
           title="Shareable with your client from start to finish for direct feedback"
           subtitle="Give your clients full visibility into their project. Share live layout concepts, moodboards, 3D renderings, and schedules for seamless real-time collaboration."
-        />
-      </div>
-
-      <div id="metrics-arch-bars" data-webild-section="MetricsArchBars" data-webild-section-id="MetricsArchBars-1" data-section="metrics-arch-bars">
-        <MetricsArchBars
-          title="Proven Results for Furniture Dealerships"
-          label="[ PERFORMANCE METRICS ]"
-          items={[
-            {
-              value: 75,
-              suffix: "%",
-              label: "Faster RFP parsing & proposal turnaround"
-            },
-            {
-              value: 5,
-              suffix: " Tools",
-              label: "Core workflow modules integrated in one record"
-            },
-            {
-              value: 1,
-              suffix: " Record",
-              label: "Unified platform from first request to closeout"
-            }
-          ]}
         />
       </div>
 
