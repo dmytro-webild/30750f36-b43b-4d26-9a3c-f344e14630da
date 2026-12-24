@@ -52,6 +52,22 @@ const defaultPairs: DealershipToolPair[] = [
     beforeAlt: "Rendering to material board before",
     afterAlt: "Rendering to material board after",
   },
+  {
+    id: "change-view",
+    labelUnderSlider: "change view",
+    beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798152579061-9afyzjpr.jpg",
+    afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798152579064-s4obcdih.jpg",
+    beforeAlt: "Change view before",
+    afterAlt: "Change view after",
+  },
+  {
+    id: "rendering-to-white-sweep",
+    labelUnderSlider: "rendering to white sweep",
+    beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798152579065-40zn956n.jpg",
+    afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798152579066-q9r9iyl7.jpg",
+    beforeAlt: "Rendering to white sweep before",
+    afterAlt: "Rendering to white sweep after",
+  },
 ];
 
 export interface DealershipPlatformToolsSectionProps {
