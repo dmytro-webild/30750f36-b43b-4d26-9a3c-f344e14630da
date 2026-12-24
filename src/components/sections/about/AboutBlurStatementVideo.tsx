@@ -564,7 +564,7 @@ const AboutBlurStatementVideo = ({
               SEE THE PLATFORM IN ACTION
             </h3>
             <p className="text-[length:var(--text-body)] text-muted-foreground font-medium">
-              Explore how D3 Studio unifies RFP intake, space planning, 3D renders, and finish schedules into a single workflow.
+              Explore how D3 Studio AI unifies RFP intake, space planning, 3D renders, and finish schedules into a single workflow.
             </p>
           </div>
 
@@ -574,7 +574,7 @@ const AboutBlurStatementVideo = ({
               controls
               playsInline
               preload="metadata"
-              aria-label="D3 Studio Walkthrough Demo"
+              aria-label="D3 Studio AI Walkthrough Demo"
               className="h-full w-full object-contain object-center rounded-[calc(var(--radius-image)-0.5rem)]"
             />
           </div>
