@@ -88,7 +88,7 @@ const NavbarCrossMenu = ({
   const close = () => setOpen(false);
   useMenuDialog(open, panelRef, close);
   const dark = useDarkUnder(logoRef, menuRef);
-  const glyph = monogram ?? (Array.from(brand)[0] ?? "").toLowerCase();
+  const glyph = monogram ?? brand;
 
   const rise = (delay: number) =>
     reduce

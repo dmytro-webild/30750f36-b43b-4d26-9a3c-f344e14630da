@@ -58,8 +58,8 @@ export default function HomePage() {
           description="Everything you need to know about our contract furniture dealership tools and workflow features."
           items={[
             {
-              title: "What is D3 Studio for contract furniture dealerships?",
-              description: "D3 Studio is a specialized workflow platform designed specifically for contract furniture dealers to manage client projects from RFP intake through concept, rendering, moodboards, and project schedules."
+              title: "What is D3 Studio AI for contract furniture dealerships?",
+              description: "D3 Studio AI is a specialized workflow platform designed specifically for contract furniture dealers to manage client projects from RFP intake through concept, rendering, moodboards, and project schedules."
             },
             {
               title: "How does the RFP Intake tool simplify bidding?",
@@ -92,13 +92,13 @@ export default function HomePage() {
           projectTypes={[]}
           submitText="Request Dealership Demo"
           successTitle="Demo Request Received"
-          successDescription="Thank you for reaching out to D3 Studio. Our dealership software team will contact you promptly to schedule your platform walk-through."
+          successDescription="Thank you for reaching out to D3 Studio AI. Our dealership software team will contact you promptly to schedule your platform walk-through."
           sendingText="Sending..."
           errorText="Not sent, please try again"
           fields={{
             name: "Full Name",
             email: "Work Email",
-            message: "Dealership & Project Requirements"
+            message: "Dealership"
           }}
         />
       </div>

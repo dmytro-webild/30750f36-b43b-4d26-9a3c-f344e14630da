@@ -17,7 +17,7 @@ type FaqBlurAccordionProps = {
 };
 
 const defaultItems: Faq[] = [
-  { title: "What is D3 Studio for contract furniture dealerships?", description: "D3 Studio is a specialized workflow platform designed specifically for contract furniture dealers to manage client projects from RFP intake through concept, rendering, moodboards, and project schedules." },
+  { title: "What is D3 Studio AI for contract furniture dealerships?", description: "D3 Studio AI is a specialized workflow platform designed specifically for contract furniture dealers to manage client projects from RFP intake through concept, rendering, moodboards, and project schedules." },
   { title: "How does the RFP Intake tool simplify bidding?", description: "RFP Intake automatically ingests client bid requirements, furniture line items, and room specifications into organized project templates ready for design and budgeting." },
   { title: "What tools are included in the dealership platform?", description: "The platform includes RFP Intake, Concept Canvas, Moodboard, Render Canvas, and Schedule tools built specifically for commercial furniture workflows." },
 ];
