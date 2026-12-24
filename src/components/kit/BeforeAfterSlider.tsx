@@ -18,10 +18,8 @@ export interface BeforeAfterSliderProps {
 export function BeforeAfterSlider({
   beforeImageSrc,
   afterImageSrc,
-  beforeAlt = "2D Layout & Floorplan Concept",
-  afterAlt = "High-Fidelity 3D Render Canvas",
-  beforeLabel = "2D Concept",
-  afterLabel = "3D Render Canvas",
+  beforeAlt = "2D Moodboard",
+  afterAlt = "3D Render Canvas",
   initial = 50,
   className,
 }: BeforeAfterSliderProps) {
@@ -89,13 +87,13 @@ export function BeforeAfterSlider({
       ref={containerRef}
       tabIndex={0}
       role="slider"
-      aria-label="Compare 2D Concept and 3D Render Canvas"
+      aria-label="Before and after comparison slider"
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(sliderPos)}
       onKeyDown={handleKeyDown}
       className={cn(
-        "relative aspect-[16/10] w-full overflow-hidden rounded-[calc(var(--radius-image)-0.25rem)] select-none cursor-ew-resize group bg-black/60 border border-foreground/15",
+        "relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-[calc(var(--radius-image)-0.25rem)] select-none cursor-ew-resize group bg-black/5",
         className
       )}
       onMouseDown={(e) => {
@@ -112,7 +110,7 @@ export function BeforeAfterSlider({
         src={beforeImageSrc}
         alt={beforeAlt}
         draggable={false}
-        className="absolute inset-0 h-full w-full object-contain object-center bg-black/40"
+        className="absolute inset-0 h-full w-full object-cover object-center"
       />
 
       {/* After Image (clipped on top, covering 0 to sliderPos%) */}
@@ -124,27 +122,8 @@ export function BeforeAfterSlider({
           src={afterImageSrc}
           alt={afterAlt}
           draggable={false}
-          className="absolute inset-0 h-full w-full object-contain object-center bg-black/40"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
-      </div>
-
-      {/* After Label (Left side: 3D Render Canvas) */}
-      {afterLabel && (
-        <span className="absolute bottom-3 left-3 z-10 rounded-full bg-primary text-white backdrop-blur-md px-3 py-1 font-mono text-[length:var(--text-small)] uppercase tracking-wider shadow-md pointer-events-none">
-          {afterLabel}
-        </span>
-      )}
-
-      {/* Before Label (Right side: 2D Concept) */}
-      {beforeLabel && (
-        <span className="absolute bottom-3 right-3 z-10 rounded-full bg-black/80 backdrop-blur-md px-3 py-1 font-mono text-[length:var(--text-small)] uppercase text-white tracking-wider border border-white/20 pointer-events-none">
-          {beforeLabel}
-        </span>
-      )}
-
-      {/* Hint Badge */}
-      <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 rounded-full bg-black/70 backdrop-blur-md px-3 py-1 font-mono text-[10px] sm:text-[length:var(--text-small)] uppercase text-white/90 tracking-wider border border-white/10 pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity duration-300">
-        Drag slider to compare 2D vs 3D
       </div>
 
       {/* Vertical Divider Line */}
