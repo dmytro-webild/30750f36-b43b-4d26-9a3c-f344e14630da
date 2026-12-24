@@ -1,6 +1,7 @@
 import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import AboutBlurStatementVideo from "@/components/sections/about/AboutBlurStatementVideo";
 import ServicesStackCards from "@/components/sections/features/ServicesStackCards";
+import DealershipPlatformToolsSection from "@/components/sections/features/DealershipPlatformToolsSection";
 import ClientShareSection from "@/components/sections/features/ClientShareSection";
 import FaqBlurAccordion from "@/components/sections/faq/FaqBlurAccordion";
 import ContactArchWindow from "@/components/sections/contact/ContactArchWindow";
@@ -14,7 +15,7 @@ export default function HomePage() {
           title="The commercial furniture workflow platform: one record from first request to closeout, so your team can win more work without hiring"
           primaryButton={{
             text: "Explore Dealership Tools",
-            href: "#services"
+            href: "#dealership-platform-tools"
           }}
           secondaryButton={{
             text: "Book Platform Demo",
@@ -43,6 +44,10 @@ export default function HomePage() {
         <ServicesStackCards
           title="Dealership Platform Tools"
         />
+      </div>
+
+      <div id="dealership-platform-tools" data-webild-section="DealershipPlatformToolsSection" data-webild-section-id="DealershipPlatformToolsSection-1" data-section="dealership-platform-tools">
+        <DealershipPlatformToolsSection />
       </div>
 
       <div id="client-collaboration" data-webild-section="ClientShareSection" data-webild-section-id="ClientShareSection-1" data-section="client-collaboration">
