@@ -144,7 +144,7 @@ const ContactArchWindow = ({
           <input id={`${uid}-email`} required type="email" name="email" autoComplete="email" className={inputClass} />
         </label>
       </div>
-      {projectTypes.length > 0 && (
+      {projectTypes && projectTypes.length > 0 && (
         <label htmlFor={`${uid}-type`} className="flex min-w-0 flex-col gap-2">
           <p className={labelClass}>{labels.projectType}</p>
           <select id={`${uid}-type`} name="projectType" defaultValue={projectTypes[0]} className={cn(inputClass, "cursor-pointer appearance-none")}>

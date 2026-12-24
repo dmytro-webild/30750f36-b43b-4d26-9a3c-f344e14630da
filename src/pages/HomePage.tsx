@@ -89,12 +89,7 @@ export default function HomePage() {
         <ContactArchWindow
           title="Streamline Your Furniture Dealership Workflow Today"
           description="Book a personalized demo to see how RFP intake, concept canvas, moodboard, render canvas, and scheduling tools can accelerate your dealership projects."
-          projectTypes={[
-            "Platform Demo",
-            "RFP Intake & Specs",
-            "Concept & Render Canvas",
-            "Schedule & Project Milestones"
-          ]}
+          projectTypes={[]}
           submitText="Request Dealership Demo"
           successTitle="Demo Request Received"
           successDescription="Thank you for reaching out to D3 Studio. Our dealership software team will contact you promptly to schedule your platform walk-through."
@@ -103,7 +98,6 @@ export default function HomePage() {
           fields={{
             name: "Full Name",
             email: "Work Email",
-            projectType: "Tool of Interest",
             message: "Dealership & Project Requirements"
           }}
         />
