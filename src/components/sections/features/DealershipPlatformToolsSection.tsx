@@ -28,7 +28,7 @@ export interface DealershipPlatformToolsSectionProps {
 }
 
 export default function DealershipPlatformToolsSection({
-  title = "Dealership Platform Tools",
+  title = "The Rendering Canvas",
   badge = "[ DEALERSHIP PLATFORM TOOLS ]",
   pair = defaultPair,
   className = "",
