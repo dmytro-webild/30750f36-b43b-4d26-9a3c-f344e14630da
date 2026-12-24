@@ -11,30 +11,52 @@ export interface DealershipToolPair {
   afterAlt?: string;
 }
 
-const defaultPair: DealershipToolPair = {
-  id: "moodboard-to-rendering",
-  labelUnderSlider: "moodboard to rendering",
-  beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798136155957-qvsmmeti.jpg",
-  afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798136155959-nckp3anj.jpg",
-  beforeAlt: "Moodboard",
-  afterAlt: "Rendering",
-};
+const defaultPairs: DealershipToolPair[] = [
+  {
+    id: "moodboard-to-rendering",
+    labelUnderSlider: "moodboard to rendering",
+    beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798136155957-qvsmmeti.jpg",
+    afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798136155959-nckp3anj.jpg",
+    beforeAlt: "Moodboard",
+    afterAlt: "Rendering",
+  },
+  {
+    id: "swap-products",
+    labelUnderSlider: "swap products",
+    beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798151790380-kgubxakb.jpg",
+    afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798151790381-yg926w1b.jpg",
+    beforeAlt: "Swap products before",
+    afterAlt: "Swap products after",
+  },
+  {
+    id: "swap-finishes",
+    labelUnderSlider: "swap finishes",
+    beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798151790382-2rtclfx2.jpg",
+    afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798151790382-vne738pk.jpg",
+    beforeAlt: "Swap finishes before",
+    afterAlt: "Swap finishes after",
+  },
+];
 
 export interface DealershipPlatformToolsSectionProps {
   title?: string;
   badge?: string;
   pair?: DealershipToolPair;
+  pairs?: DealershipToolPair[];
   className?: string;
 }
 
 export default function DealershipPlatformToolsSection({
   title = "The Rendering Canvas",
   badge = "[ DEALERSHIP PLATFORM TOOLS ]",
-  pair = defaultPair,
+  pair,
+  pairs,
   className = "",
 }: DealershipPlatformToolsSectionProps) {
   const reduce = useReducedMotion();
   const kit = useKitMotion();
+
+  const activePairs = pairs ?? (pair ? [pair] : defaultPairs);
 
   return (
     <section
@@ -62,33 +84,42 @@ export default function DealershipPlatformToolsSection({
           </h2>
         </motion.div>
 
-        {/* Interactive Before & After Card */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-          className="rounded-[var(--radius-card)] bg-tint-1 border border-foreground/10 p-4 sm:p-6 shadow-2xl relative"
-        >
-          {/* Interactive Before & After Slider */}
-          <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-[var(--radius-image)] shadow-md">
-            <BeforeAfterSlider
-              beforeImageSrc={pair.beforeImageSrc}
-              afterImageSrc={pair.afterImageSrc}
-              beforeAlt={pair.beforeAlt}
-              afterAlt={pair.afterAlt}
-              initial={50}
-              className="h-full w-full"
-            />
-          </div>
+        {/* List of Interactive Before & After Cards */}
+        <div className="flex flex-col gap-10 md:gap-14">
+          {activePairs.map((item, index) => (
+            <motion.div
+              key={item.id || index}
+              initial={reduce ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: kit.base,
+                ease: kit.ease,
+                delay: reduce ? 0 : index * 0.1,
+              }}
+              className="rounded-[var(--radius-card)] bg-tint-1 border border-foreground/10 p-4 sm:p-6 shadow-2xl relative"
+            >
+              {/* Interactive Before & After Slider */}
+              <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-[var(--radius-image)] shadow-md">
+                <BeforeAfterSlider
+                  beforeImageSrc={item.beforeImageSrc}
+                  afterImageSrc={item.afterImageSrc}
+                  beforeAlt={item.beforeAlt || item.labelUnderSlider}
+                  afterAlt={item.afterAlt || item.labelUnderSlider}
+                  initial={50}
+                  className="h-full w-full"
+                />
+              </div>
 
-          {/* Label under the Slider */}
-          <div className="mt-6 pt-4 border-t border-foreground/10 px-1">
-            <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)] text-foreground">
-              {pair.labelUnderSlider}
-            </h3>
-          </div>
-        </motion.div>
+              {/* Label under the Slider */}
+              <div className="mt-6 pt-4 border-t border-foreground/10 px-1">
+                <h3 className="text-[length:var(--text-h2)] font-[family-name:var(--font-heading)] font-semibold tracking-[var(--heading-tracking)] text-foreground">
+                  {item.labelUnderSlider}
+                </h3>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
