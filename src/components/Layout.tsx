@@ -71,7 +71,7 @@ export default function Layout() {
           ]}
           message="The commercial furniture workflow platform: one record from first request to closeout, so your team can win more work without hiring."
           messageMuted="Empower sales, design, and operations teams with one record from RFP intake through concept canvas, moodboard, render canvas, and project scheduling."
-          email="mschmeltzer@d3studioai.com"
+          email="melissa@d3studioai.com"
           newsletterTitle="Stay updated with dealership workflow releases"
           newsletterDescription="Monthly updates on contract furniture software features, RFP automation, and 3D rendering canvas tools."
           submitText="Subscribe"
