@@ -36,6 +36,22 @@ const defaultPairs: DealershipToolPair[] = [
     beforeAlt: "Swap finishes before",
     afterAlt: "Swap finishes after",
   },
+  {
+    id: "change-lighting-and-add-people",
+    labelUnderSlider: "change lighting and add people",
+    beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798152125783-keqzjqug.jpg",
+    afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798152125784-z5gevmqd.jpg",
+    beforeAlt: "Change lighting and add people before",
+    afterAlt: "Change lighting and add people after",
+  },
+  {
+    id: "rendering-to-material-board",
+    labelUnderSlider: "rendering to material board",
+    beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798152125785-4bn3ebz8.jpg",
+    afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798152125787-9f71c8ni.jpg",
+    beforeAlt: "Rendering to material board before",
+    afterAlt: "Rendering to material board after",
+  },
 ];
 
 export interface DealershipPlatformToolsSectionProps {
