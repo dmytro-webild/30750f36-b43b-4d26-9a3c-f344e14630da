@@ -14,16 +14,16 @@ export default function Layout() {
               href: "#about"
             },
             {
-              name: "Platform Tools",
+              name: "Team",
               href: "#services"
+            },
+            {
+              name: "Platform Tools",
+              href: "#dealership-platform-tools"
             },
             {
               name: "Client Sharing",
               href: "#client-collaboration"
-            },
-            {
-              name: "Team",
-              href: "#team"
             },
             {
               name: "Contact",
