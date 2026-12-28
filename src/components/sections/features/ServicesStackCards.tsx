@@ -71,6 +71,17 @@ const defaultModules: FoldCardItem[] = [
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798065296816-i4os3f2m.png",
     href: "#contact-arch-window",
   },
+  {
+    id: "schedule-spec-sheets",
+    title: "07 schedule- spec sheets",
+    badge: "AUTOMATED SPEC SHEETS",
+    description: "the spec sheets are created automatically from the schedule/budget. no re-keying.",
+    tags: ["Auto-Generated", "No Re-Keying", "Closeout Ready"],
+    imageSrc:
+      "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798488524261-b97qaj47.webp",
+    imageAlt: "Automated schedule spec sheets generated from project record",
+    href: "#contact-arch-window",
+  },
 ];
 
 type ServicesStackCardsProps = {
