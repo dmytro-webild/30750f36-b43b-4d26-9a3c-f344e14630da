@@ -63,28 +63,79 @@ export default function HomePage() {
           description="Everything you need to know about our contract furniture dealership tools and workflow features."
           items={[
             {
-              title: "What is D3 Studio AI for contract furniture dealerships?",
-              description: "D3 Studio AI is a specialized workflow platform designed specifically for contract furniture dealers to manage client projects from RFP intake through concept, rendering, moodboards, and project schedules."
+              category: "ABOUT THE PLATFORM",
+              title: "What is D3 Studio AI?",
+              description: "D3 Studio AI is a design and project platform built for commercial furniture dealers and manufacturers. It takes a project from the first concept to photorealistic renderings, moodboards, product schedules and client approval, all in one place."
             },
             {
-              title: "How does the RFP Intake tool simplify bidding?",
-              description: "RFP Intake automatically ingests client bid requirements, furniture line items, and room specifications into organized project templates ready for design and budgeting."
+              category: "ABOUT THE PLATFORM",
+              title: "Who is it for?",
+              description: "Designers, project managers, sales teams and anyone who helps win and deliver furniture projects. It was shaped by a co-founder with more than 30 years in commercial furniture, so it follows the way dealers really work."
             },
             {
-              title: "What capabilities does the Concept Canvas provide?",
-              description: "The Concept Canvas enables sales representatives and designers to sketch commercial space layouts, test furniture arrangements, and create preliminary client proposals collaboratively."
+              category: "ABOUT THE PLATFORM",
+              title: "How is it different from a general AI image tool?",
+              description: "General tools make a picture. D3 Studio AI works on a project. You can swap a chair, change a finish or remove an item in a rendering, then carry the work into your moodboard, schedule and client presentation."
             },
             {
-              title: "How does the Moodboard tool help present finishes?",
-              description: "The Moodboard tool allows teams to pair manufacturer furniture options with material finish palettes, wood veneers, and laminate selections for polished client presentations."
+              category: "ABOUT THE PLATFORM",
+              title: "Will it replace our designers?",
+              description: "No. It takes on the slow, repetitive work so your designers can explore more ideas and spend more time with clients. Your team makes every design decision."
             },
             {
-              title: "What is the function of the Render Canvas?",
-              description: "Render Canvas provides interactive 3D spatial rendering and layout visualization tools, letting clients see specified furniture products in high-definition 3D before placing orders."
+              category: "RENDERINGS AND DESIGN",
+              title: "What do I need to create a rendering?",
+              description: "A description, a reference image, an existing rendering or an export from your design software. Choose a format, create your image and refine it from there."
             },
             {
-              title: "How does the Schedule tool manage project timelines?",
-              description: "The Schedule tool organizes furniture line items, lead times, ship dates, and project milestones so dealership operations stay on time and on budget."
+              category: "RENDERINGS AND DESIGN",
+              title: "Can I change one thing without starting over?",
+              description: "Yes. You can swap furniture, change materials and finishes, erase items or change the view. Every version is saved, so you can go back or take the design in a new direction."
+            },
+            {
+              category: "RENDERINGS AND DESIGN",
+              title: "Can our team reuse its best work?",
+              description: "Yes. Star your strongest renderings and anyone in your company can use them as inspiration or as a starting point for the next project."
+            },
+            {
+              category: "PROJECTS AND CLIENTS",
+              title: "Can it help with RFPs?",
+              description: "Yes. Upload the RFP and D3 Studio AI pulls out key details for your team to review before starting the project. We always recommend a human check before you respond to a bid."
+            },
+            {
+              category: "PROJECTS AND CLIENTS",
+              title: "How does it handle product schedules and budgets?",
+              description: "Products, quantities, finishes and pricing live in one project schedule. You can also import and export SIF files, so your work can move between D3 Studio AI and the other tools you use."
+            },
+            {
+              category: "PROJECTS AND CLIENTS",
+              title: "How do clients review and approve our work?",
+              description: "Send your client a private link. They can view the work, leave comments, and approve items or request changes. They don’t need an account."
+            },
+            {
+              category: "SECURITY AND PRIVACY",
+              title: "Who owns what we upload and create?",
+              description: "You do. Your files, projects and designs belong to your company."
+            },
+            {
+              category: "SECURITY AND PRIVACY",
+              title: "Is our data used to train AI?",
+              description: "No. We don’t use your data to train AI models, and the AI services we use are not permitted to train on it either."
+            },
+            {
+              category: "SECURITY AND PRIVACY",
+              title: "How is our data protected?",
+              description: "Your data is encrypted in transit and at rest, and it’s hosted in the United States. Each company’s data is kept separate within the database, and we test that separation regularly. We’re happy to work through your IT team’s security review."
+            },
+            {
+              category: "GETTING STARTED",
+              title: "Do we need to install anything, and is training included?",
+              description: "There’s nothing to install. D3 Studio AI runs in your web browser. We set up your team’s accounts and walk everyone through the platform on real work."
+            },
+            {
+              category: "GETTING STARTED",
+              title: "How do we try it, and what does it cost?",
+              description: "Start with a demo. We’ll show you the platform and talk through a trial for your team. Pricing depends on the size of your team and the tools you need. Book a demo and we’ll put together the right plan."
             }
           ]}
         />
