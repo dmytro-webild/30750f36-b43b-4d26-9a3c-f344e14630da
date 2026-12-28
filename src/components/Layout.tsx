@@ -15,15 +15,15 @@ export default function Layout() {
             },
             {
               name: "Team",
-              href: "#services"
+              href: "#team"
             },
             {
               name: "Platform Tools",
               href: "#dealership-platform-tools"
             },
             {
-              name: "Client Sharing",
-              href: "#client-collaboration"
+              name: "FAQ",
+              href: "#faq"
             },
             {
               name: "Contact",
@@ -75,24 +75,7 @@ export default function Layout() {
           newsletterTitle="Stay updated with dealership workflow releases"
           newsletterDescription="Monthly updates on contract furniture software features, RFP automation, and 3D rendering canvas tools."
           submitText="Subscribe"
-          links={[
-            {
-              text: "About",
-              href: "#about"
-            },
-            {
-              text: "Platform Tools",
-              href: "#services"
-            },
-            {
-              text: "FAQ",
-              href: "#faq"
-            },
-            {
-              text: "Contact",
-              href: "#contact-arch-window"
-            }
-          ]}
+          links={[]}
           copyright="© 2026 D3 Studio AI. All rights reserved."
           namePlaceholder="Your Name"
           emailPlaceholder="Your Work Email"

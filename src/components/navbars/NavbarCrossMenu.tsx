@@ -89,6 +89,45 @@ const NavbarCrossMenu = ({
   useMenuDialog(open, panelRef, close);
   const dark = useDarkUnder(logoRef, menuRef);
   const glyph = monogram ?? brand;
+  const [pastHero, setPastHero] = useState(false);
+  const [activeHref, setActiveHref] = useState("");
+
+  useEffect(() => {
+    const ids = navItems
+      .map((item) => (item.href.startsWith("#") ? item.href.slice(1) : ""))
+      .filter(Boolean);
+
+    const update = () => {
+      const hero = document.getElementById("hero");
+      const hasPassed = !hero || hero.getBoundingClientRect().bottom <= 120;
+      setPastHero(hasPassed);
+
+      if (!hasPassed) {
+        setActiveHref("");
+        return;
+      }
+
+      let current = "";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= 180) {
+          current = `#${id}`;
+        }
+      }
+      setActiveHref(current);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [navItems]);
+
+  const showTopBar = pastHero && !open;
 
   const rise = (delay: number) =>
     reduce
@@ -118,6 +157,36 @@ const NavbarCrossMenu = ({
           )}
         </motion.div>
       </a>
+
+      <nav
+        aria-label="Primary"
+        aria-hidden={!showTopBar}
+        data-nav-chrome
+        className={`fixed left-1/2 top-[1.25rem] z-[60] hidden h-[2.75rem] -translate-x-1/2 items-center rounded-full border border-border bg-card/85 px-2 shadow-lg backdrop-blur-md transition-all duration-500 ease-[var(--ease-out)] motion-reduce:transition-none lg:flex ${
+          showTopBar ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"
+        }`}
+      >
+        <ul className="flex items-center gap-1">
+          {navItems.map((item) => {
+            const isActive = activeHref === item.href;
+            return (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  tabIndex={showTopBar ? undefined : -1}
+                  className={`inline-flex h-[2.125rem] items-center whitespace-nowrap rounded-full px-3.5 text-[length:var(--text-small)] font-medium leading-none transition-colors duration-[var(--dur-fast)] ${
+                    isActive
+                      ? "bg-foreground text-background"
+                      : "text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
+                  }`}
+                >
+                  {item.name}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
 
       <button
         ref={menuRef}
