@@ -11,6 +11,7 @@ export type FoldCardItem = {
   imageSrc: string;
   imageAlt?: string;
   href?: string;
+  hideButton?: boolean;
 };
 
 const TONES = [
@@ -120,11 +121,13 @@ export default function PinnedFoldCardStack({
               )}
 
               {/* Explore button */}
-              <div className="pt-2">
-                <a href={item.href ?? "#contact-arch-window"} className="btn-primary inline-flex items-center gap-2">
-                  <span className="btn-label">Explore Module</span>
-                </a>
-              </div>
+              {!item.hideButton && (
+                <div className="pt-2">
+                  <a href={item.href ?? "#contact-arch-window"} className="btn-primary inline-flex items-center gap-2">
+                    <span className="btn-label">Explore Module</span>
+                  </a>
+                </div>
+              )}
             </div>
 
             {/* Card Right Media */}

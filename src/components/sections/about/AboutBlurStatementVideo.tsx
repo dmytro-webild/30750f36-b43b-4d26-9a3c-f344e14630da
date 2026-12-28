@@ -119,7 +119,7 @@ const solutionSteps = [
   {
     step: "4",
     title: "MOODBOARD — CURATE FINISH PALETTES.",
-    description: "Curate finish palettes, textile options, wood veneers, and visual styling.",
+    description: "Bring all of your ideas into one place, curate finish palettes, and share with your client for fast sign-off.",
   },
   {
     step: "5",
