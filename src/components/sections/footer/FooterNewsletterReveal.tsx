@@ -17,6 +17,7 @@ type FooterNewsletterRevealProps = {
   message?: string;
   messageMuted?: string;
   email?: string;
+  additionalEmails?: string[];
   newsletterTitle?: string;
   newsletterDescription?: string;
   namePlaceholder?: string;
@@ -43,6 +44,7 @@ const FooterNewsletterReveal = ({
   message = "We would love to hear from you,",
   messageMuted = "whether you have a project in mind or just want to say hi.",
   email = "hello@studio.com",
+  additionalEmails = [],
   newsletterTitle = "Join our newsletter",
   newsletterDescription = "A monthly note on design, type and the work.",
   namePlaceholder = "Name",
@@ -105,17 +107,34 @@ const FooterNewsletterReveal = ({
               <div className="inline">{message}</div>
               {messageMuted && <> <div className="inline not-italic text-muted-foreground">{messageMuted}</div></>}
             </motion.div>
-            {email && (
-              <motion.a
-                href={`mailto:${email}`}
-                initial={reduce ? false : hidden}
-                whileInView={shown}
-                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-                transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
-                className="btn-link w-fit text-[length:var(--text-h3)] text-card-foreground [overflow-wrap:anywhere]"
-              >
-                {email}
-              </motion.a>
+            {(email || additionalEmails.length > 0) && (
+              <div className="flex flex-col gap-3">
+                {email && (
+                  <motion.a
+                    href={`mailto:${email}`}
+                    initial={reduce ? false : hidden}
+                    whileInView={shown}
+                    viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                    transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
+                    className="btn-link w-fit text-[length:var(--text-h3)] text-card-foreground [overflow-wrap:anywhere]"
+                  >
+                    {email}
+                  </motion.a>
+                )}
+                {additionalEmails.map((extraEmail, index) => (
+                  <motion.a
+                    key={extraEmail}
+                    href={`mailto:${extraEmail}`}
+                    initial={reduce ? false : hidden}
+                    whileInView={shown}
+                    viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                    transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 + index * 0.05 }}
+                    className="btn-link w-fit text-[length:var(--text-h3)] text-card-foreground [overflow-wrap:anywhere]"
+                  >
+                    {extraEmail}
+                  </motion.a>
+                ))}
+              </div>
             )}
           </div>
 
