@@ -61,7 +61,7 @@ const defaultPairs: DealershipToolPair[] = [
     id: "change-view",
     labelUnderSlider: "change view",
     beforeImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798152579061-9afyzjpr.jpg",
-    afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798152579064-s4obcdih.jpg",
+    afterImageSrc: "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798486817780-wk8qrks5.jpg",
     beforeAlt: "Change view before",
     afterAlt: "Change view after",
   },
