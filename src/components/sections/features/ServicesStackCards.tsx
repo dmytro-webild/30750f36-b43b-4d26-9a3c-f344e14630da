@@ -81,6 +81,7 @@ const defaultModules: FoldCardItem[] = [
       "https://storage.googleapis.com/webild/users/user_3NnFVOCYzgYWe9bsiUWpzFBy2iU/uploaded-1798488524261-b97qaj47.webp",
     imageAlt: "Automated schedule spec sheets generated from project record",
     href: "#contact-arch-window",
+    hideButton: true,
   },
 ];
 
