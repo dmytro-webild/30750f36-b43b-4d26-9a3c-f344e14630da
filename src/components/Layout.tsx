@@ -30,6 +30,8 @@ export default function Layout() {
               href: "#contact-arch-window"
             }
           ]}
+          loginLabel="Login"
+          loginHref="#"
           contactLabel="mschmeltzer@d3studioai.com"
           contactHref="mailto:mschmeltzer@d3studioai.com"
           socials={[

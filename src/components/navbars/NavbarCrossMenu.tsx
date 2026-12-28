@@ -13,6 +13,8 @@ type NavbarCrossMenuProps = {
   logoSrc?: string;
   monogram?: string;
   navItems?: NavItem[];
+  loginLabel?: string;
+  loginHref?: string;
   contactLabel?: string;
   contactHref?: string;
   socials?: Social[];
@@ -72,6 +74,8 @@ const NavbarCrossMenu = ({
   logoSrc,
   monogram,
   navItems = DEFAULT_ITEMS,
+  loginLabel,
+  loginHref = "#",
   contactLabel = "hello@studio.com",
   contactHref = "mailto:hello@studio.com",
   socials = [],
@@ -186,6 +190,19 @@ const NavbarCrossMenu = ({
             );
           })}
         </ul>
+        {loginLabel && (
+          <>
+            <span aria-hidden="true" className="mx-1.5 h-4 w-px bg-border" />
+            <a
+              href={loginHref}
+              tabIndex={showTopBar ? undefined : -1}
+              onClick={!loginHref || loginHref === "#" ? (e) => e.preventDefault() : undefined}
+              className="inline-flex h-[2.125rem] items-center whitespace-nowrap rounded-full bg-primary px-4 text-[length:var(--text-small)] font-medium leading-none text-primary-foreground transition-opacity duration-[var(--dur-fast)] hover:opacity-85"
+            >
+              {loginLabel}
+            </a>
+          </>
+        )}
       </nav>
 
       <button
@@ -235,11 +252,25 @@ const NavbarCrossMenu = ({
                     </a>
                   </li>
                 ))}
+                {loginLabel && (
+                  <motion.li {...rise(0.3 + navItems.length * 0.06)} className="mt-[1.5rem]">
+                    <a
+                      href={loginHref}
+                      onClick={(e) => {
+                        if (!loginHref || loginHref === "#") e.preventDefault();
+                        close();
+                      }}
+                      className="inline-flex h-[3rem] items-center rounded-full bg-background px-7 text-[length:var(--text-body)] font-medium leading-none text-foreground transition-opacity duration-[var(--dur-fast)] hover:opacity-85"
+                    >
+                      {loginLabel}
+                    </a>
+                  </motion.li>
+                )}
               </ul>
             </nav>
 
             <motion.div
-              {...rise(0.3 + navItems.length * 0.06)}
+              {...rise(0.3 + (navItems.length + (loginLabel ? 1 : 0)) * 0.06)}
               className="mx-auto mt-[2.5rem] flex w-[var(--container)] flex-col gap-[1rem] border-t border-background/20 pt-[1.25rem] lg:flex-row lg:items-center lg:justify-between"
             >
               <a href={contactHref} onClick={close} className="text-[length:var(--text-body-lg)] leading-[1.2] [overflow-wrap:anywhere]">
