@@ -119,15 +119,6 @@ export default function PinnedFoldCardStack({
                   ))}
                 </div>
               )}
-
-              {/* Explore button */}
-              {!item.hideButton && (
-                <div className="pt-2">
-                  <a href={item.href ?? "#contact-arch-window"} className="btn-primary inline-flex items-center gap-2">
-                    <span className="btn-label">Explore Module</span>
-                  </a>
-                </div>
-              )}
             </div>
 
             {/* Card Right Media */}

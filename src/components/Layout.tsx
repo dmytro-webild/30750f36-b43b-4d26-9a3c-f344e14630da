@@ -19,7 +19,7 @@ export default function Layout() {
             },
             {
               name: "Platform Tools",
-              href: "#dealership-platform-tools"
+              href: "#services"
             },
             {
               name: "FAQ",
