@@ -31,7 +31,7 @@ export default function Layout() {
             }
           ]}
           loginLabel="Login"
-          loginHref="#"
+          loginHref="https://app.d3studioai.com/login"
           contactLabel="mschmeltzer@d3studioai.com"
           contactHref="mailto:mschmeltzer@d3studioai.com"
           socials={[
